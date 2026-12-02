@@ -135,6 +135,25 @@ class Array
     self[index1] = val2
     self[index2] = val1
   end
+
+  # Returns quantity number of randomly chosen elements from self. Each element
+  # in self is an array, and the weight given to that element is in position
+  # weight_index.
+  def weighted_sample(quantity = 1, weight_index = 0)
+    total_weight = 0
+    each { |item| total_weight += item[weight_index] }
+    ret = []
+    quantity.times do |i|
+      index = rand(total_weight)
+      each do |item|
+        index -= item[weight_index]
+        next if index >= 0
+        ret = item
+        break
+      end
+    end
+    return (quantity == 1) ? ret[0] : ret
+  end
 end
 
 #===============================================================================
