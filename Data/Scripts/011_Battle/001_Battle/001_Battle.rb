@@ -491,7 +491,7 @@ class Battle
 
   # Unused
   def eachOtherSideBattler(idxBattler = 0, with_commanders = false)
-    allOtherSideBattlers(idxBattler).each { |b| yield b }
+    allOtherSideBattlers(idxBattler, with_commanders).each { |b| yield b }
   end
 
   def pbSideBattlerCount(idxBattler = 0, with_commanders = false)

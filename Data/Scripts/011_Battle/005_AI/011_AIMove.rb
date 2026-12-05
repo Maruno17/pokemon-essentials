@@ -389,6 +389,11 @@ class Battle::AI::AIMove
            function_code != "UseTargetDefenseInsteadOfTargetSpDef"   # Psyshock
           multipliers[:defense_multiplier] *= 1.5
         end
+      when :Snowstorm
+        if target.has_type?(:ICE) && (physicalMove?(calc_type) ||
+           function_code == "UseTargetDefenseInsteadOfTargetSpDef")   # Psyshock
+          multipliers[:defense_multiplier] *= 1.5
+        end
       when :ShadowSky
         multipliers[:final_damage_multiplier] *= 1.5 if calc_type == :SHADOW
       end

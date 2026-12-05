@@ -361,7 +361,6 @@ class Battle
         item = battler.effects[PBEffects::CudChewBerry]
         item_name = GameData::Item.get(battler.effects[PBEffects::CudChewBerry]).name
         battler.setBelched
-        pbDisplay(_INTL("{1} stole and ate its target's {2}!", battler.pbThis, item_name))
         battler.pbHeldItemTriggerCheck(item)
         battler.pbSymbiosis
       end
@@ -369,7 +368,7 @@ class Battle
     end
     # Taunt
     pbEORCountDownBattlerEffect(priority, PBEffects::Taunt) do |battler|
-      pbDisplay(_INTL("{1}'s taunt wore off!", battler.pbThis))
+      pbDisplay(_INTL("{1} shook off the taunt!", battler.pbThis))
     end
     # Encore
     priority.each do |battler|
@@ -379,7 +378,7 @@ class Battle
         battler.effects[PBEffects::Encore] -= 1
         if battler.effects[PBEffects::Encore] == 0 || battler.moves[idxEncoreMove].pp == 0
           battler.effects[PBEffects::Encore] = 0
-          pbDisplay(_INTL("{1}'s encore ended!", battler.pbThis))
+          pbDisplay(_INTL("{1} ended its encore!", battler.pbThis))
         end
       else
         PBDebug.log("[End of effect] #{battler.pbThis}'s encore ended (encored move no longer known)")
@@ -390,7 +389,7 @@ class Battle
     # Disable/Cursed Body
     pbEORCountDownBattlerEffect(priority, PBEffects::Disable) do |battler|
       battler.effects[PBEffects::DisableMove] = nil
-      pbDisplay(_INTL("{1} is no longer disabled!", battler.pbThis))
+      pbDisplay(_INTL("{1} move is no longer disabled!", battler.pbOfThis))
     end
     # Magnet Rise
     pbEORCountDownBattlerEffect(priority, PBEffects::MagnetRise) do |battler|

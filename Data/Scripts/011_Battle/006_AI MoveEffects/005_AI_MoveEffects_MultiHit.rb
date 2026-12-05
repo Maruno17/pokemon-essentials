@@ -68,6 +68,14 @@ Battle::AI::Handlers::MoveBasePower.add("HitTwoTimesTargetThenTargetAlly",
 #===============================================================================
 #
 #===============================================================================
+Battle::AI::Handlers::MoveBasePower.copy("HitTwoTimes",
+                                         "HitThreeTimes")
+Battle::AI::Handlers::MoveEffectAgainstTargetScore.copy("HitTwoTimes",
+                                                        "HitThreeTimes")
+
+#===============================================================================
+#
+#===============================================================================
 Battle::AI::Handlers::MoveBasePower.add("HitThreeTimesPowersUpWithEachHit",
   proc { |power, move, user, target, ai, battle|
     next power * 6 if user.has_active_ability?(:SKILLLINK) ||
@@ -90,9 +98,9 @@ Battle::AI::Handlers::MoveEffectAgainstTargetScore.add("HitThreeTimesPowersUpWit
 #===============================================================================
 #
 #===============================================================================
-Battle::AI::Handlers::MoveBasePower.copy("HitTwoTimes",
+Battle::AI::Handlers::MoveBasePower.copy("HitThreeTimes",
                                          "HitThreeTimesAlwaysCriticalHit")
-Battle::AI::Handlers::MoveEffectAgainstTargetScore.copy("HitTwoTimes",
+Battle::AI::Handlers::MoveEffectAgainstTargetScore.copy("HitThreeTimes",
                                                         "HitThreeTimesAlwaysCriticalHit")
 
 #===============================================================================

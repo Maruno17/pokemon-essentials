@@ -127,7 +127,8 @@ class Battle::Battler
         @battle.pbShowAbilitySplash(self)
         @battle.pbCommonAnimation("Commander", self, ally)
         @battle.visuals.pbForceBattlerInvisibility(@index, true)
-        @battle.pbDisplay(_INTL("{1} was swallowed by {2} and became {2} commander!", pbThis, ally.pbOfThis(true)))
+        @battle.pbDisplay(_INTL("{1} was swallowed by {2} and became {3} commander!",
+                                pbThis, ally.pbThis(true), ally.pbOfThis(true)))
         @effects[PBEffects::Commanding] = ally.index
         ally.effects[PBEffects::CommandedBy] = @index
         # Reset various values
@@ -357,6 +358,9 @@ class Battle::Battler
       @battle.pbHideAbilitySplash(self)
     end
     pbConsumeItem if own_item
+    if fling && GameData::Item.get(item_to_use).is_berry?
+      @effects[PBEffects::CudChewBerry] = GameData::Item.get(item_to_use).id
+    end
     pbSymbiosis if !own_item && !fling   # Bug Bite/Pluck users trigger Symbiosis
   end
 

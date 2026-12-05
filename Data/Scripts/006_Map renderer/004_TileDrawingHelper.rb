@@ -75,24 +75,24 @@ class TileDrawingHelper
     return i
   end
 
-  def self.fromTileset(tileset)
-    bmtileset = pbGetTileset(tileset.tileset_name)
+  def self.fromTileset(this_tileset)
+    bmtileset = pbGetTileset(this_tileset.tileset_name)
     bmautotiles = []
     7.times do |i|
-      bmautotiles.push(pbGetAutotile(tileset.autotile_names[i]))
+      bmautotiles.push(pbGetAutotile(this_tileset.autotile_names[i]))
     end
     return self.new(bmtileset, bmautotiles)
   end
 
   #-----------------------------------------------------------------------------
 
-  def initialize(tileset, autotiles)
-    if tileset.mega?
-      @tileset = TilemapRenderer::TilesetWrapper.wrapTileset(tileset)
-      tileset.dispose
+  def initialize(this_tileset, autotiles)
+    if this_tileset.mega?
+      @tileset = TilemapRenderer::TilesetWrapper.wrapTileset(this_tileset)
+      this_tileset.dispose
       @shouldWrap = true
     else
-      @tileset = tileset
+      @tileset = this_tileset
       @shouldWrap = false
     end
     @autotiles = autotiles

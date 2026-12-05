@@ -1561,7 +1561,7 @@ class Battle::Move::StartSaltCureTarget < Battle::Move
   def pbEffectAgainstTarget(user, target)
     return if !target.affectedByAdditionalEffects?
     target.effects[PBEffects::SaltCure] = true
-    @battle.pbDisplay(_INTL("{1} is being salt cured}!", target.pbThis))
+    @battle.pbDisplay(_INTL("{1} is being salt cured!", target.pbThis))
   end
 end
 

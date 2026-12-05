@@ -580,7 +580,7 @@ Generation = 6
 [STARMIE,1]
 FormName = Mega Starmie
 MegaStone = STARMINITE
-BaseStats = 60,140,105,120,130,105
+BaseStats = 60,100,105,120,130,105
 BaseExp = 232
 Abilities = HUGEPOWER
 HiddenAbilities = HUGEPOWER
@@ -1233,7 +1233,7 @@ Generation = 6
 FormName = Mega Chimecho
 MegaStone = CHIMECHITE
 Types = PSYCHIC,STEEL
-BaseStats = 75,80,110,65,135,120
+BaseStats = 75,50,110,65,135,120
 BaseExp = 209
 HiddenAbilities = LEVITATE
 Height = 1.2
@@ -1291,7 +1291,7 @@ Generation = 6
 [METAGROSS,1]
 FormName = Mega Metagross
 MegaStone = METAGROSSITE
-BaseStats = 95,145,130,120,120,90
+BaseStats = 80,145,150,110,105,110
 BaseExp = 350
 Abilities = TOUGHCLAWS
 HiddenAbilities = TOUGHCLAWS
@@ -2318,6 +2318,7 @@ Generation = 9
 [BARBARACLE,1]
 FormName = Mega Barbaracle
 MegaStone = BARBARACITE
+Types = ROCK,FIGHTING
 BaseStats = 72,140,130,88,64,106
 BaseExp = 225
 Abilities = TOUGHCLAWS
@@ -3099,7 +3100,7 @@ Pokedex = Hunger hormones affect its temperament. Until its hunger is appeased, 
 [ZACIAN,1]
 FormName = Crowned Sword
 Types = FAIRY,STEEL
-BaseStats = 92,170,115,148,80,115
+BaseStats = 92,150,115,148,80,115
 BaseExp = 360
 Weight = 355.0
 Pokedex = Able to cut down anything with a single strike, it became known as the Fairy King's Sword, and it inspired awe in friend and foe alike.
@@ -3107,7 +3108,7 @@ Pokedex = Able to cut down anything with a single strike, it became known as the
 [ZAMAZENTA,1]
 FormName = Crowned Shield
 Types = FIGHTING,STEEL
-BaseStats = 92,130,145,128,80,145
+BaseStats = 92,120,140,128,80,140
 BaseExp = 360
 Weight = 785.0
 Pokedex = Its ability to deflect any attack led to it being known as the Fighting Master's Shield. It was feared and respected by all.

@@ -588,7 +588,7 @@ Battle::AI::Handlers::MoveFailureCheck.add("RaiseUserStatDependingOnCommander1",
 )
 Battle::AI::Handlers::MoveEffectScore.add("RaiseUserStatDependingOnCommander1",
   proc { |score, move, user, ai, battle|
-    next score if user.effects[PBEffects::CommandedBy] <= 0
+    next score if user.effects[PBEffects::CommandedBy] < 0
     next ai.get_score_for_target_stat_raise(score, user, move.move.statUp)
   }
 )

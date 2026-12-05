@@ -409,16 +409,16 @@ class Battle::Move::BindTarget < Battle::Move
       if Translation.more_possessive_messages?
         msg = _INTL("{1} is subject to {2} clamping!", target.pbThis, user.pbOfThis(true))
       else
-        msg = _INTL("{1} clamped {2}!", user.pbThis, target.pbThis(true))
+        msg = _INTL("{1} clamped down on {2}!", user.pbThis, target.pbThis(true))
       end
     when :FIRESPIN
-      msg = _INTL("{1} was trapped in the fiery vortex!", target.pbThis)
+      msg = _INTL("{1} became trapped in the fiery vortex!", target.pbThis)
     when :INFESTATION
       msg = _INTL("{1} has been afflicted with an infestation by {2}!", target.pbThis, user.pbThis(true))
     when :MAGMASTORM
-      msg = _INTL("{1} became trapped by Magma Storm!", target.pbThis)
+      msg = _INTL("{1} became trapped by swirling magma!", target.pbThis)
     when :SANDTOMB
-      msg = _INTL("{1} became trapped by Sand Tomb!", target.pbThis)
+      msg = _INTL("{1} became trapped by the quicksand!", target.pbThis)
     when :WHIRLPOOL
       msg = _INTL("{1} became trapped in the vortex!", target.pbThis)
     when :WRAP
@@ -984,7 +984,7 @@ class Battle::Move::DisableTargetUsingDifferentMove < Battle::Move
   def pbEffectAgainstTarget(user, target)
     target.effects[PBEffects::Encore]     = 4
     target.effects[PBEffects::EncoreMove] = target.lastRegularMoveUsed
-    @battle.pbDisplay(_INTL("{1} received an encore!", target.pbThis))
+    @battle.pbDisplay(_INTL("{1} must do an encore!", target.pbThis))
     target.pbItemStatusCureCheck
   end
 end

@@ -63,13 +63,18 @@ class Battle::Move::HitTwoTimesTargetThenTargetAlly < Battle::Move
 end
 
 #===============================================================================
+# Hits 3 times.
+#===============================================================================
+class Battle::Move::HitThreeTimes < Battle::Move
+  def multiHitMove?;            return true; end
+  def pbNumHits(user, targets); return 3;    end
+end
+
+#===============================================================================
 # Hits 3 times. Power is multiplied by the hit number. An accuracy check is
 # performed for each hit. (Triple Axel, Triple Kick)
 #===============================================================================
-class Battle::Move::HitThreeTimesPowersUpWithEachHit < Battle::Move
-  def multiHitMove?;            return true; end
-  def pbNumHits(user, targets); return 3;    end
-
+class Battle::Move::HitThreeTimesPowersUpWithEachHit < Battle::Move::HitThreeTimes
   def successCheckPerHit?
     return @accCheckPerHit
   end
@@ -89,9 +94,7 @@ end
 # Hits 3 times in a row. If each hit could be a critical hit, it will definitely
 # be a critical hit. (Surging Strikes)
 #===============================================================================
-class Battle::Move::HitThreeTimesAlwaysCriticalHit < Battle::Move
-  def multiHitMove?;                   return true; end
-  def pbNumHits(user, targets);        return 3;    end
+class Battle::Move::HitThreeTimesAlwaysCriticalHit < Battle::Move::HitThreeTimes
   def pbCritialOverride(user, target); return 1;    end
 end
 

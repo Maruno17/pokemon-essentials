@@ -594,14 +594,14 @@ Battle::ItemEffects::StatusCure.add(:MENTALHERB,
       end
       battler.pbCureAttract
     end
-    battle.pbDisplay(_INTL("{1}'s taunt wore off!", battler.pbThis)) if battler.effects[PBEffects::Taunt] > 0
+    battle.pbDisplay(_INTL("{1} shook off the taunt!", battler.pbThis)) if battler.effects[PBEffects::Taunt] > 0
     battler.effects[PBEffects::Taunt] = 0
     battle.pbDisplay(_INTL("{1}'s encore ended!", battler.pbThis)) if battler.effects[PBEffects::Encore] > 0
     battler.effects[PBEffects::Encore]     = 0
     battler.effects[PBEffects::EncoreMove] = nil
-    battle.pbDisplay(_INTL("{1}'s torment wore off!", battler.pbThis)) if battler.effects[PBEffects::Torment]
+    battle.pbDisplay(_INTL("{1} is no longer tormented!", battler.pbThis)) if battler.effects[PBEffects::Torment]
     battler.effects[PBEffects::Torment] = false
-    battle.pbDisplay(_INTL("{1} is no longer disabled!", battler.pbThis)) if battler.effects[PBEffects::Disable] > 0
+    battle.pbDisplay(_INTL("{1} move is no longer disabled!", battler.pbOfThis)) if battler.effects[PBEffects::Disable] > 0
     battler.effects[PBEffects::Disable] = 0
     battle.pbDisplay(_INTL("{1}'s Heal Block wore off!", battler.pbThis)) if battler.effects[PBEffects::HealBlock] > 0
     battler.effects[PBEffects::HealBlock] = 0
