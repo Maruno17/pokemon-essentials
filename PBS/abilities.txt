@@ -1270,3 +1270,7 @@ Description = When the Pokémon takes damage from a move, it burns the attacker.
 [AURAGUARD]
 Name = Aura Guard
 Description = Halves the damage the Pokémon takes from contact moves.
+#-------------------------------
+[SPECIALORDER]
+Name = Special Order
+Description = When the Pokémon enters a battle, its Sp. Atk stat is raised by 1 stage.

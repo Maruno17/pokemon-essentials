@@ -3493,6 +3493,13 @@ Battle::AbilityEffects::OnSwitchIn.add(:SNOWWARNING,
   }
 )
 
+Battle::AbilityEffects::OnSwitchIn.add(:SPECIALORDER,
+  proc { |ability, battler, battle, switch_in|
+    next if battler.abilityUsedOnce?
+    battler.pbRaiseStatStageByAbility(:SPECIAL_ATTACK, 1, battler)
+  }
+)
+
 Battle::AbilityEffects::OnSwitchIn.add(:SUPERSWEETSYRUP,
   proc { |ability, battler, battle, switch_in|
     next if battler.abilityUsedOnce?
