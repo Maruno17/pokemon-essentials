@@ -21,6 +21,9 @@ class UIControls::Label < UIControls::BaseControl
     refresh
   end
 
+  alias value text
+  alias value= text=
+
   def underlined=(val)
     @underlined = val
     refresh

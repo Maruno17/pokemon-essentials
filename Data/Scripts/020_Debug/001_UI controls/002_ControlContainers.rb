@@ -64,6 +64,14 @@ class UIControls::BaseContainer
 
   #-----------------------------------------------------------------------------
 
+  def total_width
+    return self.width
+  end
+
+  def total_height
+    return self.height
+  end
+
   def z=(value)
     return if @z == value
     diff = value - @z
@@ -108,10 +116,16 @@ class UIControls::BaseContainer
   end
 
   def mouse_in_container?
+    mouse_coords = Mouse.getMousePos
+    return false if !mouse_coords
+    return false if mouse_coords[0] < (self.viewport&.rect&.x || 0)
+    return false if mouse_coords[1] < (self.viewport&.rect&.y || 0)
+    return false if mouse_coords[0] >= (self.viewport&.rect&.x || 0) + (self.viewport&.rect&.width || 0)
+    return false if mouse_coords[1] >= (self.viewport&.rect&.y || 0) + (self.viewport&.rect&.height || 0)
     mouse_x, mouse_y = mouse_pos
     return false if !mouse_x || !mouse_y
-    return mouse_x >= 0 && mouse_x < self.width &&
-           mouse_y >= 0 && mouse_y < self.height
+    return mouse_x >= 0 && mouse_x < total_width &&
+           mouse_y >= 0 && mouse_y < total_height
   end
 
   #-----------------------------------------------------------------------------
@@ -128,9 +142,12 @@ class UIControls::BaseContainer
     @changed_controls = nil
   end
 
+  def has_control?(id)
+    return (@controls) ? !!@controls[id] : false
+  end
+
   def get_control(id)
-    return @controls[id] if @controls
-    return nil
+    return (@controls) ? @controls[id] : nil
   end
 
   #-----------------------------------------------------------------------------
@@ -186,11 +203,16 @@ end
 #===============================================================================
 class UIControls::ListedContainer < UIControls::BaseContainer
   attr_accessor :label_offset_x, :label_offset_y
+  attr_accessor :pixel_offset
 
-  LINE_SPACING        = 24
-  BUTTON_HEIGHT       = 20
-  OFFSET_FROM_LABEL_X = 65
-  OFFSET_FROM_LABEL_Y = 0
+  LINE_SPACING         = 24
+  HEADER_HEIGHT        = 32
+  BUTTON_HEIGHT        = 20
+  INLINE_BUTTON_WIDTH  = 50   # For small buttons next to text
+  INLINE_BUTTON_HEIGHT = 20
+  LIST_HEIGHT_PADDING  = 4   # For gap and border at top and bottom of list control
+  OFFSET_FROM_LABEL_X  = 65
+  OFFSET_FROM_LABEL_Y  = 0
 
   def initialize(x, y, width, height, viewport = nil)
     super
@@ -203,7 +225,7 @@ class UIControls::ListedContainer < UIControls::BaseContainer
   #-----------------------------------------------------------------------------
 
   def add_label(id, label, has_label = false)
-    id = (id.to_s + "_label").to_sym if !has_label
+    id = :"#{id}_label" if !has_label
     add_control(id, UIControls::Label.new(*control_size(has_label), @viewport, label), has_label)
   end
 
@@ -233,13 +255,15 @@ class UIControls::ListedContainer < UIControls::BaseContainer
     add_checkbox(id, value, true)
   end
 
-  def add_text_box(id, value, has_label = false)
-    add_control(id, UIControls::TextBox.new(*control_size(has_label), @viewport, value), has_label)
+  def add_text_box(id, value, max_width = -1, has_label = false)
+    size = control_size(has_label)
+    size[0] = max_width if max_width > 0 && size[0] > max_width
+    add_control(id, UIControls::TextBox.new(*size, @viewport, value), has_label)
   end
 
-  def add_labelled_text_box(id, label, value)
+  def add_labelled_text_box(id, label, value, max_width = -1)
     add_label(id, label)
-    add_text_box(id, value, true)
+    add_text_box(id, value, max_width, true)
   end
 
   def add_number_slider(id, min_value, max_value, value, has_label = false)
@@ -269,13 +293,21 @@ class UIControls::ListedContainer < UIControls::BaseContainer
     add_number_text_box(id, min_value, max_value, value, true)
   end
 
-  def add_button(id, button_text, has_label = false)
-    add_control(id, UIControls::Button.new(*control_size(has_label, true), @viewport, button_text), has_label)
+  def add_button(id, button_text, button_width = -1, button_height = -1, has_label = false)
+    size = control_size(has_label, true)
+    size[0] = button_width if button_width > 0
+    size[1] = button_height if button_height > 0
+    add_control(id, UIControls::Button.new(*size, @viewport, button_text), has_label)
   end
 
   def add_labelled_button(id, label, button_text)
     add_label(id, label)
     add_button(id, button_text, true)
+  end
+
+  def add_labelled_inline_button(id, label, button_text)
+    add_label(id, label)
+    add_control(id, UIControls::Button.new(INLINE_BUTTON_WIDTH, INLINE_BUTTON_HEIGHT, @viewport, button_text), true)
   end
 
   def add_fitted_button(id, button_text, has_label = false)
@@ -287,16 +319,20 @@ class UIControls::ListedContainer < UIControls::BaseContainer
     add_fitted_button(id, button_text, true)
   end
 
-  def add_list(id, rows, options, has_label = false)
+  def add_list(id, rows, options, max_width = -1, has_label = false)
     size = control_size(has_label)
-    size[0] -= 8
-    size[1] = rows * UIControls::List::ROW_HEIGHT
+    size[0] = max_width if max_width > 0 && size[0] > max_width
+    size[1] = (rows * UIControls::List::ROW_HEIGHT) + LIST_HEIGHT_PADDING
     add_control(id, UIControls::List.new(*size, @viewport, options), has_label, rows)
+    # TODO: Find out where the -4 comes from.
+    @controls[id].x -= 4
+    increment_row_count(rows - 1) if has_label
+    @pixel_offset += LIST_HEIGHT_PADDING + 2   # 2 is spacing between elements
   end
 
-  def add_labelled_list(id, label, rows, options)
+  def add_labelled_list(id, label, rows, options, max_width = -1)
     add_label(id, label)
-    add_list(id, rows, options, true)
+    add_list(id, rows, options, max_width, true)
   end
 
   def add_dropdown_list(id, options, value, has_label = false)
@@ -315,6 +351,23 @@ class UIControls::ListedContainer < UIControls::BaseContainer
   def add_labelled_text_box_dropdown_list(id, label, options, value)
     add_label(id, label)
     add_text_box_dropdown_list(id, options, value, true)
+  end
+
+  def add_checkbox_list(id, rows, options, max_width, has_label = false)
+    size = control_size(has_label)
+    size[0] = max_width if max_width > 0 && size[0] > max_width
+    size[1] = (rows * UIControls::List::ROW_HEIGHT) + LIST_HEIGHT_PADDING
+    add_control(id, UIControls::CheckboxList.new(*size, @viewport, options), has_label, rows)
+    # TODO: Find out where the -4 comes from.
+    @controls[id].x -= 4
+    increment_row_count(rows - 1) if has_label
+    @pixel_offset += LIST_HEIGHT_PADDING + 2   # 2 is spacing between elements
+  end
+
+  def add_labelled_checkbox_list(id, label, rows, options, max_width = -1)
+    @pixel_offset += 2
+    add_label(id, label)
+    add_checkbox_list(id, rows, options, max_width, true)
   end
 
   #-----------------------------------------------------------------------------
@@ -342,6 +395,7 @@ class UIControls::ListedContainer < UIControls::BaseContainer
     when UIControls::List
       ctrl_x += 4
     when UIControls::Button, UIControls::FittedButton
+      ctrl_x += 1
       ctrl_y += (LINE_SPACING - BUTTON_HEIGHT) / 2
     end
     add_control_at(id, ctrl_x, ctrl_y, control)
@@ -351,5 +405,180 @@ class UIControls::ListedContainer < UIControls::BaseContainer
 
   def increment_row_count(count = 1)
     @row_count += count
+  end
+end
+
+#===============================================================================
+#
+#===============================================================================
+class UIControls::ViewportedListedContainer < UIControls::ListedContainer
+  def initialize(x, y, width, height, viewport = nil)
+    if @screen_viewport
+      super(x, y, width, height, viewport)
+    else
+      @screen_viewport = viewport
+      new_viewport = Viewport.new(x, y, width, height)
+      new_viewport.z = @screen_viewport.z + 1
+      super(x, y, width, height, new_viewport)
+    end
+    @control_width_modifier = 0
+  end
+
+  #-----------------------------------------------------------------------------
+
+  def mouse_pos
+    mouse_coords = Mouse.getMousePos
+    return nil, nil if !mouse_coords
+    return nil, nil if mouse_coords[0] < (self.viewport&.rect&.x || 0)
+    return nil, nil if mouse_coords[1] < (self.viewport&.rect&.y || 0)
+    return nil, nil if mouse_coords[0] >= (self.viewport&.rect&.x || 0) + (self.viewport&.rect&.width || 0)
+    return nil, nil if mouse_coords[1] >= (self.viewport&.rect&.y || 0) + (self.viewport&.rect&.height || 0)
+    ret_x = mouse_coords[0] - (self.viewport&.rect.x || 0) + (self.viewport&.ox || 0)
+    ret_y = mouse_coords[1] - (self.viewport&.rect.y || 0) + (self.viewport&.oy || 0)
+    return ret_x, ret_y
+  end
+
+  def mouse_in_container?
+    mouse_x, mouse_y = mouse_pos
+    return false if !mouse_x || !mouse_y
+    return mouse_x >= 0 && mouse_x < total_width &&
+           mouse_y >= 0 && mouse_y < total_height
+  end
+
+  #-----------------------------------------------------------------------------
+
+  def add_labelled_label_with_button(id, label, text, button_text)
+    add_label(id, label)
+    text_area = control_size(true)
+    text_area[0] -= INLINE_BUTTON_WIDTH + 2   # Give space for button
+    add_control(id, UIControls::Label.new(*text_area, @viewport, text), true)
+    add_control(:"#{id}_button",
+                UIControls::Button.new(INLINE_BUTTON_WIDTH, INLINE_BUTTON_HEIGHT, @viewport, button_text),
+                true)
+    @controls[:"#{id}_button"].x += text_area[0] + 1
+  end
+
+  def add_labelled_text_box_with_button(id, label, value, button_text, max_width = -1, max_text_box_width = -1, spacing = 4)
+    add_label(id, label)
+    text_area = control_size(true)
+    text_area[0] = max_width if max_width > 0 && text_area[0] > max_width
+    button_width = INLINE_BUTTON_WIDTH
+    if max_text_box_width > 0 && text_area[0] - button_width - spacing > max_text_box_width
+      button_width = text_area[0] - max_text_box_width - spacing
+    end
+    text_area[0] -= button_width + spacing   # Give space for button
+    add_control(id, UIControls::TextBox.new(*text_area, @viewport, value), true)
+    add_control(:"#{id}_button",
+                UIControls::Button.new(button_width, INLINE_BUTTON_HEIGHT, @viewport, button_text),
+                true)
+    @controls[:"#{id}_button"].x += text_area[0] + spacing - 1
+  end
+
+  def add_labelled_2D_number_text_boxes(id1, id2, label, separator, units, min_value, max_value)
+    add_label(:"#{id1}_label", label)
+    # Create number text boxes
+    number_control_width = 52
+    spacing = 25
+    text_spacing_after_box = 4
+    2.times do |i|
+      text_box = UIControls::FittedNumberTextBox.new(
+        number_control_width, LINE_SPACING, @viewport, min_value, max_value, min_value
+      )
+      add_control([id1, id2][i], text_box, true)
+      @controls[[id1, id2][i]].x += (number_control_width + spacing) * i
+    end
+    # Create labels
+    if separator && separator != ""
+      add_label(:"#{id1}_separator_label", separator, true)
+      @controls[:"#{id1}_separator_label"].x += number_control_width + text_spacing_after_box
+    end
+    if units && units != ""
+      add_label(:"#{id1}_units_label", units, true)
+      @controls[:"#{id1}_units_label"].x += (number_control_width * 2) + spacing + text_spacing_after_box
+    end
+  end
+
+  #-----------------------------------------------------------------------------
+
+  def control_size(has_label = false, is_button = false)
+    ctrl_height = (is_button) ? BUTTON_HEIGHT : LINE_SPACING
+    if has_label
+      return @width - @label_offset_x + @control_width_modifier, ctrl_height - @label_offset_y
+    end
+    return @width + @control_width_modifier, ctrl_height
+  end
+
+  def next_control_position(add_offset = false)
+    row_x = 0
+    row_x += @label_offset_x if add_offset
+    row_y = @row_count * LINE_SPACING
+    row_y += @label_offset_y - LINE_SPACING if add_offset
+    row_y += @pixel_offset
+    return row_x, row_y
+  end
+end
+
+#===============================================================================
+#
+#===============================================================================
+class UIControls::ScrollableListedContainer < UIControls::ViewportedListedContainer
+  def initialize(x, y, width, height, viewport = nil)
+    @screen_viewport = viewport
+    view_width = width - UIControls::Scrollbar::SLIDER_WIDTH - Debug::EditorBase::ELEMENT_SPACING
+    new_viewport = Viewport.new(x, y, view_width, height)
+    new_viewport.z = @screen_viewport.z + 1
+    super(x, y, view_width, height, new_viewport)
+    initialize_vertical_scrollbar
+    @control_width_modifier = -1   # Gives slightly more space for scrollbar
+  end
+
+  def initialize_vertical_scrollbar
+    @scrollbar = UIControls::Scrollbar.new(@height, @screen_viewport, :vertical)
+    @scrollbar.x = @viewport.rect.x + @viewport.rect.width + Debug::EditorBase::ELEMENT_SPACING
+    @scrollbar.y = @viewport.rect.y
+    @scrollbar.set_interactive_rects
+  end
+
+  def dispose
+    super
+    @scrollbar.dispose
+  end
+
+  #-----------------------------------------------------------------------------
+
+  def total_height
+    return @scrollbar.range
+  end
+
+  #-----------------------------------------------------------------------------
+
+  def refresh_scrollbar_range
+    max_y = 0
+    @controls.each_value do |ctrl|
+      extent = ctrl.y + ctrl.height
+      max_y = extent if max_y < extent
+    end
+    @scrollbar.range = max_y
+  end
+
+  #-----------------------------------------------------------------------------
+
+  def update_input_scroll_wheel
+    return if !mouse_in_container?
+    wheel_v = Input.scroll_v
+    return if wheel_v == 0
+    if wheel_v > 0   # Scroll up
+      @scrollbar.slider_top -= UIControls::Scrollbar::SCROLL_DISTANCE
+    elsif wheel_v < 0   # Scroll down
+      @scrollbar.slider_top += UIControls::Scrollbar::SCROLL_DISTANCE
+    end
+  end
+
+  def update
+    super
+    update_input_scroll_wheel
+    @scrollbar.update
+    @viewport.oy = @scrollbar.position
+    @scrollbar.repaint
   end
 end

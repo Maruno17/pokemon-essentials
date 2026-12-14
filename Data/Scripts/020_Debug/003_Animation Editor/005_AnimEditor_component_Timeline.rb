@@ -219,13 +219,13 @@ class AnimationEditor::Timeline < UIControls::BaseContainer
     button_x = x + ADD_PARTICLE_BUTTON_X
     button_y = y + ADD_PARTICLE_BUTTON_Y
     add_control_at(:add_particle, button_x, button_y,
-                   UIControls::BitmapButton.new(@viewport, @bitmaps[:add_particle]))
+                   UIControls::BitmapButton.new(self.viewport, @bitmaps[:add_particle]))
     button_x += BUTTON_SIZE + BUTTON_SPACING
     add_control_at(:move_particle_up, button_x, button_y,
-                   UIControls::BitmapButton.new(@viewport, @bitmaps[:move_up]))
+                   UIControls::BitmapButton.new(self.viewport, @bitmaps[:move_up]))
     button_x += BUTTON_SIZE + BUTTON_SPACING
     add_control_at(:move_particle_down, button_x, button_y,
-                   UIControls::BitmapButton.new(@viewport, @bitmaps[:move_down]))
+                   UIControls::BitmapButton.new(self.viewport, @bitmaps[:move_down]))
   end
 
   # These are areas of the screen used to detect various mouse interactions.
@@ -261,7 +261,7 @@ class AnimationEditor::Timeline < UIControls::BaseContainer
 
   def create_new_listed_particle(particle)
     ret = AnimationEditor::ListedParticle.new(
-      particle, @viewport, @list_viewport, @timeline_viewport, @timeline_bg_viewport
+      particle, self.viewport, @list_viewport, @timeline_viewport, @timeline_bg_viewport
     )
     ret.duration = @duration
     ret.timeline_ox = @timeline_ox

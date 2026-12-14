@@ -32,6 +32,35 @@ module Compiler
     Console.echo_h2(_INTL("Successfully rewrote all PBS files"), text: :green)
   end
 
+  # game_data_class is a symbol of the class name in GameData.
+  def write_pbs_file(game_data_class)
+    case game_data_class
+    when :TownMap                   then write_town_map
+    # Map connections aren't in GameData
+    when :Type                      then write_types
+    when :Ability                   then write_abilities
+    when :Move                      then write_moves
+    when :Item                      then write_items
+    when :BerryPlant                then write_berry_plants
+    when :Species
+      write_pokemon
+      write_pokemon_forms
+    when :SpeciesMetrics            then write_pokemon_metrics
+    when :ShadowPokemon             then write_shadow_pokemon
+    # Regional Dexes aren't in GameData
+    when :Ribbon                    then write_ribbons
+    when :Encounter                 then write_encounters
+    when :TrainerType               then write_trainer_types
+    when :Trainer                   then write_trainers
+    # battle_facility_lists files aren't in GameData
+    when :Metadata, :PlayerMetadata then write_metadata
+    when :MapMetadata               then write_map_metadata
+    when :DungeonTileset            then write_dungeon_tilesets
+    when :DungeonParameters         then write_dungeon_parameters
+    when :PhoneMessage              then write_phone
+    end
+  end
+
   #-----------------------------------------------------------------------------
   # Generic methods used when writing PBS files.
   #-----------------------------------------------------------------------------

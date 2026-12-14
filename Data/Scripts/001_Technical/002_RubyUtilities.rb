@@ -177,6 +177,16 @@ class Hash
       end
     end
   end
+
+  # Returns a new hash identical to self, except it replaces old_key with
+  # new_key. This preserves the order of the keys.
+  def replace_key(old_key, new_key)
+    ret = Hash.new
+    each_pair do |key, value|
+      ret[(key == old_key) ? new_key : key] = value
+    end
+    return ret
+  end
 end
 
 #===============================================================================
