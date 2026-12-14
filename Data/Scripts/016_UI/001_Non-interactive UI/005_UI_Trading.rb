@@ -218,6 +218,8 @@ end
 #===============================================================================
 #
 #===============================================================================
+# TODO: Allow a foreign Pokemon::Owner to be passed into this, letting a dev set
+#       that owner's personal ID.
 def pbStartTrade(pokemonIndex, newpoke, nickname, trainerName, trainerGender = 0)
   $stats.trade_count += 1
   myPokemon = $player.party[pokemonIndex]

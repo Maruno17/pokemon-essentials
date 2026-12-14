@@ -312,7 +312,7 @@ class Battle::Visuals::PokemonDataBox < Sprite
   end
 
   def draw_owned_icon
-    return if !@battler.owned? || !@battler.opposes?(0)   # Draw for foe Pokémon only
+    return if !@battler.owned? || !@battler.opposes?   # Draw for foe Pokémon only
     owned_x = (@battler.shiny?) ? 2 : 18
     pbDrawImagePositions(self.bitmap, [["Graphics/UI/Battle/icon_own", @draw_offset_x + owned_x, 36]])
   end

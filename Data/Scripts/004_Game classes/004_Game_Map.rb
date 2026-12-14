@@ -37,7 +37,7 @@ class Game_Map
   REAL_RES_Y  = TILE_HEIGHT * Y_SUBPIXELS
 
   def self.map_data_exists?(map_id)
-    return pbRgssExists?(sprintf("Data/Map%03d.rxdata", map_id))
+    return map_id && pbRgssExists?(sprintf("Data/Map%03d.rxdata", map_id))
   end
 
   def self.load_map_data(map_id)

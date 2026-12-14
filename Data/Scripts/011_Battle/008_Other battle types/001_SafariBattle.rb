@@ -433,6 +433,7 @@ class SafariBattle
 
   def pbStartBattle
     begin
+      @internalBattle = true
       pkmn = @party2[0]
       pbSetSeen(pkmn)
       @visuals.pbStartBattle(self)

@@ -46,7 +46,8 @@ class Battle::AI::AITrainer
       sp_data = wild_battler.pokemon.species_data
       if sp_data.has_flag?("Legendary") ||
          sp_data.has_flag?("Mythical") ||
-         sp_data.has_flag?("UltraBeast")
+         sp_data.has_flag?("UltraBeast") ||
+         sp_data.has_flag?("Paradox")
         @skill = 32   # Medium skill
       end
     end
