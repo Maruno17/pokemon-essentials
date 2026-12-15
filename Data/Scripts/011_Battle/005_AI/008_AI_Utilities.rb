@@ -47,7 +47,7 @@ class Battle::AI
     case pkmn.ability_id
     when :BULLETPROOF
       move_data = GameData::Move.get(move.id)
-      return move_data.has_flag?("Bomb")
+      return move_data.kind.include?(:bomb) || move_data.has_flag?("Bomb")
     when :EARTHEATER
       return move_type == :GROUND
     when :FLASHFIRE, :WELLBAKEDBODY
@@ -60,7 +60,7 @@ class Battle::AI
       return move_type == :GRASS
     when :SOUNDPROOF
       move_data = GameData::Move.get(move.id)
-      return move_data.has_flag?("Sound")
+      return move_data.kind.include?(:sound) || move_data.has_flag?("Sound")
     when :STORMDRAIN, :WATERABSORB, :DRYSKIN
       return move_type == :WATER
     when :TELEPATHY

@@ -460,13 +460,9 @@ class Battle::AI::AIBattler
     # Prefer if this battler knows Fling and it will do a lot of damage/have an
     # additional (negative) effect when flung
     if item != :NONE && has_move_with_function?("ThrowUserItemAtTarget")
-      GameData::Item.get(item).flags.each do |flag|
-        next if !flag[/^Fling_(\d+)$/i]
-        amt = $~[1].to_i
-        ret += 1 if amt >= 80
-        ret += 1 if amt >= 100
-        break
-      end
+      amt = GameData::Item.get(item).fling_power
+      ret += 1 if amt >= 80
+      ret += 1 if amt >= 100
       if [:FLAMEORB, :KINGSROCK, :LIGHTBALL, :POISONBARB, :RAZORFANG, :TOXICORB].include?(item)
         ret += 1
       end

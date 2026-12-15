@@ -54,7 +54,7 @@ EventHandlers.add(:on_player_step_taken, :repel_counter,
     $PokemonGlobal.repel -= 1
     next if $PokemonGlobal.repel > 0
     repels = []
-    GameData::Item.each { |itm| repels.push(itm.id) if itm.has_flag?("Repel") }
+    GameData::Item.each { |itm| repels.push(itm.id) if itm.is_repel? }
     if repels.none? { |item| $bag.has?(item) }
       pbMessage(_INTL("The repellent's effect wore off!"))
       next

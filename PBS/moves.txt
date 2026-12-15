@@ -33,7 +33,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = LowerTargetSpDef1
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The user vibrates to generate a damaging sound wave. This may also lower the target's Sp. Def stat.
 #-------------------------------
@@ -59,7 +60,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = HealAllyOrDamageFoe
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks the enemy with a pollen puff that explodes. If the target is an ally, the pollen puff restores its HP instead.
 #-------------------------------
 [LEECHLIFE]
@@ -96,7 +98,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user slashes at the target by crossing its scythes, claws, or the like as if they were a pair of scissors.
 #-------------------------------
 [SIGNALBEAM]
@@ -171,7 +174,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = RaiseUserMainStats1
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The user attacks the target with powdery scales blown by the wind. This may also raise all the user's stats.
 #-------------------------------
@@ -222,7 +226,8 @@ Accuracy = 95
 TotalPP = 20
 Target = NearOther
 FunctionCode = PowerHigherWithConsecutiveUse
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user attacks by slashing the target with scythes, claws, or the like. This attack becomes more powerful if it hits in succession.
 #-------------------------------
 [PINMISSILE]
@@ -291,7 +296,8 @@ TotalPP = 20
 Target = NearOther
 Priority = 1
 FunctionCode = TargetNextFireMoveDamagesTarget
-Flags = CanProtect,CanMirrorMove,Powder
+Kind = Powder
+Flags = CanProtect,CanMirrorMove
 Description = The user covers the target in a combustible powder. If the target uses a Fire-type move, the powder explodes and damages it instead.
 #-------------------------------
 [QUIVERDANCE]
@@ -302,7 +308,7 @@ Accuracy = 0
 TotalPP = 20
 Target = User
 FunctionCode = RaiseUserSpAtkSpDefSpd1
-Flags = Dance
+Kind = Dance
 Description = The user lightly performs a beautiful, mystic dance. This raises the user's Sp. Atk, Sp. Def and Speed stats.
 #-------------------------------
 [RAGEPOWDER]
@@ -314,7 +320,7 @@ TotalPP = 20
 Target = User
 Priority = 2
 FunctionCode = RedirectAllMovesToUser
-Flags = Powder
+Kind = Powder
 Description = The user scatters a cloud of irritating powder to draw attention to itself. Opposing Pokémon can aim only at the user.
 #-------------------------------
 [SILKTRAP]
@@ -429,7 +435,8 @@ Accuracy = 0
 TotalPP = 10
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user slashes at the target after kowtowing to make the target let down its guard. This attack never misses.
 #-------------------------------
 [NIGHTDAZE]
@@ -454,7 +461,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = LowerTargetDefense1
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 20
 Description = The user crunches up the target with its sharp fangs. This may also lower the target's Defense stat.
 #-------------------------------
@@ -467,7 +475,8 @@ Accuracy = 100
 TotalPP = 15
 Target = Other
 FunctionCode = FlinchTarget
-Flags = CanProtect,CanMirrorMove,Pulse
+Kind = Pulse
+Flags = CanProtect,CanMirrorMove
 EffectChance = 20
 Description = The user releases a horrible aura imbued with ill intent. This may also make the target flinch.
 #-------------------------------
@@ -492,7 +501,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = TrapUserAndTargetInBattle
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 Description = This move prevents the user and the target from switching out until either of them faints. The effect goes away if either leaves the field.
 #-------------------------------
 [THROATCHOP]
@@ -529,7 +539,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = AlwaysCriticalHit
-Flags = Contact,CanProtect,CanMirrorMove,Punching,CannotMetronome
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user, having mastered the Dark style, strikes the target with a fierce blow. This move always lands a critical hit.
 #-------------------------------
 [NIGHTSLASH]
@@ -541,7 +552,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate
 Description = The user slashes the target the instant an opportunity arises. This move has a heightened chance of landing a critical hit.
 #-------------------------------
 [SUCKERPUNCH]
@@ -566,7 +578,8 @@ Accuracy = 90
 TotalPP = 15
 Target = NearOther
 FunctionCode = AddSpikesToFoeSide
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user slashes its shell blade at the target. Shell splinters left behind by this attack as spikes under the target.
 #-------------------------------
@@ -603,7 +616,8 @@ Accuracy = 100
 TotalPP = 25
 Target = NearOther
 FunctionCode = FlinchTarget
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 30
 Description = The target is bitten with viciously sharp fangs. This may also make the target flinch.
 #-------------------------------
@@ -664,7 +678,8 @@ Accuracy = 95
 TotalPP = 15
 Target = AllNearFoes
 FunctionCode = LowerTargetSpAtk1
-Flags = CanProtect,CanMirrorMove,Sound,CannotMetronome
+Kind = Sound
+Flags = CanProtect,CanMirrorMove,CannotMetronome
 EffectChance = 100
 Description = The user attacks the targets by crying out as if it's ranting about something. This also lowers the Sp. Atk stats of the targets.
 #-------------------------------
@@ -846,7 +861,8 @@ Accuracy = 100
 TotalPP = 20
 Target = NearOther
 FunctionCode = LowerTargetAtkSpAtk1SwitchOutUser
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = With a parting threat, the user lowers the target's Attack and Sp. Atk stats. Then it switches places with a party Pokémon.
 #-------------------------------
 [QUASH]
@@ -1008,7 +1024,8 @@ Accuracy = 100
 TotalPP = 5
 Target = AllNearFoes
 FunctionCode = LowerUserDefense1
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = The user rubs the scales on its body and makes a huge noise to attack foe Pokémon. This also lowers the user's Defense stat.
 #-------------------------------
 [COREENFORCER]
@@ -1081,7 +1098,8 @@ Accuracy = 100
 TotalPP = 10
 Target = Other
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Pulse
+Kind = Pulse
+Flags = CanProtect,CanMirrorMove
 Description = The target is attacked with a shock wave generated by the user's gaping mouth.
 #-------------------------------
 [DRAGONCLAW]
@@ -1193,7 +1211,8 @@ Accuracy = 100
 TotalPP = 20
 Target = AllNearFoes
 FunctionCode = FlinchTargetDoublePowerIfTargetInSky
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 20
 Description = The user whips up a vicious tornado to tear at opposing Pokémon. This may also make them flinch.
 #-------------------------------
@@ -1229,7 +1248,8 @@ Accuracy = 0
 TotalPP = 5
 Target = User
 FunctionCode = RaiseUserMainStats1LoseThirdOfTotalHP
-Flags = Sound,CannotMetronome,Dance
+Kind = Dance,Sound
+Flags = CannotMetronome
 Description = The user raises all its stats by using some of its own HP.
 #-------------------------------
 [DRAGONCHEER]
@@ -1250,7 +1270,7 @@ Accuracy = 0
 TotalPP = 20
 Target = User
 FunctionCode = RaiseUserAtkSpd1
-Flags = Dance
+Kind = Dance
 Description = The user vigorously performs a mystic, powerful dance that raises its Attack and Speed stats.
 #-------------------------------
 [BOLTSTRIKE]
@@ -1312,7 +1332,8 @@ Accuracy = 50
 TotalPP = 5
 Target = NearOther
 FunctionCode = ParalyzeTarget
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user attacks by firing an electric blast like a cannon. This also leaves the target with paralysis.
 #-------------------------------
@@ -1375,7 +1396,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = NormalMovesBecomeElectric
-Flags = Contact,CanProtect,CanMirrorMove,Punching,CannotMetronome
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user attacks with electrically charged fists. This move changes Normal-type moves to Electric-type moves.
 #-------------------------------
 [SUPERCELLSLAM]
@@ -1399,7 +1421,8 @@ Accuracy = 80
 TotalPP = 10
 Target = AllNearFoes
 FunctionCode = ParalyzeTargetAlwaysHitsInRain
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 20
 Description = The user summons a thunderous tempest and savagely attacks with lightning and wind. This may also leave its foes with paralysis.
 #-------------------------------
@@ -1462,7 +1485,8 @@ Accuracy = 100
 TotalPP = 10
 Target = AllNearFoes
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Sound,CannotMetronome
+Kind = Sound
+Flags = CanProtect,CanMirrorMove,CannotMetronome
 Description = The user attacks opposing Pokémon by twanging a guitar or bass guitar, causing a huge echo and strong vibration.
 #-------------------------------
 [THUNDERCAGE]
@@ -1499,7 +1523,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = ParalyzeTarget
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The target is attacked with an electrified punch. This may also leave the target with paralysis.
 #-------------------------------
@@ -1574,7 +1599,8 @@ Accuracy = 95
 TotalPP = 15
 Target = NearOther
 FunctionCode = ParalyzeFlinchTarget
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 101
 Description = The user bites with electrified fangs. This may also make the target flinch or leave it with paralysis.
 #-------------------------------
@@ -1651,7 +1677,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = PowerHigherWithUserFasterThanTarget
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = The user hurls an electric orb at the target. The faster the user is than the target, the greater the move's power.
 #-------------------------------
 [CHARGE]
@@ -1783,7 +1810,8 @@ Accuracy = 80
 TotalPP = 5
 Target = AllNearFoes
 FunctionCode = LowerTargetAttack1
-Flags = CanProtect,CanMirrorMove,CannotMetronome,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove,CannotMetronome
 EffectChance = 30
 Description = The user attacks by wrapping opposing Pokémon in fierce winds brimming with love and hate. May also lower their Attack stats.
 #-------------------------------
@@ -1835,7 +1863,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = ConfuseTargetIfTargetStatsRaisedThisTurn
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user attacks the target using its angelic voice. This also confuses the target if its stats have been raised during the turn.
 #-------------------------------
@@ -1885,7 +1914,8 @@ Accuracy = 0
 TotalPP = 15
 Target = AllNearFoes
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = Letting out a charming cry, the user does emotional damage to opposing Pokémon. This attack never misses.
 #-------------------------------
 [FAIRYWIND]
@@ -1897,7 +1927,8 @@ Accuracy = 100
 TotalPP = 30
 Target = NearOther
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks by stirring up a fairy wind to strike the target.
 #-------------------------------
 [NATURESMADNESS]
@@ -2050,7 +2081,8 @@ TotalPP = 20
 Target = NearOther
 Priority = -3
 FunctionCode = FailsIfUserDamagedThisTurn
-Flags = Contact,CanProtect,Punching
+Kind = Punching
+Flags = Contact,CanProtect
 Description = The user focuses its mind before launching a punch. This move fails if the user is hit before using the move.
 #-------------------------------
 [METEORASSAULT]
@@ -2111,7 +2143,8 @@ Accuracy = 70
 TotalPP = 5
 Target = NearOther
 FunctionCode = LowerTargetSpDef1
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The user heightens its mental focus and unleashes its power. This may also lower the target's Sp. Def stat.
 #-------------------------------
@@ -2160,7 +2193,8 @@ Accuracy = 50
 TotalPP = 5
 Target = NearOther
 FunctionCode = ConfuseTarget
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user attacks by punching the target with full concentrated power. This also confuses the target.
 #-------------------------------
@@ -2185,7 +2219,8 @@ Accuracy = 90
 TotalPP = 10
 Target = NearOther
 FunctionCode = LowerUserSpeed1
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user swings its strong, heavy fist at the target to inflict damage. This also lowers the user's Speed stat.
 #-------------------------------
 [JUMPKICK]
@@ -2209,7 +2244,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = IgnoreTargetDefSpDefEvaStatStages
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user attacks by slicing with a sword. The target's stat changes don't affect the damage inflicted by this move.
 #-------------------------------
 [THUNDEROUSKICK]
@@ -2247,7 +2283,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = UseTargetDefenseInsteadOfTargetSpDef
-Flags = CanProtect,CanMirrorMove,CannotMetronome,Slicing
+Kind = Slicing
+Flags = CanProtect,CanMirrorMove,CannotMetronome
 Description = The user cuts with its long horn. The odd power contained in the horn deals physical damage to the target.
 #-------------------------------
 [SKYUPPERCUT]
@@ -2259,7 +2296,8 @@ Accuracy = 90
 TotalPP = 15
 Target = NearOther
 FunctionCode = HitsTargetInSky
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user attacks the target with an uppercut thrown skyward with force.
 #-------------------------------
 [AURASPHERE]
@@ -2271,7 +2309,8 @@ Accuracy = 0
 TotalPP = 20
 Target = Other
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Pulse,Bomb
+Kind = Bomb,Pulse
+Flags = CanProtect,CanMirrorMove
 Description = The user lets loose a pulse of aura power from deep within its body at the target. This attack never misses.
 #-------------------------------
 [BODYPRESS]
@@ -2319,7 +2358,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = HealUserByHalfOfDamageDone
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user attacks with an energy-draining punch. The user's HP is restored by up to half the damage taken by the target.
 #-------------------------------
 [VITALTHROW]
@@ -2460,7 +2500,8 @@ TotalPP = 30
 Target = NearOther
 Priority = 1
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user throws a punch at blinding speed. This move always goes first.
 #-------------------------------
 [POWERUPPUNCH]
@@ -2472,7 +2513,8 @@ Accuracy = 100
 TotalPP = 20
 Target = NearOther
 FunctionCode = RaiseUserAttack1
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user strikes the target over and over, making the user's fists harder. This also raises the user's Attack stat.
 #-------------------------------
@@ -2681,7 +2723,7 @@ Accuracy = 0
 TotalPP = 10
 Target = User
 FunctionCode = RaiseUserAtkDefSpd1
-Flags = Dance
+Kind = Dance
 Description = The user performs an intense dance to usher in victory, raising its Attack, Defense and Speed stats.
 #-------------------------------
 [VCREATE]
@@ -2816,7 +2858,8 @@ Accuracy = 90
 TotalPP = 5
 Target = NearOther
 FunctionCode = BurnTarget
-Flags = CanProtect,CanMirrorMove,ThawsUser,Bomb,CannotMetronome
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove,ThawsUser,CannotMetronome
 EffectChance = 10
 Description = The user attacks by igniting a small stone and launching it as a fiery ball. This may also leave the target with a burn.
 #-------------------------------
@@ -2904,7 +2947,8 @@ Accuracy = 100
 TotalPP = 5
 Target = AllNearOthers
 FunctionCode = BurnTarget
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 30
 Description = The user torches everything around it in an inferno of scarlet flames. This may leave those it hits with a burn.
 #-------------------------------
@@ -2917,7 +2961,8 @@ Accuracy = 90
 TotalPP = 10
 Target = AllNearFoes
 FunctionCode = BurnTarget
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The user attacks by exhaling hot breath on opposing Pokémon. This may also leave them with a burn.
 #-------------------------------
@@ -2930,7 +2975,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = HealUserByHalfOfDamageDone
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user slashes with bitter feelings toward the living. The user's HP is restored by up to half the damage taken by the target.
 #-------------------------------
 [FLAMETHROWER]
@@ -2968,7 +3014,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = RaiseUserSpAtk1
-Flags = CanProtect,CanMirrorMove,Dance
+Kind = Dance
+Flags = CanProtect,CanMirrorMove
 EffectChance = 50
 Description = Cloaked in flames, the user attacks the target by dancing and flapping its wings. This may also raise the user's Sp. Atk stat.
 #-------------------------------
@@ -3019,7 +3066,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = RaiseUserSpAtk1
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user blows out raging flames as if singing a song, scorching the target. This also raises the user's Sp. Atk stat.
 #-------------------------------
@@ -3032,7 +3080,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = BurnTarget
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The target is attacked with a fiery punch. This may also leave the target with a burn.
 #-------------------------------
@@ -3095,7 +3144,8 @@ Accuracy = 95
 TotalPP = 15
 Target = NearOther
 FunctionCode = BurnFlinchTarget
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 101
 Description = The user bites the target with flame-cloaked fangs. This may also make the target flinch or leave it with a burn.
 #-------------------------------
@@ -3252,7 +3302,8 @@ Accuracy = 70
 TotalPP = 10
 Target = Other
 FunctionCode = ConfuseTargetAlwaysHitsInRainHitsTargetInSky
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 30
 Description = The user attacks by wrapping its opponent in a fierce wind. This may also confuse the target.
 #-------------------------------
@@ -3265,7 +3316,8 @@ Accuracy = 95
 TotalPP = 5
 Target = Other
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,HighCriticalHitRate,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove,HighCriticalHitRate
 Description = A vortex of air is shot at the target to inflict damage. This move has a heightened chance of landing a critical hit.
 #-------------------------------
 [BEAKBLAST]
@@ -3278,7 +3330,8 @@ TotalPP = 15
 Target = NearOther
 Priority = -3
 FunctionCode = BurnAttackerBeforeUserActs
-Flags = CanProtect,Bomb
+Kind = Bomb
+Flags = CanProtect
 Description = The user first heats up its beak, and then it attacks the target. Making contact with the user while it's heating up results in a burn.
 #-------------------------------
 [BLEAKWINDSTORM]
@@ -3290,7 +3343,8 @@ Accuracy = 80
 TotalPP = 10
 Target = AllNearFoes
 FunctionCode = LowerTargetSpeed1AlwaysHitsInRain
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 30
 Description = The user attacks opposing Pokémon with savagely cold winds. This may also lower the Speed stats of those it hits.
 #-------------------------------
@@ -3352,7 +3406,8 @@ Accuracy = 95
 TotalPP = 15
 Target = Other
 FunctionCode = FlinchTarget
-Flags = CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = CanProtect,CanMirrorMove
 EffectChance = 30
 Description = The user attacks with a blade of air that slices even the sky. This may also make the target flinch.
 #-------------------------------
@@ -3365,7 +3420,8 @@ Accuracy = 100
 TotalPP = 20
 Target = Other
 FunctionCode = ConfuseTarget
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user attacks the target with sound waves of deafening chatter. This also confuses the target.
 #-------------------------------
@@ -3378,7 +3434,8 @@ Accuracy = 0
 TotalPP = 20
 Target = Other
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user confounds the target with speed, then slashes. This attack never misses.
 #-------------------------------
 [AIRCUTTER]
@@ -3390,7 +3447,8 @@ Accuracy = 95
 TotalPP = 25
 Target = AllNearFoes
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing,Wind
+Kind = Slicing,Wind
+Flags = CanProtect,CanMirrorMove,HighCriticalHitRate
 Description = The user launches razor-like wind to slash opposing Pokémon. This move has a heightened chance of landing a critical hit.
 #-------------------------------
 [PLUCK]
@@ -3462,7 +3520,8 @@ Accuracy = 100
 TotalPP = 35
 Target = Other
 FunctionCode = DoublePowerIfTargetInSky
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 Description = A gust of wind is whipped up by wings and launched at the target to inflict damage.
 #-------------------------------
 [PECK]
@@ -3496,7 +3555,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = LowerTargetAttack2
-Flags = CanProtect,CanMirrorMove,Dance
+Kind = Dance
+Flags = CanProtect,CanMirrorMove
 Description = The user covers the target's body with a mass of down that harshly lowers its Attack stat.
 #-------------------------------
 [MIRRORMOVE]
@@ -3527,7 +3587,7 @@ Accuracy = 0
 TotalPP = 15
 Target = UserSide
 FunctionCode = StartUserSideDoubleSpeed
-Flags = Wind
+Kind = Wind
 Description = The user whips up a turbulent whirlwind that boosts the Speed stats of itself and its allies for four turns.
 #-------------------------------
 [ASTRALBARRAGE]
@@ -3624,7 +3684,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = LowerTargetSpDef1
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 20
 Description = The user attacks by hurling a shadowy blob at the target. This may also lower the target's Sp. Def stat.
 #-------------------------------
@@ -3700,7 +3761,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = RaiseUserMainStats1
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The user blasts the target with a gust of repulsive wind. This may also raise all the user's stats at once.
 #-------------------------------
@@ -3713,7 +3775,8 @@ Accuracy = 0
 TotalPP = 20
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user throws a punch from the shadows. This attack never misses.
 #-------------------------------
 [LASTRESPECTS]
@@ -3737,7 +3800,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = PowerHigherWithTimesHit
-Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user converts its rage into energy to attack. The more times the user has been hit by attacks, the higher the move's power.
 #-------------------------------
 [SHADOWSNEAK]
@@ -3910,7 +3974,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = TwoTurnAttackOneTurnInSun
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user gathers light on the first turn, then fills a blade with the light's energy and attacks on the next turn.
 #-------------------------------
 [PETALDANCE]
@@ -3922,7 +3987,8 @@ Accuracy = 100
 TotalPP = 10
 Target = RandomNearFoe
 FunctionCode = MultiTurnAttackConfuseUserAtEnd
-Flags = Contact,CanProtect,CanMirrorMove,Dance
+Kind = Dance
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user attacks the target by scattering petals for two to three turns. The user then becomes confused.
 #-------------------------------
 [POWERWHIP]
@@ -3995,7 +4061,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = LowerTargetSpDef1
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The user draws power from nature and fires it at the target. This may also lower the target's Sp. Def stat.
 #-------------------------------
@@ -4008,7 +4075,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate
 Description = The user handles a sharp leaf like a sword and cuts the target. This move has a heightened chance of landing a critical hit.
 #-------------------------------
 [PETALBLIZZARD]
@@ -4020,7 +4088,8 @@ Accuracy = 100
 TotalPP = 15
 Target = AllNearOthers
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 Description = The user stirs up a violent petal blizzard and damages everything around it.
 #-------------------------------
 [APPLEACID]
@@ -4096,7 +4165,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks by slamming a barrage of hard-shelled seeds down on the target from above.
 #-------------------------------
 [GIGADRAIN]
@@ -4157,7 +4227,8 @@ Accuracy = 90
 TotalPP = 10
 Target = NearOther
 FunctionCode = LowerTargetAccuracy1
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 50
 Description = The user attacks its target by encircling it in sharp leaves. This may also lower the target's accuracy.
 #-------------------------------
@@ -4195,7 +4266,8 @@ Accuracy = 85
 TotalPP = 10
 Target = NearOther
 FunctionCode = StartSyrupBombTarget
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user sets off an explosion of sticky syrup, which coats the target and lowers its Speed stat each turn for three turns.
 #-------------------------------
@@ -4220,7 +4292,8 @@ Accuracy = 95
 TotalPP = 25
 Target = AllNearFoes
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing
+Kind = Slicing
+Flags = CanProtect,CanMirrorMove,HighCriticalHitRate
 Description = Sharp-edged leaves are launched to slash at opposing Pokémon. This move has a heightened chance of landing a critical hit.
 #-------------------------------
 [TRAILBLAZE]
@@ -4305,7 +4378,8 @@ Accuracy = 100
 TotalPP = 30
 Target = NearOther
 FunctionCode = HitTwoToFiveTimes
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks by forcefully shooting seeds at the target. This move hits two to five times a row.
 #-------------------------------
 [ABSORB]
@@ -4360,7 +4434,8 @@ Accuracy = 100
 TotalPP = 40
 Target = AllNearFoes
 FunctionCode = LowerTargetSpeed2
-Flags = CanProtect,CanMirrorMove,Powder
+Kind = Powder
+Flags = CanProtect,CanMirrorMove
 Description = The user releases cotton-like spores that cling to opposing Pokémon. This harshly lowers their Speed stats.
 #-------------------------------
 [FORESTSCURSE]
@@ -4382,7 +4457,8 @@ Accuracy = 55
 TotalPP = 15
 Target = NearOther
 FunctionCode = SleepTarget
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = The user plays a pleasant melody that lulls the target into a deep sleep.
 #-------------------------------
 [GRASSYTERRAIN]
@@ -4435,7 +4511,8 @@ Accuracy = 75
 TotalPP = 15
 Target = NearOther
 FunctionCode = SleepTarget
-Flags = CanProtect,CanMirrorMove,Powder
+Kind = Powder
+Flags = CanProtect,CanMirrorMove
 Description = The user scatters a cloud of soporific dust that puts the target to sleep.
 #-------------------------------
 [SPICYEXTRACT]
@@ -4468,7 +4545,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = SleepTarget
-Flags = CanProtect,CanMirrorMove,Powder
+Kind = Powder
+Flags = CanProtect,CanMirrorMove
 Description = The user scatters bursts of spores that induce sleep.
 #-------------------------------
 [STRENGTHSAP]
@@ -4490,7 +4568,8 @@ Accuracy = 75
 TotalPP = 30
 Target = NearOther
 FunctionCode = ParalyzeTarget
-Flags = CanProtect,CanMirrorMove,Powder
+Kind = Powder
+Flags = CanProtect,CanMirrorMove
 Description = The user scatters a cloud of numbing powder that leaves the target with paralysis.
 #-------------------------------
 [SYNTHESIS]
@@ -4523,7 +4602,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = LowerUserDefSpDef1
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user smashes into the target in a full-body tackle. This also lowers the user's Defense and Sp. Def stats.
 #-------------------------------
 [PRECIPICEBLADES]
@@ -4559,7 +4639,8 @@ Accuracy = 80
 TotalPP = 10
 Target = AllNearFoes
 FunctionCode = BurnTargetAlwaysHitsInRain
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 20
 Description = The user attacks by wrapping opposing Pokémon in fierce winds and searingly hot sand. This may also leave them with a burn.
 #-------------------------------
@@ -4695,7 +4776,8 @@ Accuracy = 85
 TotalPP = 10
 Target = NearOther
 FunctionCode = LowerTargetAccuracy1
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 30
 Description = The user launches a hard-packed mud ball to attack. This may also lower the target's accuracy.
 #-------------------------------
@@ -4896,7 +4978,8 @@ Accuracy = 70
 TotalPP = 5
 Target = AllNearFoes
 FunctionCode = FreezeTargetAlwaysHitsInHail
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 10
 Description = A howling blizzard is summoned to strike opposing Pokémon. This may also leave the opposing Pokémon frozen.
 #-------------------------------
@@ -4909,7 +4992,8 @@ Accuracy = 90
 TotalPP = 10
 Target = NearOther
 FunctionCode = LowerUserSpeed1
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user swings its strong, heavy fist at the target to inflict damage. This also lowers the user's Speed stat.
 #-------------------------------
 [MOUNTAINGALE]
@@ -4972,7 +5056,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = FreezeTarget
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The target is attacked with an icy punch. This may also leave the target frozen.
 #-------------------------------
@@ -5024,7 +5109,8 @@ Accuracy = 95
 TotalPP = 15
 Target = NearOther
 FunctionCode = FreezeFlinchTarget
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 101
 Description = The user bites with cold-infused fangs. This may also make the target flinch or leave it frozen.
 #-------------------------------
@@ -5062,7 +5148,8 @@ Accuracy = 95
 TotalPP = 15
 Target = AllNearFoes
 FunctionCode = LowerTargetSpeed1
-Flags = CanProtect,CanMirrorMove,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user attacks with a gust of chilled air. This also lowers opposing Pokémon's Speed stats.
 #-------------------------------
@@ -5101,7 +5188,8 @@ Accuracy = 90
 TotalPP = 20
 Target = NearOther
 FunctionCode = MultiTurnAttackPowersUpEachTurn
-Flags = Contact,CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user attacks the target for five turns. The move's power increases each time it hits.
 #-------------------------------
 [ICICLESPEAR]
@@ -5271,7 +5359,8 @@ Accuracy = 100
 TotalPP = 10
 Target = AllNearOthers
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks everything around it with the destructive power of a terrible explosive sound.
 #-------------------------------
 [LASTRESORT]
@@ -5391,7 +5480,8 @@ Accuracy = 75
 TotalPP = 10
 Target = NearOther
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = A large egg is hurled at the target with maximum force to inflict damage.
 #-------------------------------
 [HYPERDRILL]
@@ -5427,7 +5517,8 @@ Accuracy = 100
 TotalPP = 10
 Target = AllNearFoes
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks by letting loose a horribly loud, resounding cry.
 #-------------------------------
 [RAGINGBULL]
@@ -5451,7 +5542,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = TypeIsUserFirstType
-Flags = CanProtect,CanMirrorMove,Dance
+Kind = Dance
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks the target by dancing with all its might. This move becomes the same type as the user's type.
 #-------------------------------
 [ROCKCLIMB]
@@ -5488,7 +5580,8 @@ Accuracy = 100
 TotalPP = 10
 Target = RandomNearFoe
 FunctionCode = MultiTurnAttackPreventSleeping
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks in an uproar for three turns. During that time, no Pokémon can fall asleep.
 #-------------------------------
 [BODYSLAM]
@@ -5526,7 +5619,8 @@ Accuracy = 90
 TotalPP = 15
 Target = NearOther
 FunctionCode = FlinchTarget
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 10
 Description = The user bites hard on the target with its sharp front fangs. This may also make the target flinch.
 #-------------------------------
@@ -5539,7 +5633,8 @@ Accuracy = 85
 TotalPP = 20
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The target is slugged by a punch thrown with muscle-packed power.
 #-------------------------------
 [RAZORWIND]
@@ -5551,7 +5646,8 @@ Accuracy = 100
 TotalPP = 10
 Target = AllNearFoes
 FunctionCode = TwoTurnAttack
-Flags = CanProtect,CanMirrorMove,HighCriticalHitRate,Wind
+Kind = Wind
+Flags = CanProtect,CanMirrorMove,HighCriticalHitRate
 Description = Blades of wind hit opposing Pokémon on the second turn. This move has a heightened chance of landing a critical hit.
 #-------------------------------
 [SLAM]
@@ -5625,7 +5721,8 @@ Accuracy = 100
 TotalPP = 10
 Target = AllNearFoes
 FunctionCode = SleepTargetChangeUserMeloettaForm
-Flags = CanProtect,CanMirrorMove,Sound,CannotMetronome
+Kind = Sound
+Flags = CanProtect,CanMirrorMove,CannotMetronome
 EffectChance = 10
 Description = The user sings an ancient song and attacks by appealing to the hearts of the opposing Pokémon. This may also induce sleep.
 #-------------------------------
@@ -5650,7 +5747,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = ConfuseTarget
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 20
 Description = The target is hit with rhythmically launched punches. This may also leave the target confused.
 #-------------------------------
@@ -5713,7 +5811,8 @@ Accuracy = 100
 TotalPP = 20
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate
 Description = The target is attacked with a slash of claws, scythes or the like. This move has a heightened chance of landing a critical hit.
 #-------------------------------
 [SMELLINGSALTS]
@@ -5786,7 +5885,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = UsedAfterAllyRoundWithDoublePower
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks the target with a song. If others use this move, they will act straight away, and their Rounds will be powered up.
 #-------------------------------
 [SWIFT]
@@ -5822,7 +5922,8 @@ Accuracy = 95
 TotalPP = 30
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The target is cut with a scythe, a claw or the like to inflict damage. It can also be used to cut down thin trees.
 #-------------------------------
 [RAPIDSPIN]
@@ -5847,7 +5948,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = FlinchTargetFailsIfUserNotAsleep
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 EffectChance = 30
 Description = This attack can be used only if the user is asleep. The harsh noise may also make the target flinch.
 #-------------------------------
@@ -5860,7 +5962,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = TypeAndPowerDependOnTerrain
-Flags = CanProtect,CanMirrorMove,Pulse
+Kind = Pulse
+Flags = CanProtect,CanMirrorMove
 Description = The user utilizes the energy of the terrain to attack. This move's type and power change depending on the terrain.
 #-------------------------------
 [WEATHERBALL]
@@ -5872,7 +5975,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = TypeAndPowerDependOnWeather
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = This move's type and power change depending on the weather at the time the move is used.
 #-------------------------------
 [ECHOEDVOICE]
@@ -5884,7 +5988,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = PowerHigherWithConsecutiveUseOnUserSide
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks the target with an echoing voice. If this move is used consecutively by any Pokémon, its power is boosted.
 #-------------------------------
 [FAKEOUT]
@@ -6032,7 +6137,8 @@ Accuracy = 90
 TotalPP = 10
 Target = NearOther
 FunctionCode = HitTenTimes
-Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user's fellows gather in droves to perform a combo attack that hits the target one to ten times in a row.
 #-------------------------------
 [RAGE]
@@ -6068,7 +6174,8 @@ Accuracy = 85
 TotalPP = 15
 Target = NearOther
 FunctionCode = HitTwoToFiveTimes
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The target is hit with a flurry of punches. This move hits two to five times in a row.
 #-------------------------------
 [FURYSWIPES]
@@ -6092,7 +6199,8 @@ Accuracy = 85
 TotalPP = 20
 Target = NearOther
 FunctionCode = HitTwoToFiveTimes
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = Round objects are hurled at the target. This move hits two to five times in a row.
 #-------------------------------
 [BIND]
@@ -6459,7 +6567,8 @@ Accuracy = 0
 TotalPP = 20
 Target = NearOther
 FunctionCode = LowerTargetSpAtk1
-Flags = CanMirrorMove,Sound
+Kind = Sound
+Flags = CanMirrorMove
 Description = The user tells the target a secret, and the target loses its ability to concentrate. This lowers the target's Sp. Atk stat.
 #-------------------------------
 [CONVERSION]
@@ -6651,7 +6760,8 @@ Accuracy = 100
 TotalPP = 40
 Target = AllNearFoes
 FunctionCode = LowerTargetAttack1
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = The user growls in an endearing way, making opposing Pokémon less wary. This lowers their Attack stats.
 #-------------------------------
 [GROWTH]
@@ -6692,7 +6802,7 @@ Accuracy = 0
 TotalPP = 5
 Target = UserAndAllies
 FunctionCode = CureUserPartyStatus
-Flags = Sound
+Kind = Sound
 Description = The user makes a soothing bell chime to cure the status conditions of all its fellow party Pokémon and allies.
 #-------------------------------
 [HELPINGHAND]
@@ -6724,7 +6834,7 @@ Accuracy = 0
 TotalPP = 40
 Target = UserAndAllies
 FunctionCode = RaiseTargetAttack1
-Flags = Sound
+Kind = Sound
 Description = The user howls loudly to rouse itself and its allies. This raises their Attack stats.
 #-------------------------------
 [LASERFOCUS]
@@ -6882,7 +6992,8 @@ Accuracy = 0
 TotalPP = 30
 Target = NearOther
 FunctionCode = LowerTargetAtkSpAtk1
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = Letting out a noble roar, the user intimidates the target and lowers the target's Attack and Sp. Atk stats.
 #-------------------------------
 [ODORSLEUTH]
@@ -6915,7 +7026,7 @@ Accuracy = 0
 TotalPP = 5
 Target = AllBattlers
 FunctionCode = StartPerishCountsForAllBattlers
-Flags = Sound
+Kind = Sound
 Description = Any Pokémon that hears this song faints in three turns, unless it switches out of battle.
 #-------------------------------
 [PLAYNICE]
@@ -7022,7 +7133,8 @@ TotalPP = 20
 Target = NearOther
 Priority = -6
 FunctionCode = SwitchOutTargetStatusMove
-Flags = CanMirrorMove,Sound
+Kind = Sound
+Flags = CanMirrorMove
 Description = The target is scared off, and a different Pokémon is dragged out. In the wild, this ends a battle against a single Pokémon.
 #-------------------------------
 [SAFEGUARD]
@@ -7054,7 +7166,8 @@ Accuracy = 85
 TotalPP = 40
 Target = NearOther
 FunctionCode = LowerTargetDefense2
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = An earsplitting screech harshly lowers the target's Defense stat.
 #-------------------------------
 [SHARPEN]
@@ -7107,7 +7220,8 @@ Accuracy = 55
 TotalPP = 15
 Target = NearOther
 FunctionCode = SleepTarget
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = A soothing lullaby is sung in a beautiful voice that puts the target to sleep.
 #-------------------------------
 [SKETCH]
@@ -7221,7 +7335,8 @@ Accuracy = 55
 TotalPP = 20
 Target = NearOther
 FunctionCode = ConfuseTarget
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = The user generates odd sound waves from its body that confuse the target.
 #-------------------------------
 [SWAGGER]
@@ -7264,7 +7379,7 @@ Accuracy = 0
 TotalPP = 20
 Target = User
 FunctionCode = RaiseUserAttack2
-Flags = Dance
+Kind = Dance
 Description = A frenetic dance to uplift the fighting spirit. This sharply raises the user's Attack stat.
 #-------------------------------
 [TAILWHIP]
@@ -7307,7 +7422,8 @@ Accuracy = 100
 TotalPP = 20
 Target = AllNearOthers
 FunctionCode = ConfuseTarget
-Flags = CanProtect,CanMirrorMove,Dance
+Kind = Dance
+Flags = CanProtect,CanMirrorMove
 Description = The user performs a wobbly dance that confuses every Pokémon around it.
 #-------------------------------
 [TICKLE]
@@ -7352,7 +7468,8 @@ TotalPP = 20
 Target = NearOther
 Priority = -6
 FunctionCode = SwitchOutTargetStatusMove
-Flags = CanMirrorMove,Wind
+Kind = Wind
+Flags = CanMirrorMove
 Description = The target is blown away, and a different Pokémon is dragged out. In the wild, this ends a battle against a single Pokémon.
 #-------------------------------
 [WISH]
@@ -7459,7 +7576,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = PoisonTarget
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 30
 Description = The user hurls unsanitary sludge at the target to inflict damage. This may also poison the target.
 #-------------------------------
@@ -7498,7 +7616,8 @@ Accuracy = 100
 TotalPP = 20
 Target = NearOther
 FunctionCode = PoisonTarget
-Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove,HighCriticalHitRate
 EffectChance = 10
 Description = A slashing attack with a poisonous blade that may also poison the target. This move has a heightened chance of landing a critical hit.
 #-------------------------------
@@ -7561,7 +7680,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = BadPoisonTarget
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 50
 Description = The user bites the target with toxic fangs. This may also leave the target badly poisoned.
 #-------------------------------
@@ -7600,7 +7720,8 @@ Accuracy = 100
 TotalPP = 20
 Target = NearOther
 FunctionCode = LowerTargetSpDef2
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user attacks by spitting fluid that works to melt the target. This also harshly lowers the target's Sp. Def stat.
 #-------------------------------
@@ -7715,7 +7836,8 @@ Accuracy = 75
 TotalPP = 35
 Target = NearOther
 FunctionCode = PoisonTarget
-Flags = CanProtect,CanMirrorMove,Powder
+Kind = Powder
+Flags = CanProtect,CanMirrorMove
 Description = The user scatters a cloud of poisonous dust that poisons the target.
 #-------------------------------
 [PURIFY]
@@ -7877,7 +7999,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = LowerTargetSpAtk1
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 50
 Description = A mist-like flurry of down envelops and damages the target. This may also lower the target's Sp. Atk stat.
 #-------------------------------
@@ -7916,7 +8039,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = RemoveScreens
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user attacks by biting the target with its psychic capabilities. This move can also break barriers on the target's side.
 #-------------------------------
 [EERIESPELL]
@@ -7928,7 +8052,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = LowerPPOfTargetLastMoveBy3
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user attacks with its tremendous psychic power. This also drains 3 PP from the move last used by the target.
 #-------------------------------
@@ -8004,7 +8129,8 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = IncreasePowerInElectricTerrain
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user rends the target with an ethereal blade. This move's power is boosted by 50 percent if the user is on Electric Terrain.
 #-------------------------------
 [PSYSHOCK]
@@ -8041,7 +8167,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = StartTargetCannotHeal
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user attacks the target with unpleasant sound waves. For two turns, the target is prevented from recovering HP.
 #-------------------------------
@@ -8067,7 +8194,8 @@ Accuracy = 100
 TotalPP = 20
 Target = NearOther
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing
+Kind = Slicing
+Flags = CanProtect,CanMirrorMove,HighCriticalHitRate
 Description = The user tears at the target with blades formed by psychic power. This move has a heightened chance of landing a critical hit.
 #-------------------------------
 [PSYSHIELDBASH]
@@ -8283,7 +8411,8 @@ Accuracy = 0
 TotalPP = 10
 Target = Other
 FunctionCode = HealTargetHalfOfTotalHP
-Flags = CanProtect,Pulse
+Kind = Pulse
+Flags = CanProtect
 Description = The user emits a healing pulse that restores the target's HP by up to half its max HP.
 #-------------------------------
 [HEALINGWISH]
@@ -8378,7 +8507,7 @@ Accuracy = 0
 TotalPP = 10
 Target = User
 FunctionCode = UserFaintsHealAndCureReplacementRestorePP
-Flags = Dance
+Kind = Dance
 Description = The user faints. In return, the Pokémon taking its place will have its HP and PP restored and status conditions cured.
 #-------------------------------
 [MAGICCOAT]
@@ -8400,7 +8529,8 @@ Accuracy = 100
 TotalPP = 20
 Target = NearOther
 FunctionCode = SetTargetTypesToPsychic
-Flags = CanProtect,CanMirrorMove,Powder
+Kind = Powder
+Flags = CanProtect,CanMirrorMove
 Description = The user scatters a cloud of magic powder that changes the target's type to Psychic.
 #-------------------------------
 [MAGICROOM]
@@ -8627,7 +8757,8 @@ Accuracy = 90
 TotalPP = 5
 Target = NearOther
 FunctionCode = AttackAndSkipNextTurn
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = The user launches a huge boulder at the target to attack. The user can't move on the next turn.
 #-------------------------------
 [METEORBEAM]
@@ -8676,7 +8807,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanMirrorMove
 Description = The user wields the light that has accumulated atop its head to cleave the target. This move hits through protections.
 #-------------------------------
 [POWERGEM]
@@ -8713,7 +8845,8 @@ Accuracy = 90
 TotalPP = 15
 Target = NearOther
 FunctionCode = AddStealthRocksToFoeSide
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user swings its stone axes at the target. Stone splinters left behind by this attack float around the target.
 #-------------------------------
@@ -8814,7 +8947,8 @@ Accuracy = 90
 TotalPP = 10
 Target = NearOther
 FunctionCode = HitTwoToFiveTimes
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks by hurling hard rocks at the target. This move hits two to five times in a row.
 #-------------------------------
 [ROCKPOLISH]
@@ -8835,7 +8969,7 @@ Accuracy = 0
 TotalPP = 10
 Target = BothSides
 FunctionCode = StartSandstormWeather
-Flags = Wind
+Kind = Wind
 Description = Summons a five-turn sandstorm to damage all Pokémon except Rock, Ground and Steel types. Also boosts the Sp. Def stats of Rock types.
 #-------------------------------
 [STEALTHROCK]
@@ -8950,7 +9084,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user wields a large, powerful sword using its whole body and cuts the target in a vigorous attack.
 #-------------------------------
 [IRONTAIL]
@@ -8999,7 +9134,8 @@ Accuracy = 90
 TotalPP = 10
 Target = NearOther
 FunctionCode = RaiseUserAttack1
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 20
 Description = The target is hit with a hard punch fired like a meteor. This may also raise the user's Attack stat.
 #-------------------------------
@@ -9089,7 +9225,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = HitTwoTimesFlinchTarget
-Flags = Contact,CanProtect,Punching,CannotMetronome
+Kind = Punching
+Flags = Contact,CanProtect,CannotMetronome
 EffectChance = 30
 Description = The user uses the hex nut in its chest as an axis to spin, striking the target twice in a row. This may also make the target flinch.
 #-------------------------------
@@ -9102,7 +9239,8 @@ Accuracy = 0
 TotalPP = 20
 Target = NearOther
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 Description = The user launches steel bombs that stick to the target. This attack never misses.
 #-------------------------------
 [GEARGRIND]
@@ -9139,7 +9277,8 @@ Accuracy = 0
 TotalPP = 10
 Target = NearOther
 FunctionCode = HitTwoTimes
-Flags = CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = CanProtect,CanMirrorMove
 Description = The user attacks by launching particle blades at the target twice in a row. This attack never misses.
 #-------------------------------
 [BULLETPUNCH]
@@ -9152,7 +9291,8 @@ TotalPP = 30
 Target = NearOther
 Priority = 1
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user strikes the target with tough punches as fast as bullets. This move always goes first.
 #-------------------------------
 [GYROBALL]
@@ -9164,7 +9304,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = PowerHigherWithTargetFasterThanUser
-Flags = Contact,CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user tackles the target with a high-speed spin. The slower the user is than the target, the greater the move's power.
 #-------------------------------
 [HARDPRESS]
@@ -9252,7 +9393,8 @@ Accuracy = 85
 TotalPP = 40
 Target = NearOther
 FunctionCode = LowerTargetSpDef2
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 Description = A horrible sound like scraping metal harshly lowers the target's Sp. Def stat.
 #-------------------------------
 [SHELTER]
@@ -9332,7 +9474,8 @@ Accuracy = 85
 TotalPP = 10
 Target = AllNearFoes
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,Pulse,CannotMetronome
+Kind = Pulse
+Flags = CanProtect,CanMirrorMove,CannotMetronome
 Description = The user attacks opposing Pokémon with countless beams of light that glow a deep and brilliant blue.
 #-------------------------------
 [STEAMERUPTION]
@@ -9394,7 +9537,8 @@ Accuracy = 100
 TotalPP = 10
 Target = AllNearOthers
 FunctionCode = CureTargetBurn
-Flags = CanProtect,CanMirrorMove,Sound
+Kind = Sound
+Flags = CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user bursts into song, emitting many bubbles. Any Pokémon suffering from a burn will be cured by the touch of these bubbles.
 #-------------------------------
@@ -9419,7 +9563,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = DoublePowerIfTargetNotActed
-Flags = Contact,CanProtect,CanMirrorMove,Biting
+Kind = Biting
+Flags = Contact,CanProtect,CanMirrorMove
 Description = The user rends the target with its hard gills. This move's power is doubled if the user moves before the target.
 #-------------------------------
 [LIQUIDATION]
@@ -9444,7 +9589,8 @@ Accuracy = 100
 TotalPP = 10
 Target = NearOther
 FunctionCode = RaiseUserSpeed1
-Flags = Contact,CanProtect,CanMirrorMove,Dance
+Kind = Dance
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 100
 Description = The user toys with the target and attacks it using light and fluid dance steps. This also raises the user's Speed stat.
 #-------------------------------
@@ -9531,7 +9677,8 @@ Accuracy = 95
 TotalPP = 10
 Target = NearOther
 FunctionCode = LowerTargetDefense1
-Flags = Contact,CanProtect,CanMirrorMove,Slicing
+Kind = Slicing
+Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 50
 Description = The user cuts the target with sharp shells to inflict damage. This may also lower the target's Defense stat.
 #-------------------------------
@@ -9544,7 +9691,8 @@ Accuracy = 100
 TotalPP = 20
 Target = NearOther
 FunctionCode = None
-Flags = CanProtect,CanMirrorMove,HighCriticalHitRate,Slicing
+Kind = Slicing
+Flags = CanProtect,CanMirrorMove,HighCriticalHitRate
 Description = The user expels pressurized water to cut at the target like a blade. This move has a heightened chance of landing a critical hit.
 #-------------------------------
 [BRINE]
@@ -9581,7 +9729,8 @@ Accuracy = 85
 TotalPP = 10
 Target = NearOther
 FunctionCode = LowerTargetAccuracy1
-Flags = CanProtect,CanMirrorMove,Bomb
+Kind = Bomb
+Flags = CanProtect,CanMirrorMove
 EffectChance = 50
 Description = The user attacks by spraying ink in the target's face. This may also lower the target's accuracy.
 #-------------------------------
@@ -9607,7 +9756,8 @@ TotalPP = 15
 Target = NearOther
 Priority = 1
 FunctionCode = None
-Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome,Punching
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user summons a torrent around its fist and punches at blinding speed. This move always goes first.
 #-------------------------------
 [WATERPULSE]
@@ -9619,7 +9769,8 @@ Accuracy = 100
 TotalPP = 20
 Target = Other
 FunctionCode = ConfuseTarget
-Flags = CanProtect,CanMirrorMove,Pulse
+Kind = Pulse
+Flags = CanProtect,CanMirrorMove
 EffectChance = 20
 Description = The user attacks the target with a pulsing blast of water. This may also confuse the target.
 #-------------------------------
@@ -9719,7 +9870,8 @@ Accuracy = 100
 TotalPP = 5
 Target = NearOther
 FunctionCode = HitThreeTimesAlwaysCriticalHit
-Flags = Contact,CanProtect,CanMirrorMove,Punching,CannotMetronome
+Kind = Punching
+Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user, having mastered the Water style, strikes the target three times in a row. This move always lands a critical hit.
 #-------------------------------
 [WATERSHURIKEN]

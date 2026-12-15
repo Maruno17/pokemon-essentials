@@ -42,6 +42,7 @@ class Battle::Move
     @pp              = move.pp   # Can be changed with Mimic/Transform
     @target          = move.target
     @priority        = move.priority
+    @kind            = move.kind
     @flags           = move.flags.clone
     @addlEffect      = move.effect_chance
     @powerBoost      = false   # For Aerilate, Pixilate, Refrigerate, Galvanize, Dragonize
@@ -128,20 +129,20 @@ class Battle::Move
   def canMagicCoat?;                return false; end
   def additionalEffectAffectsUser?; return false; end   # Shield Dust doesn't stop it if true
 
+  def bitingMove?;        return @kind.include?(:biting) || @flags.any? { |f| f[/^Biting$/i] };     end
+  def bombMove?;          return @kind.include?(:bomb) || @flags.any? { |f| f[/^Bomb$/i] };         end
+  def danceMove?;         return @kind.include?(:dance) || @flags.any? { |f| f[/^Dance$/i] };       end
+  def powderMove?;        return @kind.include?(:powder) || @flags.any? { |f| f[/^Powder$/i] };     end
+  def pulseMove?;         return @kind.include?(:pulse) || @flags.any? { |f| f[/^Pulse$/i] };       end
+  def punchingMove?;      return @kind.include?(:punching) || @flags.any? { |f| f[/^Punching$/i] }; end
+  def slicingMove?;       return @kind.include?(:slicing) || @flags.any? { |f| f[/^Slicing$/i] };   end
+  def soundMove?;         return @kind.include?(:sound) || @flags.any? { |f| f[/^Sound$/i] };       end
+  def windMove?;          return @kind.include?(:wind) || @flags.any? { |f| f[/^Wind$/i] };         end
   def contactMove?;       return @flags.any? { |f| f[/^Contact$/i] };             end
   def canProtectAgainst?; return @flags.any? { |f| f[/^CanProtect$/i] };          end
   def canMirrorMove?;     return @flags.any? { |f| f[/^CanMirrorMove$/i] };       end
   def thawsUser?;         return @flags.any? { |f| f[/^ThawsUser$/i] };           end
   def highCriticalRate?;  return @flags.any? { |f| f[/^HighCriticalHitRate$/i] }; end
-  def bitingMove?;        return @flags.any? { |f| f[/^Biting$/i] };              end
-  def punchingMove?;      return @flags.any? { |f| f[/^Punching$/i] };            end
-  def soundMove?;         return @flags.any? { |f| f[/^Sound$/i] };               end
-  def powderMove?;        return @flags.any? { |f| f[/^Powder$/i] };              end
-  def pulseMove?;         return @flags.any? { |f| f[/^Pulse$/i] };               end
-  def bombMove?;          return @flags.any? { |f| f[/^Bomb$/i] };                end
-  def danceMove?;         return @flags.any? { |f| f[/^Dance$/i] };               end
-  def slicingMove?;       return @flags.any? { |f| f[/^Slicing$/i] };             end
-  def windMove?;          return @flags.any? { |f| f[/^Wind$/i] };                end
   # Causes perfect accuracy and double damage if target used Minimize. Perfect accuracy only with Gen 6+ mechanics.
   def tramplesMinimize?;  return @flags.any? { |f| f[/^TramplesMinimize$/i] };    end
 

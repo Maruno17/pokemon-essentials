@@ -331,7 +331,7 @@ Battle::AI::Handlers::MoveFailureCheck.add("ThrowUserItemAtTarget",
     item = user.item
     next true if !item || !user.item_active? || user.battler.unlosableItem?(item)
     next true if item.is_berry? && !user.battler.canConsumeBerry?
-    next true if item.flags.none? { |f| f[/^Fling_/i] }
+    next true if item.fling_power == 0
     next false
   }
 )

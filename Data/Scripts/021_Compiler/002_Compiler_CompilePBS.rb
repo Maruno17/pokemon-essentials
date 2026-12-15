@@ -419,6 +419,22 @@ module Compiler
       print _INTL("Warning: Move {1} is defined as Physical or Special but has a base damage of 0. Changing it to a Status move.", hash[:real_name]) + "\n" + FileLineData.linereport
       hash[:category] = 2
     end
+    # Convert certain flags into a kind
+    if (!hash[:kind] || hash[:kind].length < GameData::Move::SCHEMA["Kind"][1].length) &&
+       hash[:flags] && !hash[:flags].empty?
+      GameData::Move::MOVE_KINDS.each_pair do |name, id|
+        hash[:flags].each_with_index do |flag, i|
+          next if flag.downcase != name.downcase
+          hash[:kind] ||= []
+          hash[:kind].push(id)
+          hash[:kind].uniq!
+          hash[:flags][i] = nil
+          break if hash[:kind].length >= GameData::Move::SCHEMA["Kind"][1].length
+        end
+        hash[:flags].compact!
+        break if hash[:kind] && hash[:kind].length >= GameData::Move::SCHEMA["Kind"][1].length
+      end
+    end
   end
 
   def validate_all_compiled_moves
@@ -450,6 +466,41 @@ module Compiler
         raise _INTL("Invalid pocket number {1} for item {2}.", hash[:pocket], hash[:id])
       end
       hash[:pocket] = all_pockets[hash[:pocket] - 1]
+    end
+    # Convert certain flags into a kind
+    if !hash[:kind] && hash[:flags] && !hash[:flags].empty?
+      GameData::Item::ITEM_KINDS.each_pair do |name, id|
+        hash[:flags].each_with_index do |flag, i|
+          next if flag.downcase != name.downcase
+          hash[:kind] = id
+          hash[:flags][i] = nil
+          break
+        end
+        hash[:flags].compact!
+        break if hash[:kind]
+      end
+    end
+    # Convert certain flags into FlingPower
+    if !hash[:fling_power] && hash[:flags] && !hash[:flags].empty?
+      hash[:flags].each_with_index do |flag, i|
+        next if !flag[/^Fling_(\d+)$/i]
+        hash[:fling_power] = $~[1].to_i
+        hash[:flags][i] = nil
+        break
+      end
+      hash[:flags].compact!
+    end
+    # Convert certain flags into NaturalGift
+    if !hash[:natural_gift] && hash[:flags] && !hash[:flags].empty?
+      hash[:flags].each_with_index do |flag, i|
+        next if !flag[/^NaturalGift_(\w+)_(\d+)$/i]
+        hash[:natural_gift] = [$~[1].to_sym, $~[2].to_i]
+        hash[:natural_gift] = nil if !GameData::Type.exists?(hash[:natural_gift][0]) || hash[:natural_gift][1] == 0
+        next if !hash[:natural_gift]
+        hash[:flags][i] = nil
+        break
+      end
+      hash[:flags].compact!
     end
   end
 

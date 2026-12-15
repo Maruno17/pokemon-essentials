@@ -1516,8 +1516,7 @@ class Battle::Move::TypeAndPowerDependOnUserBerry < Battle::Move
   def pbMoveFailed?(user, targets)
     # NOTE: Unnerve does not stop a Pokémon using this move.
     item = user.item
-    if !item || !item.is_berry? || !user.itemActive? ||
-       item.flags.none? { |f| f[/^NaturalGift_/i] }
+    if !item || !item.is_berry? || !user.itemActive? || !item.natural_gift
       @battle.pbDisplay(_INTL("But it failed!"))
       return true
     end
@@ -1525,23 +1524,12 @@ class Battle::Move::TypeAndPowerDependOnUserBerry < Battle::Move
   end
 
   def pbBaseType(user)
-    ret = :NORMAL
-    item = user.item
-    item&.flags.each do |flag|
-      next if !flag[/^NaturalGift_(\w+)_(?:\d+)$/i]
-      typ = $~[1].to_sym
-      ret = typ if GameData::Type.exists?(typ)
-      break
-    end
-    return ret
+    return user.item.natural_gift[0] if user.item&.natural_gift
+    return :NORMAL
   end
 
   def pbBasePower(base_power, user, target)
-    if user.item.id
-      GameData::Item.get(user.item.id).flags.each do |flag|
-        return [$~[1].to_i, 10].max if flag[/^NaturalGift_(?:\w+)_(\d+)$/i]
-      end
-    end
+    return [user.item.natural_gift[1], 10].max if user.item&.natural_gift
     return 1
   end
 

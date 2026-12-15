@@ -183,7 +183,7 @@ class Battle
     @nextPickupUse     = 0
     @struggle          = Move::Struggle.new(self, nil)
     @mega_rings        = []
-    GameData::Item.each { |item| @mega_rings.push(item.id) if item.has_flag?("MegaRing") }
+    GameData::Item.each { |item| @mega_rings.push(item.id) if item.is_mega_ring? }
     @battleAI          = AI.new(self)
   end
 

@@ -1648,8 +1648,7 @@ Battle::AI::Handlers::MoveBasePower.add("TypeDependsOnUserIVs",
 Battle::AI::Handlers::MoveFailureCheck.add("TypeAndPowerDependOnUserBerry",
   proc { |move, user, ai, battle|
     item = user.item
-    next true if !item || !item.is_berry? || !user.item_active?
-    next true if item.flags.none? { |f| f[/^NaturalGift_/i] }
+    next true if !item || !item.is_berry? || !user.item_active? || !item.natural_gift
     next false
   }
 )

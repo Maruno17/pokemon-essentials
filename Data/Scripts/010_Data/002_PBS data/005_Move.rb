@@ -13,6 +13,7 @@ module GameData
     attr_reader :target
     attr_reader :priority
     attr_reader :function_code
+    attr_reader :kind
     attr_reader :flags
     attr_reader :effect_chance
     attr_reader :real_description
@@ -21,6 +22,17 @@ module GameData
     DATA = {}
     DATA_FILENAME = "moves.dat"
     PBS_BASE_FILENAME = "moves"
+    MOVE_KINDS = {
+      "Biting"   => :biting,
+      "Bomb"     => :bomb,
+      "Dance"    => :dance,
+      "Powder"   => :powder,
+      "Pulse"    => :pulse,
+      "Punching" => :punching,
+      "Slicing"  => :slicing,
+      "Sound"    => :sound,
+      "Wind"     => :wind
+    }
     SCHEMA = {
       "SectionName"  => [:id,               "m"],
       "Name"         => [:real_name,        "s"],
@@ -32,6 +44,7 @@ module GameData
       "Target"       => [:target,           "e", :Target],
       "Priority"     => [:priority,         "i"],
       "FunctionCode" => [:function_code,    "s"],
+      "Kind"         => [:kind,             "eE", MOVE_KINDS, MOVE_KINDS],
       "Flags"        => [:flags,            "*s"],
       "EffectChance" => [:effect_chance,    "u"],
       "Description"  => [:real_description, "q"]
@@ -54,6 +67,7 @@ module GameData
       @target           = hash[:target]           || :None
       @priority         = hash[:priority]         || 0
       @function_code    = hash[:function_code]    || "None"
+      @kind             = hash[:kind]             || []
       @flags            = hash[:flags]            || []
       @flags            = [@flags] if !@flags.is_a?(Array)
       @effect_chance    = hash[:effect_chance]    || 0
@@ -108,17 +122,7 @@ module GameData
         when "TypeDependsOnUserIVs"
           return pbHiddenPower(pkmn)[0]
         when "TypeAndPowerDependOnUserBerry"
-          item_data = pkmn.item
-          if item_data
-            ret = nil
-            item_data.flags.each do |flag|
-              next if !flag[/^NaturalGift_(\w+)_(?:\d+)$/i]
-              typ = $~[1].to_sym
-              ret = typ if GameData::Type.exists?(typ)
-              break
-            end
-            return ret if ret
-          end
+          return pkmn.item.natural_gift[0] if pkmn.item&.natural_gift
           return :NORMAL
         when "TypeDependsOnUserPlate"
           item_types = {
@@ -207,19 +211,10 @@ module GameData
         when "TypeDependsOnUserIVs"
           return pbHiddenPower(pkmn)[1]
         when "TypeAndPowerDependOnUserBerry"
-          item_data = pkmn.item
-          item_data&.flags.each do |flag|
-            return [$~[1].to_i, 10].max if flag[/^NaturalGift_(?:\w+)_(\d+)$/i]
-          end
+          return [pkmn.item.natural_gift[1], 10].max if pkmn.item&.natural_gift
           return 1
         when "ThrowUserItemAtTarget"
-          item_data = pkmn.item
-          if item_data
-            item_data.flags.each do |flag|
-              return [$~[1].to_i, 10].max if flag[/^Fling_(\d+)$/i]
-            end
-            return 10
-          end
+          return [pkmn.item.fling_power, 10].max if pkmn.item&.fling_power
           return 0
         when "PowerHigherWithUserHP"
           return [150 * pkmn.hp / pkmn.totalhp, 1].max

@@ -4,27 +4,30 @@
 Name = Repel
 NamePlural = Repels
 Pocket = Items
+Kind = Repel
 Price = 400
 FieldUse = Direct
-Flags = Repel,Fling_30
+FlingPower = 30
 Description = An item that prevents low-level wild Pokémon from jumping out at you for 100 steps after its use.
 #-------------------------------
 [SUPERREPEL]
 Name = Super Repel
 NamePlural = Super Repels
 Pocket = Items
+Kind = Repel
 Price = 700
 FieldUse = Direct
-Flags = Repel,Fling_30
+FlingPower = 30
 Description = An item that prevents low-level wild Pokémon from jumping out at you for 200 steps after its use.
 #-------------------------------
 [MAXREPEL]
 Name = Max Repel
 NamePlural = Max Repels
 Pocket = Items
+Kind = Repel
 Price = 900
 FieldUse = Direct
-Flags = Repel,Fling_30
+FlingPower = 30
 Description = An item that prevents low-level wild Pokémon from jumping out at you for 250 steps after its use.
 #-------------------------------
 [BLACKFLUTE]
@@ -33,7 +36,7 @@ NamePlural = Black Flutes
 Pocket = Items
 Price = 400
 FieldUse = Direct
-Flags = Fling_30
+FlingPower = 30
 Consumable = false
 Description = A flute made from black glass. It makes it easier to encounter high-level Pokémon in the place you use it.
 #-------------------------------
@@ -43,7 +46,7 @@ NamePlural = White Flutes
 Pocket = Items
 Price = 500
 FieldUse = Direct
-Flags = Fling_30
+FlingPower = 30
 Consumable = false
 Description = A flute made from white glass. It makes it easier to encounter low-level Pokémon in the place you use it.
 #-------------------------------
@@ -55,7 +58,7 @@ PortionNamePlural = jars of Honey
 Pocket = Items
 Price = 300
 FieldUse = Direct
-Flags = Fling_30
+FlingPower = 30
 Description = A sweet honey with a lush aroma that attracts wild Pokémon when it is used in tall grass, in caves or elsewhere.
 #-------------------------------
 [ESCAPEROPE]
@@ -64,7 +67,7 @@ NamePlural = Escape Ropes
 Pocket = Items
 Price = 1000
 FieldUse = Direct
-Flags = Fling_30
+FlingPower = 30
 Description = A long and durable rope. Use it to escape instantly from locations like caves or dungeons.
 #-------------------------------
 [REDSHARD]
@@ -72,7 +75,7 @@ Name = Red Shard
 NamePlural = Red Shards
 Pocket = Items
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = A small red shard. It appears to be a fragment of some sort of implement made long ago.
 #-------------------------------
 [YELLOWSHARD]
@@ -80,7 +83,7 @@ Name = Yellow Shard
 NamePlural = Yellow Shards
 Pocket = Items
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = A small yellow shard. It appears to be a fragment of some sort of implement made long ago.
 #-------------------------------
 [BLUESHARD]
@@ -88,7 +91,7 @@ Name = Blue Shard
 NamePlural = Blue Shards
 Pocket = Items
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = A small blue shard. It appears to be a fragment of some sort of implement made long ago.
 #-------------------------------
 [GREENSHARD]
@@ -96,251 +99,272 @@ Name = Green Shard
 NamePlural = Green Shards
 Pocket = Items
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = A small green shard. It appears to be a fragment of some sort of implement made long ago.
 #-------------------------------
 [FIRESTONE]
 Name = Fire Stone
 NamePlural = Fire Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_30
+FlingPower = 30
 Description = A peculiar stone that can make certain species of Pokémon evolve. It has a fiery orange heart.
 #-------------------------------
 [THUNDERSTONE]
 Name = Thunder Stone
 NamePlural = Thunder Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_30
+FlingPower = 30
 Description = A peculiar stone that can make certain species of Pokémon evolve. It has a distinct thunderbolt pattern.
 #-------------------------------
 [WATERSTONE]
 Name = Water Stone
 NamePlural = Water Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_30
+FlingPower = 30
 Description = A peculiar stone that can make certain species of Pokémon evolve. It is the clear blue of a deep pool.
 #-------------------------------
 [LEAFSTONE]
 Name = Leaf Stone
 NamePlural = Leaf Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_30
+FlingPower = 30
 Description = A peculiar stone that can make certain species of Pokémon evolve. It has an unmistakable leaf pattern.
 #-------------------------------
 [MOONSTONE]
 Name = Moon Stone
 NamePlural = Moon Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_30
+FlingPower = 30
 Description = A peculiar stone that can make certain species of Pokémon evolve. It is dark like the night sky.
 #-------------------------------
 [SUNSTONE]
 Name = Sun Stone
 NamePlural = Sun Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_30
+FlingPower = 30
 Description = A peculiar stone that can make certain species of Pokémon evolve. It burns as red as the evening sun.
 #-------------------------------
 [DUSKSTONE]
 Name = Dusk Stone
 NamePlural = Dusk Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_80
+FlingPower = 80
 Description = A peculiar stone that can make certain species of Pokémon evolve. It holds dark shadows within it.
 #-------------------------------
 [DAWNSTONE]
 Name = Dawn Stone
 NamePlural = Dawn Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_80
+FlingPower = 80
 Description = A peculiar stone that can make certain species of Pokémon evolve. It sparkles like a glittering eye.
 #-------------------------------
 [SHINYSTONE]
 Name = Shiny Stone
 NamePlural = Shiny Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_80
+FlingPower = 80
 Description = A peculiar stone that can make certain species of Pokémon evolve. It shines with a dazzling light.
 #-------------------------------
 [ICESTONE]
 Name = Ice Stone
 NamePlural = Ice Stones
 Pocket = Items
+Kind = EvolutionStone
 Price = 3000
 BPPrice = 16
 FieldUse = OnPokemon
-Flags = EvolutionStone,Fling_30
+FlingPower = 30
 Description = A peculiar stone that can make certain species of Pokémon evolve. It has a snowflake pattern in it.
 #-------------------------------
 [REDAPRICORN]
 Name = Red Apricorn
 NamePlural = Red Apricorns
 Pocket = Items
+Kind = Apricorn
 Price = 20
-Flags = Apricorn
 Description = A red Apricorn. It has a pungent scent that assails the nostrils.
 #-------------------------------
 [YELLOWAPRICORN]
 Name = Yellow Apricorn
 NamePlural = Yellow Apricorns
 Pocket = Items
+Kind = Apricorn
 Price = 20
-Flags = Apricorn
 Description = A yellow Apricorn. It has a light, refreshing scent.
 #-------------------------------
 [BLUEAPRICORN]
 Name = Blue Apricorn
 NamePlural = Blue Apricorns
 Pocket = Items
+Kind = Apricorn
 Price = 20
-Flags = Apricorn
 Description = A blue Apricorn. It has a slightly grassy smell to it.
 #-------------------------------
 [GREENAPRICORN]
 Name = Green Apricorn
 NamePlural = Green Apricorns
 Pocket = Items
+Kind = Apricorn
 Price = 20
-Flags = Apricorn
 Description = A green Apricorn. It has a mysterious and aromatic scent.
 #-------------------------------
 [PINKAPRICORN]
 Name = Pink Apricorn
 NamePlural = Pink Apricorns
 Pocket = Items
+Kind = Apricorn
 Price = 20
-Flags = Apricorn
 Description = A pink Apricorn. It has a pleasantly sweet scent.
 #-------------------------------
 [WHITEAPRICORN]
 Name = White Apricorn
 NamePlural = White Apricorns
 Pocket = Items
+Kind = Apricorn
 Price = 20
-Flags = Apricorn
 Description = A white Apricorn. It doesn't have any aroma at all.
 #-------------------------------
 [BLACKAPRICORN]
 Name = Black Apricorn
 NamePlural = Black Apricorns
 Pocket = Items
+Kind = Apricorn
 Price = 20
-Flags = Apricorn
 Description = A black Apricorn. It has a smell that cannot be captured in words.
 #-------------------------------
 [HELIXFOSSIL]
 Name = Helix Fossil
 NamePlural = Helix Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived in the sea. It might be a piece of a seashell.
 #-------------------------------
 [DOMEFOSSIL]
 Name = Dome Fossil
 NamePlural = Dome Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived in the sea. It could be a shell or carapace.
 #-------------------------------
 [OLDAMBER]
 Name = Old Amber
 NamePlural = Old Ambers
 Pocket = Items
+Kind = Fossil
 Price = 1000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A piece of amber containing the genetic material of a prehistoric Pokémon. It's clear with a tawny, reddish tint.
 #-------------------------------
 [ROOTFOSSIL]
 Name = Root Fossil
 NamePlural = Root Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived in the sea. It looks as if it could be part of a plant's root.
 #-------------------------------
 [CLAWFOSSIL]
 Name = Claw Fossil
 NamePlural = Claw Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived in the sea. It appears to be a fragment of a claw.
 #-------------------------------
 [SKULLFOSSIL]
 Name = Skull Fossil
 NamePlural = Skull Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived on the land. It appears as though it's part of a head.
 #-------------------------------
 [ARMORFOSSIL]
 Name = Armor Fossil
 NamePlural = Armor Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived on the land. It looks to be from some kind of protective collar.
 #-------------------------------
 [COVERFOSSIL]
 Name = Cover Fossil
 NamePlural = Cover Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived in the sea. It appears to be part of a creature's back.
 #-------------------------------
 [PLUMEFOSSIL]
 Name = Plume Fossil
 NamePlural = Plume Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived in the sky. It appears to be part of some creature's wing.
 #-------------------------------
 [JAWFOSSIL]
 Name = Jaw Fossil
 NamePlural = Jaw Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived on the land. It looks as if it could be a piece of a large jaw.
 #-------------------------------
 [SAILFOSSIL]
 Name = Sail Fossil
 NamePlural = Sail Fossils
 Pocket = Items
+Kind = Fossil
 Price = 7000
-Flags = Fossil,Fling_100
+FlingPower = 100
 Description = A fossil from a prehistoric Pokémon that once lived on the land. It looks like the impression from a skin sail.
 #-------------------------------
 [PRETTYWING]
@@ -348,7 +372,7 @@ Name = Pretty Wing
 NamePlural = Pretty Wings
 Pocket = Items
 Price = 1000
-Flags = Fling_20
+FlingPower = 20
 Description = Though this feather is beautiful, it's just a regular feather and has no effect.
 #-------------------------------
 [TINYMUSHROOM]
@@ -356,7 +380,7 @@ Name = Tiny Mushroom
 NamePlural = Tiny Mushrooms
 Pocket = Items
 Price = 500
-Flags = Fling_30
+FlingPower = 30
 Description = A small and rare mushroom. It's quite popular with a certain class of collectors.
 #-------------------------------
 [BIGMUSHROOM]
@@ -364,7 +388,7 @@ Name = Big Mushroom
 NamePlural = Big Mushrooms
 Pocket = Items
 Price = 5000
-Flags = Fling_30
+FlingPower = 30
 Description = A large and rare mushroom. It's extremely popular with a certain class of collectors.
 #-------------------------------
 [BALMMUSHROOM]
@@ -372,7 +396,7 @@ Name = Balm Mushroom
 NamePlural = Balm Mushrooms
 Pocket = Items
 Price = 15000
-Flags = Fling_30
+FlingPower = 30
 Description = A rare mushroom that gives off a nice fragrance. It can be sold at a high price to shops.
 #-------------------------------
 [PEARL]
@@ -380,7 +404,7 @@ Name = Pearl
 NamePlural = Pearls
 Pocket = Items
 Price = 2000
-Flags = Fling_30
+FlingPower = 30
 Description = A rather small pearl that has a nice silvery sheen to it. It can be sold at a low price to shops.
 #-------------------------------
 [BIGPEARL]
@@ -388,7 +412,7 @@ Name = Big Pearl
 NamePlural = Big Pearls
 Pocket = Items
 Price = 8000
-Flags = Fling_30
+FlingPower = 30
 Description = A rather large pearl that has a nice silvery sheen to it. It can be sold at a high price to shops.
 #-------------------------------
 [PEARLSTRING]
@@ -396,7 +420,7 @@ Name = Pearl String
 NamePlural = Pearl Strings
 Pocket = Items
 Price = 30000
-Flags = Fling_30
+FlingPower = 30
 Description = Very large pearls that have a nice silvery sheen to them. They can be sold at a high price to shops.
 #-------------------------------
 [STARDUST]
@@ -406,7 +430,7 @@ PortionName = bag of Stardust
 PortionNamePlural = bags of Stardust
 Pocket = Items
 Price = 3000
-Flags = Fling_30
+FlingPower = 30
 Description = Lovely red sand that flows between the fingers with a loose, silky feel. It can be sold at a low price to shops.
 #-------------------------------
 [STARPIECE]
@@ -414,7 +438,7 @@ Name = Star Piece
 NamePlural = Star Pieces
 Pocket = Items
 Price = 12000
-Flags = Fling_30
+FlingPower = 30
 Description = A small shard of a beautiful gem that gives off a distinctly red sparkle. It can be sold at a high price to shops.
 #-------------------------------
 [COMETSHARD]
@@ -422,7 +446,7 @@ Name = Comet Shard
 NamePlural = Comet Shards
 Pocket = Items
 Price = 60000
-Flags = Fling_30
+FlingPower = 30
 Description = A shard that fell to the ground when a comet passed nearby. It can be sold at a high price to shops.
 #-------------------------------
 [NUGGET]
@@ -430,7 +454,7 @@ Name = Nugget
 NamePlural = Nuggets
 Pocket = Items
 Price = 10000
-Flags = Fling_30
+FlingPower = 30
 Description = A nugget of the purest gold that gives off a lustrous gleam in direct sunlight. It can be sold at a high price to shops.
 #-------------------------------
 [BIGNUGGET]
@@ -438,7 +462,7 @@ Name = Big Nugget
 NamePlural = Big Nuggets
 Pocket = Items
 Price = 40000
-Flags = Fling_30
+FlingPower = 30
 Description = A big nugget of pure gold that gives off a lustrous gleam. It can be sold at a high price to shops.
 #-------------------------------
 [HEARTSCALE]
@@ -446,7 +470,7 @@ Name = Heart Scale
 NamePlural = Heart Scales
 Pocket = Items
 Price = 100
-Flags = Fling_30
+FlingPower = 30
 Description = A pretty, heart-shaped scale that is extremely rare. Certain people are delighted to be given one of these.
 #-------------------------------
 [SLOWPOKETAIL]
@@ -461,7 +485,7 @@ Name = Rare Bone
 NamePlural = Rare Bones
 Pocket = Items
 Price = 5000
-Flags = Fling_100
+FlingPower = 100
 Description = A bone that is extremely valuable for the study of Pokémon archaeology. It can be sold at a high price to shops.
 #-------------------------------
 [RELICCOPPER]
@@ -471,7 +495,7 @@ PortionName = Relic Copper coin
 PortionNamePlural = Relic Copper coins
 Pocket = Items
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = A copper coin used by an ancient civilization about three thousand years ago.
 #-------------------------------
 [RELICSILVER]
@@ -481,7 +505,7 @@ PortionName = Relic Silver coin
 PortionNamePlural = Relic Silver coins
 Pocket = Items
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = A silver coin used by an ancient civilization about three thousand years ago.
 #-------------------------------
 [RELICGOLD]
@@ -491,7 +515,7 @@ PortionName = Relic Gold coin
 PortionNamePlural = Relic Gold coins
 Pocket = Items
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = A gold coin used by an ancient civilization about three thousand years ago.
 #-------------------------------
 [RELICVASE]
@@ -499,7 +523,7 @@ Name = Relic Vase
 NamePlural = Relic Vases
 Pocket = Items
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = A vase made by an ancient civilization about three thousand years ago.
 #-------------------------------
 [RELICBAND]
@@ -507,7 +531,7 @@ Name = Relic Band
 NamePlural = Relic Bands
 Pocket = Items
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = A bracelet made by an ancient civilization about three thousand years ago.
 #-------------------------------
 [RELICSTATUE]
@@ -515,7 +539,7 @@ Name = Relic Statue
 NamePlural = Relic Statues
 Pocket = Items
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = A stone figurine made by an ancient civilization about three thousand years ago.
 #-------------------------------
 [RELICCROWN]
@@ -523,7 +547,7 @@ Name = Relic Crown
 NamePlural = Relic Crowns
 Pocket = Items
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = A crown made by an ancient civilization about three thousand years ago.
 #-------------------------------
 [GROWTHMULCH]
@@ -532,8 +556,9 @@ NamePlural = Growth Mulch
 PortionName = bag of Growth Mulch
 PortionNamePlural = bags of Growth Mulch
 Pocket = Items
+Kind = Mulch
 Price = 200
-Flags = Mulch,Fling_30
+FlingPower = 30
 Description = A fertilizer to be spread on soft soil. It speeds up the growth of Berries. However, it also dries the soil faster.
 #-------------------------------
 [DAMPMULCH]
@@ -542,8 +567,9 @@ NamePlural = Damp Mulch
 PortionName = bag of Damp Mulch
 PortionNamePlural = bags of Damp Mulch
 Pocket = Items
+Kind = Mulch
 Price = 200
-Flags = Mulch,Fling_30
+FlingPower = 30
 Description = A fertilizer to be spread on soft soil. It slows the growth of Berries and causes the soil to dry slower.
 #-------------------------------
 [STABLEMULCH]
@@ -552,8 +578,9 @@ NamePlural = Stable Mulch
 PortionName = bag of Stable Mulch
 PortionNamePlural = bags of Stable Mulch
 Pocket = Items
+Kind = Mulch
 Price = 200
-Flags = Mulch,Fling_30
+FlingPower = 30
 Description = A fertilizer to be spread on soft soil. It extends the time ripened Berries remain on their plants before falling.
 #-------------------------------
 [GOOEYMULCH]
@@ -562,8 +589,9 @@ NamePlural = Gooey Mulch
 PortionName = bag of Gooey Mulch
 PortionNamePlural = bags of Gooey Mulch
 Pocket = Items
+Kind = Mulch
 Price = 200
-Flags = Mulch,Fling_30
+FlingPower = 30
 Description = A fertilizer to be spread on soft soil. It ups the number of times new plants grow where mature plants withered.
 #-------------------------------
 [SHOALSALT]
@@ -573,7 +601,7 @@ PortionName = pile of Shoal Salt
 PortionNamePlural = piles of Shoal Salt
 Pocket = Items
 Price = 20
-Flags = Fling_30
+FlingPower = 30
 Description = Pure salt that can be discovered only deep inside the Shoal Cave.
 #-------------------------------
 [SHOALSHELL]
@@ -581,7 +609,7 @@ Name = Shoal Shell
 NamePlural = Shoal Shells
 Pocket = Items
 Price = 20
-Flags = Fling_30
+FlingPower = 30
 Description = A pretty seashell that can be found deep inside the Shoal Cave.
 #-------------------------------
 [ODDKEYSTONE]
@@ -589,7 +617,7 @@ Name = Odd Keystone
 NamePlural = Odd Keystones
 Pocket = Items
 Price = 2100
-Flags = Fling_80
+FlingPower = 80
 Description = A vital item that is needed to keep a stone tower from collapsing. Voices can be heard from it occasionally.
 #-------------------------------
 [REDNECTAR]
@@ -600,7 +628,7 @@ PortionNamePlural = jars of Red Nectar
 Pocket = Items
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_10
+FlingPower = 10
 Description = Flower nectar obtained from a red flower. It changes the form of a certain species of Pokémon.
 #-------------------------------
 [YELLOWNECTAR]
@@ -611,7 +639,7 @@ PortionNamePlural = jars of Yellow Nectar
 Pocket = Items
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_10
+FlingPower = 10
 Description = Flower nectar obtained from a yellow flower. It changes the form of a certain species of Pokémon.
 #-------------------------------
 [PINKNECTAR]
@@ -622,7 +650,7 @@ PortionNamePlural = jars of Pink Nectar
 Pocket = Items
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_10
+FlingPower = 10
 Description = Flower nectar obtained from a pink flower. It changes the form of a certain species of Pokémon.
 #-------------------------------
 [PURPLENECTAR]
@@ -633,7 +661,7 @@ PortionNamePlural = jars of Purple Nectar
 Pocket = Items
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_10
+FlingPower = 10
 Description = Flower nectar obtained from a purple flower. It changes the form of a certain species of Pokémon.
 #-------------------------------
 [GRASSMAIL]
@@ -642,8 +670,8 @@ NamePlural = Grass Mail
 PortionName = piece of Grass Mail
 PortionNamePlural = pieces of Grass Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of a refreshingly green field. Let a Pokémon hold it for delivery.
 #-------------------------------
 [FLAMEMAIL]
@@ -652,8 +680,8 @@ NamePlural = Flame Mail
 PortionName = piece of Flame Mail
 PortionNamePlural = pieces of Flame Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of flames in blazing red. Let a Pokémon hold it for delivery.
 #-------------------------------
 [BUBBLEMAIL]
@@ -662,8 +690,8 @@ NamePlural = Bubble Mail
 PortionName = piece of Bubble Mail
 PortionNamePlural = pieces of Bubble Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of a blue world underwater. Let a Pokémon hold it for delivery.
 #-------------------------------
 [BLOOMMAIL]
@@ -672,8 +700,8 @@ NamePlural = Bloom Mail
 PortionName = piece of Bloom Mail
 PortionNamePlural = pieces of Bloom Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of pretty floral patterns. Let a Pokémon hold it for delivery.
 #-------------------------------
 [TUNNELMAIL]
@@ -682,8 +710,8 @@ NamePlural = Tunnel Mail
 PortionName = piece of Tunnel Mail
 PortionNamePlural = pieces of Tunnel Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of a dimly lit coal mine. Let a Pokémon hold it for delivery.
 #-------------------------------
 [STEELMAIL]
@@ -692,8 +720,8 @@ NamePlural = Steel Mail
 PortionName = piece of Steel Mail
 PortionNamePlural = pieces of Steel Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of cool mechanical designs. Let a Pokémon hold it for delivery.
 #-------------------------------
 [HEARTMAIL]
@@ -702,8 +730,8 @@ NamePlural = Heart Mail
 PortionName = piece of Heart Mail
 PortionNamePlural = pieces of Heart Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of giant heart patterns. Let a Pokémon hold it for delivery.
 #-------------------------------
 [SNOWMAIL]
@@ -712,8 +740,8 @@ NamePlural = Snow Mail
 PortionName = piece of Snow Mail
 PortionNamePlural = pieces of Snow Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of a chilly, snow-covered world. Let a Pokémon hold it for delivery.
 #-------------------------------
 [SPACEMAIL]
@@ -722,8 +750,8 @@ NamePlural = Space Mail
 PortionName = piece of Space Mail
 PortionNamePlural = pieces of Space Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print depicting the huge expanse of space. Let a Pokémon hold it for delivery.
 #-------------------------------
 [AIRMAIL]
@@ -732,8 +760,8 @@ NamePlural = Air Mail
 PortionName = piece of Air Mail
 PortionNamePlural = pieces of Air Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of colorful letter sets. Let a Pokémon hold it for delivery.
 #-------------------------------
 [MOSAICMAIL]
@@ -742,8 +770,8 @@ NamePlural = Mosaic Mail
 PortionName = piece of Mosaic Mail
 PortionNamePlural = pieces of Mosaic Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of a vivid rainbow pattern. Let a Pokémon hold it for delivery.
 #-------------------------------
 [BRICKMAIL]
@@ -752,8 +780,8 @@ NamePlural = Brick Mail
 PortionName = piece of Brick Mail
 PortionNamePlural = pieces of Brick Mail
 Pocket = Mail
+Kind = IconMail
 Price = 50
-Flags = IconMail
 Description = Stationery featuring a print of a tough-looking brick pattern. Let a Pokémon hold it for delivery.
 #-------------------------------
 [POTION]
@@ -763,7 +791,7 @@ Pocket = Medicine
 Price = 200
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine for treating wounds. It can be used to restore 20 HP to a Pokémon.
 #-------------------------------
 [SUPERPOTION]
@@ -773,7 +801,7 @@ Pocket = Medicine
 Price = 700
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine for treating wounds. It can be used to restore 60 HP to a Pokémon.
 #-------------------------------
 [HYPERPOTION]
@@ -783,7 +811,7 @@ Pocket = Medicine
 Price = 1500
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine for treating wounds. It can be used to restore 120 HP to a Pokémon.
 #-------------------------------
 [MAXPOTION]
@@ -793,7 +821,7 @@ Pocket = Medicine
 Price = 2500
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine for treating wounds. It can be used to fully restore the max HP of a Pokémon.
 #-------------------------------
 [FULLRESTORE]
@@ -803,7 +831,7 @@ Pocket = Medicine
 Price = 3000
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A medicine that can be used to fully restore the max HP of a Pokémon and cure any status conditions it may have.
 #-------------------------------
 [SACREDASH]
@@ -814,7 +842,7 @@ PortionNamePlural = bags of Sacred Ash
 Pocket = Medicine
 Price = 50000
 FieldUse = Direct
-Flags = Fling_30
+FlingPower = 30
 Description = Ash that can be used to revive all party Pokémon that have fainted. It also fully restores the Pokémon's max HP.
 #-------------------------------
 [AWAKENING]
@@ -824,7 +852,7 @@ Pocket = Medicine
 Price = 100
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine to wake the sleeping. It can be used to rouse a Pokémon from the clutches of sleep.
 #-------------------------------
 [ANTIDOTE]
@@ -834,7 +862,7 @@ Pocket = Medicine
 Price = 200
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine for treating poisoning. It can be used to lift the effects of poisoning from a Pokémon.
 #-------------------------------
 [BURNHEAL]
@@ -844,7 +872,7 @@ Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine for treating burns. It can be used to cure a Pokémon suffering from a burn.
 #-------------------------------
 [PARALYZEHEAL]
@@ -854,7 +882,7 @@ Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine for treating paralysis. It can be used to free a Pokémon that has been paralyzed.
 #-------------------------------
 [ICEHEAL]
@@ -864,7 +892,7 @@ Pocket = Medicine
 Price = 100
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine for treating freezing. It can be used to thaw out a Pokémon that has been frozen solid.
 #-------------------------------
 [FULLHEAL]
@@ -874,7 +902,7 @@ Pocket = Medicine
 Price = 400
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A spray-type medicine that is broadly effective. It can be used to cure any status condition a Pokémon may have.
 #-------------------------------
 [RAGECANDYBAR]
@@ -884,7 +912,7 @@ Pocket = Medicine
 Price = 350
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = Mahogany Town's famous candy. It can be used to cure any status condition a Pokémon may have.
 #-------------------------------
 [LAVACOOKIE]
@@ -894,7 +922,7 @@ Pocket = Medicine
 Price = 350
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = Lavaridge Town's local specialty. It can be used to cure any status condition a Pokémon may have.
 #-------------------------------
 [OLDGATEAU]
@@ -904,7 +932,7 @@ Pocket = Medicine
 Price = 350
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A hidden gem found in the Old Chateau. It can be used to cure any status condition a Pokémon may have.
 #-------------------------------
 [CASTELIACONE]
@@ -914,7 +942,7 @@ Pocket = Medicine
 Price = 350
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = Castelia City's specialty: soft-serve ice cream. It can be used to cure any status condition a Pokémon may have.
 #-------------------------------
 [LUMIOSEGALETTE]
@@ -924,7 +952,7 @@ Pocket = Medicine
 Price = 350
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A popular treat in Lumiose City. It can be used to cure any status condition a Pokémon may have.
 #-------------------------------
 [SHALOURSABLE]
@@ -934,7 +962,7 @@ Pocket = Medicine
 Price = 350
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = Shalour City's famous shortbread. It can be used to cure any status condition a Pokémon may have.
 #-------------------------------
 [BIGMALASADA]
@@ -944,7 +972,7 @@ Pocket = Medicine
 Price = 350
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = The Alola region's famous fried confection. It can be used to cure any status condition a Pokémon may have.
 #-------------------------------
 [REVIVE]
@@ -954,7 +982,7 @@ Pocket = Medicine
 Price = 2000
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A medicine that can be used to revive a Pokémon that has fainted. It also restores half the Pokémon's max HP.
 #-------------------------------
 [MAXREVIVE]
@@ -965,7 +993,7 @@ Price = 4000
 BPPrice = 24
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A medicine that can be used to revive a Pokémon that has fainted. It also fully restores the Pokémon's max HP.
 #-------------------------------
 [BERRYJUICE]
@@ -977,7 +1005,7 @@ Pocket = Medicine
 Price = 100
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A 100 percent pure juice made from Berries. It can be used to restore 20 HP to a Pokémon.
 #-------------------------------
 [SWEETHEART]
@@ -987,7 +1015,7 @@ Pocket = Medicine
 Price = 3000
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A piece of cloyingly sweet chocolate. It can be used to restore 20 HP to a Pokémon.
 #-------------------------------
 [FRESHWATER]
@@ -999,7 +1027,7 @@ Pocket = Medicine
 Price = 200
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = Water with high mineral content. It can be used to restore 30 HP to a Pokémon.
 #-------------------------------
 [SODAPOP]
@@ -1011,7 +1039,7 @@ Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A highly carbonated soda drink. It can be used to restore 50 HP to a Pokémon.
 #-------------------------------
 [LEMONADE]
@@ -1023,7 +1051,7 @@ Pocket = Medicine
 Price = 350
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A very sweet and refreshing drink. It can be used to restore 70 HP to a Pokémon.
 #-------------------------------
 [MOOMOOMILK]
@@ -1035,7 +1063,7 @@ Pocket = Medicine
 Price = 600
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A bottle of highly nutritious milk. It can be used to restores 100 HP to a Pokémon.
 #-------------------------------
 [ENERGYPOWDER]
@@ -1047,7 +1075,7 @@ Pocket = Medicine
 Price = 500
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A very bitter medicinal powder. It can be used to restore 60 HP to a Pokémon.
 #-------------------------------
 [ENERGYROOT]
@@ -1057,7 +1085,7 @@ Pocket = Medicine
 Price = 1200
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A very bitter medicinal root. It can be used to restore 120 HP to a Pokémon.
 #-------------------------------
 [HEALPOWDER]
@@ -1069,7 +1097,7 @@ Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A very bitter medicinal powder. It can be used to cure any status condition a Pokémon may have.
 #-------------------------------
 [REVIVALHERB]
@@ -1079,7 +1107,7 @@ Pocket = Medicine
 Price = 2800
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A very bitter medicinal herb. It can be used to revive a fainted Pokémon. It also fully restores its max HP.
 #-------------------------------
 [ETHER]
@@ -1090,7 +1118,7 @@ Price = 1200
 BPPrice = 4
 FieldUse = OnPokemon
 BattleUse = OnMove
-Flags = Fling_30
+FlingPower = 30
 Description = A medicine that can be used to restore 10 PP to a single move that a Pokémon knows.
 #-------------------------------
 [MAXETHER]
@@ -1100,7 +1128,7 @@ Pocket = Medicine
 Price = 2000
 FieldUse = OnPokemon
 BattleUse = OnMove
-Flags = Fling_30
+FlingPower = 30
 Description = A medicine that can be used to fully restore the max PP of a single move that a Pokémon knows.
 #-------------------------------
 [ELIXIR]
@@ -1110,7 +1138,7 @@ Pocket = Medicine
 Price = 3000
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A medicine that can be used to restore 10 PP to all four moves that a Pokémon knows.
 #-------------------------------
 [MAXELIXIR]
@@ -1120,7 +1148,7 @@ Pocket = Medicine
 Price = 4500
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A medicine that can be used to fully restore the max PP of all four moves that a Pokémon knows.
 #-------------------------------
 [PPUP]
@@ -1132,7 +1160,7 @@ Pocket = Medicine
 Price = 10000
 BPPrice = 48
 FieldUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A medicine that can be used to slightly raise the max PP of a single move that a Pokémon knows.
 #-------------------------------
 [PPMAX]
@@ -1143,7 +1171,7 @@ PortionNamePlural = bottles of PP Max
 Pocket = Medicine
 Price = 10000
 FieldUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A medicine that can be used to raise the max PP of a single move that a Pokémon knows as high as it can possibly go.
 #-------------------------------
 [HPUP]
@@ -1155,7 +1183,7 @@ Pocket = Medicine
 Price = 10000
 BPPrice = 2
 FieldUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A nutritious drink for Pokémon. This drink increases base points for a Pokémon's HP stat.
 #-------------------------------
 [PROTEIN]
@@ -1167,7 +1195,7 @@ Pocket = Medicine
 Price = 10000
 BPPrice = 2
 FieldUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A nutritious drink for Pokémon. This drink increases base points for a Pokémon's Attack stat.
 #-------------------------------
 [IRON]
@@ -1179,7 +1207,7 @@ Pocket = Medicine
 Price = 10000
 BPPrice = 2
 FieldUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A nutritious drink for Pokémon. This drink increases base points for a Pokémon's Defense stat.
 #-------------------------------
 [CALCIUM]
@@ -1191,7 +1219,7 @@ Pocket = Medicine
 Price = 10000
 BPPrice = 2
 FieldUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A nutritious drink for Pokémon. This drink increases base points for a Pokémon's Sp. Atk stat.
 #-------------------------------
 [ZINC]
@@ -1203,7 +1231,7 @@ Pocket = Medicine
 Price = 10000
 BPPrice = 2
 FieldUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A nutritious drink for Pokémon. This drink increases base points for a Pokémon's Sp. Def stat.
 #-------------------------------
 [CARBOS]
@@ -1215,7 +1243,7 @@ Pocket = Medicine
 Price = 10000
 BPPrice = 2
 FieldUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A nutritious drink for Pokémon. This drink increases base points for a Pokémon's Speed stat.
 #-------------------------------
 [HEALTHWING]
@@ -1224,7 +1252,7 @@ NamePlural = Health Wings
 Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_20
+FlingPower = 20
 Description = An item to be used on a Pokémon. This feather slightly increases base points for a Pokémon's HP stat.
 #-------------------------------
 [MUSCLEWING]
@@ -1233,7 +1261,7 @@ NamePlural = Muscle Wings
 Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_20
+FlingPower = 20
 Description = An item to be used on a Pokémon. This feather slightly increases base points for a Pokémon's Attack stat.
 #-------------------------------
 [RESISTWING]
@@ -1242,7 +1270,7 @@ NamePlural = Resist Wings
 Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_20
+FlingPower = 20
 Description = An item to be used on a Pokémon. This feather slightly increases base points for a Pokémon's Defense stat.
 #-------------------------------
 [GENIUSWING]
@@ -1251,7 +1279,7 @@ NamePlural = Genius Wings
 Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_20
+FlingPower = 20
 Description = An item to be used on a Pokémon. This feather slightly increases base points for a Pokémon's Sp. Atk stat.
 #-------------------------------
 [CLEVERWING]
@@ -1260,7 +1288,7 @@ NamePlural = Clever Wings
 Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_20
+FlingPower = 20
 Description = An item to be used on a Pokémon. This feather slightly increases base points for a Pokémon's Sp. Def stat.
 #-------------------------------
 [SWIFTWING]
@@ -1269,7 +1297,7 @@ NamePlural = Swift Wings
 Pocket = Medicine
 Price = 300
 FieldUse = OnPokemon
-Flags = Fling_20
+FlingPower = 20
 Description = An item to be used on a Pokémon. This feather slightly increases base points for a Pokémon's Speed stat.
 #-------------------------------
 [ABILITYCAPSULE]
@@ -1288,802 +1316,936 @@ Pocket = Medicine
 Price = 10000
 BPPrice = 48
 FieldUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Description = A candy that is packed with energy. If consumed, it raises a Pokémon's level by one.
 #-------------------------------
 [MASTERBALL]
 Name = Master Ball
 NamePlural = Master Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 0
 BattleUse = OnFoe
-Flags = PokeBall
 Description = The very best Poké Ball with the ultimate level of performance. It will catch any wild Pokémon without fail.
 #-------------------------------
 [ULTRABALL]
 Name = Ultra Ball
 NamePlural = Ultra Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 800
 BattleUse = OnFoe
-Flags = PokeBall
 Description = An ultra-high-performance Poké Ball that provides a higher success rate for catching Pokémon than a Great Ball.
 #-------------------------------
 [GREATBALL]
 Name = Great Ball
 NamePlural = Great Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 600
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A good, high-performance Poké Ball that provides a higher success rate for catching Pokémon than a Poké Ball.
 #-------------------------------
 [POKEBALL]
 Name = Poké Ball
 NamePlural = Poké Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 200
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A device for catching wild Pokémon. It's thrown like a ball at a Pokémon, comfortably encapsulating its target.
 #-------------------------------
 [SAFARIBALL]
 Name = Safari Ball
 NamePlural = Safari Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 0
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A special Poké Ball that is used only in the Safari Zone. It is decorated in a camouflage pattern.
 #-------------------------------
 [SPORTBALL]
 Name = Sport Ball
 NamePlural = Sport Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 300
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A special Poké Ball that is used during the Bug-Catching Contest.
 #-------------------------------
 [NETBALL]
 Name = Net Ball
 NamePlural = Net Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 1000
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective when catching Water- or Bug-type Pokémon.
 #-------------------------------
 [DIVEBALL]
 Name = Dive Ball
 NamePlural = Dive Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 1000
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective when catching Pokémon underwater.
 #-------------------------------
 [NESTBALL]
 Name = Nest Ball
 NamePlural = Nest Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 1000
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that becomes more effective the lower the level of the wild Pokémon.
 #-------------------------------
 [REPEATBALL]
 Name = Repeat Ball
 NamePlural = Repeat Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 1000
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective when catching a Pokémon of a species that you've caught before.
 #-------------------------------
 [TIMERBALL]
 Name = Timer Ball
 NamePlural = Timer Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 1000
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that becomes more effective at catching Pokémon the more turns that are taken.
 #-------------------------------
 [LUXURYBALL]
 Name = Luxury Ball
 NamePlural = Luxury Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 1000
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A particularly comfortable Poké Ball that makes a wild Pokémon quickly grow friendlier after being caught.
 #-------------------------------
 [PREMIERBALL]
 Name = Premier Ball
 NamePlural = Premier Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 20
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat rare Poké Ball made to commemorate a special occasion of some sort.
 #-------------------------------
 [DUSKBALL]
 Name = Dusk Ball
 NamePlural = Dusk Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 1000
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective when catching Pokémon at night or in dark places like caves.
 #-------------------------------
 [HEALBALL]
 Name = Heal Ball
 NamePlural = Heal Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 300
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A remedial Poké Ball that restores HP and eliminates status conditions for a Pokémon caught with it.
 #-------------------------------
 [QUICKBALL]
 Name = Quick Ball
 NamePlural = Quick Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 1000
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective at catching Pokémon when used first thing in a battle.
 #-------------------------------
 [CHERISHBALL]
 Name = Cherish Ball
 NamePlural = Cherish Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 0
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A quite rare Poké Ball made to commemorate a special occasion of some sort.
 #-------------------------------
 [FASTBALL]
 Name = Fast Ball
 NamePlural = Fast Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 300
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective when catching fast Pokémon.
 #-------------------------------
 [LEVELBALL]
 Name = Level Ball
 NamePlural = Level Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 300
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that becomes more effective the lower the level of the Pokémon compared to yours.
 #-------------------------------
 [LUREBALL]
 Name = Lure Ball
 NamePlural = Lure Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 300
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective when catching Pokémon that you reel in with a rod while fishing.
 #-------------------------------
 [HEAVYBALL]
 Name = Heavy Ball
 NamePlural = Heavy Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 300
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that becomes more effective the heavier the Pokémon is.
 #-------------------------------
 [LOVEBALL]
 Name = Love Ball
 NamePlural = Love Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 300
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective when catching Pokémon of the opposite gender to your own.
 #-------------------------------
 [FRIENDBALL]
 Name = Friend Ball
 NamePlural = Friend Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 300
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that makes a wild Pokémon more friendly toward you right after it's caught.
 #-------------------------------
 [MOONBALL]
 Name = Moon Ball
 NamePlural = Moon Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 300
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective when catching Pokémon that can be evolved using a Moon Stone.
 #-------------------------------
 [DREAMBALL]
 Name = Dream Ball
 NamePlural = Dream Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 0
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is more effective when catching Pokémon that are asleep.
 #-------------------------------
 [BEASTBALL]
 Name = Beast Ball
 NamePlural = Beast Balls
 Pocket = PokeBalls
+Kind = PokeBall
 Price = 1000
 BattleUse = OnFoe
-Flags = PokeBall
 Description = A somewhat different Poké Ball that is only effective when catching Ultra Beasts.
 #-------------------------------
 [CHERIBERRY]
 Name = Cheri Berry
 NamePlural = Cheri Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_FIRE_80
+FlingPower = 10
+NaturalGift = FIRE,80
 Description = If a Pokémon holds one of these Berries, it will be able to free itself from paralysis.
 #-------------------------------
 [CHESTOBERRY]
 Name = Chesto Berry
 NamePlural = Chesto Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_WATER_80
+FlingPower = 10
+NaturalGift = WATER,80
 Description = If a Pokémon holds one of these Berries, it will be able to wake itself from sleep.
 #-------------------------------
 [PECHABERRY]
 Name = Pecha Berry
 NamePlural = Pecha Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_ELECTRIC_80
+FlingPower = 10
+NaturalGift = ELECTRIC,80
 Description = If a Pokémon holds one of these Berries, it will be able to lift the effects of being poisoned from itself.
 #-------------------------------
 [RAWSTBERRY]
 Name = Rawst Berry
 NamePlural = Rawst Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_GRASS_80
+FlingPower = 10
+NaturalGift = GRASS,80
 Description = If a Pokémon holds one of these Berries, it will be able to cure itself of a burn.
 #-------------------------------
 [ASPEARBERRY]
 Name = Aspear Berry
 NamePlural = Aspear Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_ICE_80
+FlingPower = 10
+NaturalGift = ICE,80
 Description = If a Pokémon holds one of these Berries, it will be able to thaw itself after being frozen.
 #-------------------------------
 [LEPPABERRY]
 Name = Leppa Berry
 NamePlural = Leppa Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
 BattleUse = OnMove
-Flags = Berry,Fling_10,NaturalGift_FIGHTING_80
+FlingPower = 10
+NaturalGift = FIGHTING,80
 Description = If a Pokémon holds one of these Berries, it will be able to restore 10 PP to a move.
 #-------------------------------
 [ORANBERRY]
 Name = Oran Berry
 NamePlural = Oran Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_POISON_80
+FlingPower = 10
+NaturalGift = POISON,80
 Description = If a Pokémon holds one of these Berries, it will be able to restore 10 HP to itself.
 #-------------------------------
 [PERSIMBERRY]
 Name = Persim Berry
 NamePlural = Persim Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 BattleUse = OnBattler
-Flags = Berry,Fling_10,NaturalGift_GROUND_80
+FlingPower = 10
+NaturalGift = GROUND,80
 Description = If a Pokémon holds one of these Berries, it will be able to cure itself of confusion.
 #-------------------------------
 [LUMBERRY]
 Name = Lum Berry
 NamePlural = Lum Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_FLYING_80
+FlingPower = 10
+NaturalGift = FLYING,80
 Description = If a Pokémon holds one of these Berries, it will be able to cure itself of any status condition it may have.
 #-------------------------------
 [SITRUSBERRY]
 Name = Sitrus Berry
 NamePlural = Sitrus Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_PSYCHIC_80
+FlingPower = 10
+NaturalGift = PSYCHIC,80
 Description = If a Pokémon holds one of these Berries, it will be able to restore a small amount of HP to itself.
 #-------------------------------
 [FIGYBERRY]
 Name = Figy Berry
 NamePlural = Figy Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_BUG_80
+FlingPower = 10
+NaturalGift = BUG,80
 Description = A Pokémon holding this Berry will be able to restore some HP in a pinch, but it will become confused if it hates the taste.
 #-------------------------------
 [WIKIBERRY]
 Name = Wiki Berry
 NamePlural = Wiki Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_ROCK_80
+FlingPower = 10
+NaturalGift = ROCK,80
 Description = A Pokémon holding this Berry will be able to restore some HP in a pinch, but it will become confused if it hates the taste.
 #-------------------------------
 [MAGOBERRY]
 Name = Mago Berry
 NamePlural = Mago Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_GHOST_80
+FlingPower = 10
+NaturalGift = GHOST,80
 Description = A Pokémon holding this Berry will be able to restore some HP in a pinch, but it will become confused if it hates the taste.
 #-------------------------------
 [AGUAVBERRY]
 Name = Aguav Berry
 NamePlural = Aguav Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_DRAGON_80
+FlingPower = 10
+NaturalGift = DRAGON,80
 Description = A Pokémon holding this Berry will be able to restore some HP in a pinch, but it will become confused if it hates the taste.
 #-------------------------------
 [IAPAPABERRY]
 Name = Iapapa Berry
 NamePlural = Iapapa Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_DARK_80
+FlingPower = 10
+NaturalGift = DARK,80
 Description = A Pokémon holding this Berry will be able to restore some HP in a pinch, but it will become confused if it hates the taste.
 #-------------------------------
 [RAZZBERRY]
 Name = Razz Berry
 NamePlural = Razz Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_STEEL_80
+FlingPower = 10
+NaturalGift = STEEL,80
 Description = Used to make Pokéblocks and Poffins. Its red flesh is spicy if eaten.
 #-------------------------------
 [BLUKBERRY]
 Name = Bluk Berry
 NamePlural = Bluk Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_FIRE_90
+FlingPower = 10
+NaturalGift = FIRE,90
 Description = Used to make Pokéblocks and Poffins. Its blue flesh is dry if eaten.
 #-------------------------------
 [NANABBERRY]
 Name = Nanab Berry
 NamePlural = Nanab Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_WATER_90
+FlingPower = 10
+NaturalGift = WATER,90
 Description = Used to make Pokéblocks and Poffins. Its pink flesh is sweet if eaten.
 #-------------------------------
 [WEPEARBERRY]
 Name = Wepear Berry
 NamePlural = Wepear Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_ELECTRIC_90
+FlingPower = 10
+NaturalGift = ELECTRIC,90
 Description = Used to make Pokéblocks and Poffins. Its green flesh is bitter if eaten.
 #-------------------------------
 [PINAPBERRY]
 Name = Pinap Berry
 NamePlural = Pinap Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_GRASS_90
+FlingPower = 10
+NaturalGift = GRASS,90
 Description = Used to make Pokéblocks and Poffins. Its yellow flesh is sour if eaten.
 #-------------------------------
 [POMEGBERRY]
 Name = Pomeg Berry
 NamePlural = Pomeg Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_ICE_90
+FlingPower = 10
+NaturalGift = ICE,90
 Description = If a Pokémon is fed this Berry, it will grow more friendly, but it will lose base points for its HP stat.
 #-------------------------------
 [KELPSYBERRY]
 Name = Kelpsy Berry
 NamePlural = Kelpsy Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_FIGHTING_90
+FlingPower = 10
+NaturalGift = FIGHTING,90
 Description = If a Pokémon is fed this Berry, it will grow more friendly, but it will lose base points for its Attack stat.
 #-------------------------------
 [QUALOTBERRY]
 Name = Qualot Berry
 NamePlural = Qualot Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_POISON_90
+FlingPower = 10
+NaturalGift = POISON,90
 Description = If a Pokémon is fed this Berry, it will grow more friendly, but it will lose base points for its Defense stat.
 #-------------------------------
 [HONDEWBERRY]
 Name = Hondew Berry
 NamePlural = Hondew Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_GROUND_90
+FlingPower = 10
+NaturalGift = GROUND,90
 Description = If a Pokémon is fed this Berry, it will grow more friendly, but it will lose base points for its Sp. Atk stat.
 #-------------------------------
 [GREPABERRY]
 Name = Grepa Berry
 NamePlural = Grepa Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_FLYING_90
+FlingPower = 10
+NaturalGift = FLYING,90
 Description = If a Pokémon is fed this Berry, it will grow more friendly, but it will lose base points for its Sp. Def stat.
 #-------------------------------
 [TAMATOBERRY]
 Name = Tamato Berry
 NamePlural = Tamato Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
 FieldUse = OnPokemon
-Flags = Berry,Fling_10,NaturalGift_PSYCHIC_90
+FlingPower = 10
+NaturalGift = PSYCHIC,90
 Description = If a Pokémon is fed this Berry, it will grow more friendly, but it will lose base points for its Speed stat.
 #-------------------------------
 [CORNNBERRY]
 Name = Cornn Berry
 NamePlural = Cornn Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_BUG_90
+FlingPower = 10
+NaturalGift = BUG,90
 Description = Used to make Pokéblocks and Poffins. This Berry is rare in other regions.
 #-------------------------------
 [MAGOSTBERRY]
 Name = Magost Berry
 NamePlural = Magost Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_ROCK_90
+FlingPower = 10
+NaturalGift = ROCK,90
 Description = Used to make Pokéblocks and Poffins. This Berry is rare in other regions.
 #-------------------------------
 [RABUTABERRY]
 Name = Rabuta Berry
 NamePlural = Rabuta Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_GHOST_90
+FlingPower = 10
+NaturalGift = GHOST,90
 Description = Used to make Pokéblocks and Poffins. This Berry is rare in other regions.
 #-------------------------------
 [NOMELBERRY]
 Name = Nomel Berry
 NamePlural = Nomel Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_DRAGON_90
+FlingPower = 10
+NaturalGift = DRAGON,90
 Description = Used to make Pokéblocks and Poffins. This Berry is rare in other regions.
 #-------------------------------
 [SPELONBERRY]
 Name = Spelon Berry
 NamePlural = Spelon Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_DARK_90
+FlingPower = 10
+NaturalGift = DARK,90
 Description = Used to make Pokéblocks and Poffins. This Berry is rare in other regions.
 #-------------------------------
 [PAMTREBERRY]
 Name = Pamtre Berry
 NamePlural = Pamtre Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_STEEL_90
+FlingPower = 10
+NaturalGift = STEEL,90
 Description = Used to make Pokéblocks and Poffins. This Berry is rare in other regions.
 #-------------------------------
 [WATMELBERRY]
 Name = Watmel Berry
 NamePlural = Watmel Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_FIRE_100
+FlingPower = 10
+NaturalGift = FIRE,100
 Description = Used to make Pokéblocks and Poffins. This Berry is rare in other regions.
 #-------------------------------
 [DURINBERRY]
 Name = Durin Berry
 NamePlural = Durin Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_WATER_100
+FlingPower = 10
+NaturalGift = WATER,100
 Description = Used to make Pokéblocks and Poffins. This Berry is rare in other regions.
 #-------------------------------
 [BELUEBERRY]
 Name = Belue Berry
 NamePlural = Belue Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_ELECTRIC_100
+FlingPower = 10
+NaturalGift = ELECTRIC,100
 Description = Used to make Pokéblocks and Poffins. This Berry is rare in other regions.
 #-------------------------------
 [OCCABERRY]
 Name = Occa Berry
 NamePlural = Occa Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_FIRE_80
+FlingPower = 10
+NaturalGift = FIRE,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Fire-type move, the power of that move will be weakened.
 #-------------------------------
 [PASSHOBERRY]
 Name = Passho Berry
 NamePlural = Passho Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_WATER_80
+FlingPower = 10
+NaturalGift = WATER,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Water-type move, the power of that move will be weakened.
 #-------------------------------
 [WACANBERRY]
 Name = Wacan Berry
 NamePlural = Wacan Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_ELECTRIC_80
+FlingPower = 10
+NaturalGift = ELECTRIC,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Electric-type move, the power of that move will be weakened.
 #-------------------------------
 [RINDOBERRY]
 Name = Rindo Berry
 NamePlural = Rindo Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_GRASS_80
+FlingPower = 10
+NaturalGift = GRASS,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Grass-type move, the power of that move will be weakened.
 #-------------------------------
 [YACHEBERRY]
 Name = Yache Berry
 NamePlural = Yache Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_ICE_80
+FlingPower = 10
+NaturalGift = ICE,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Ice-type move, the power of that move will be weakened.
 #-------------------------------
 [CHOPLEBERRY]
 Name = Chople Berry
 NamePlural = Chople Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_FIGHTING_80
+FlingPower = 10
+NaturalGift = FIGHTING,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Fighting-type move, the power of that move will be weakened.
 #-------------------------------
 [KEBIABERRY]
 Name = Kebia Berry
 NamePlural = Kebia Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_POISON_80
+FlingPower = 10
+NaturalGift = POISON,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Poison-type move, the power of that move will be weakened.
 #-------------------------------
 [SHUCABERRY]
 Name = Shuca Berry
 NamePlural = Shuca Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_GROUND_80
+FlingPower = 10
+NaturalGift = GROUND,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Ground-type move, the power of that move will be weakened.
 #-------------------------------
 [COBABERRY]
 Name = Coba Berry
 NamePlural = Coba Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_FLYING_80
+FlingPower = 10
+NaturalGift = FLYING,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Flying-type move, the power of that move will be weakened.
 #-------------------------------
 [PAYAPABERRY]
 Name = Payapa Berry
 NamePlural = Payapa Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_PSYCHIC_80
+FlingPower = 10
+NaturalGift = PSYCHIC,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Psychic-type move, the power of that move will be weakened.
 #-------------------------------
 [TANGABERRY]
 Name = Tanga Berry
 NamePlural = Tanga Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_BUG_80
+FlingPower = 10
+NaturalGift = BUG,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Bug-type move, the power of that move will be weakened.
 #-------------------------------
 [CHARTIBERRY]
 Name = Charti Berry
 NamePlural = Charti Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_ROCK_80
+FlingPower = 10
+NaturalGift = ROCK,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Rock-type move, the power of that move will be weakened.
 #-------------------------------
 [KASIBBERRY]
 Name = Kasib Berry
 NamePlural = Kasib Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_GHOST_80
+FlingPower = 10
+NaturalGift = GHOST,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Ghost-type move, the power of that move will be weakened.
 #-------------------------------
 [HABANBERRY]
 Name = Haban Berry
 NamePlural = Haban Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_DRAGON_80
+FlingPower = 10
+NaturalGift = DRAGON,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Dragon-type move, the power of that move will be weakened.
 #-------------------------------
 [COLBURBERRY]
 Name = Colbur Berry
 NamePlural = Colbur Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_DARK_80
+FlingPower = 10
+NaturalGift = DARK,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Dark-type move, the power of that move will be weakened.
 #-------------------------------
 [BABIRIBERRY]
 Name = Babiri Berry
 NamePlural = Babiri Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_STEEL_80
+FlingPower = 10
+NaturalGift = STEEL,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Steel-type move, the power of that move will be weakened.
 #-------------------------------
 [ROSELIBERRY]
 Name = Roseli Berry
 NamePlural = Roseli Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_FAIRY_80
+FlingPower = 10
+NaturalGift = FAIRY,80
 Description = If a Pokémon holding this Berry is hit by a supereffective Fairy-type move, the power of that move will be weakened.
 #-------------------------------
 [CHILANBERRY]
 Name = Chilan Berry
 NamePlural = Chilan Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_NORMAL_80
+FlingPower = 10
+NaturalGift = NORMAL,80
 Description = If a Pokémon holding this Berry is hit by a Normal-type move, the power of that move will be weakened.
 #-------------------------------
 [LIECHIBERRY]
 Name = Liechi Berry
 NamePlural = Liechi Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_GRASS_100
+FlingPower = 10
+NaturalGift = GRASS,100
 Description = If a Pokémon holds one of these Berries, its Attack stat will be raised should it find itself in a pinch.
 #-------------------------------
 [GANLONBERRY]
 Name = Ganlon Berry
 NamePlural = Ganlon Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_ICE_100
+FlingPower = 10
+NaturalGift = ICE,100
 Description = If a Pokémon holds one of these Berries, its Defense stat will be raised should it find itself in a pinch.
 #-------------------------------
 [SALACBERRY]
 Name = Salac Berry
 NamePlural = Salac Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_FIGHTING_100
+FlingPower = 10
+NaturalGift = FIGHTING,100
 Description = If a Pokémon holds one of these Berries, its Speed stat will be raised should it find itself in a pinch.
 #-------------------------------
 [PETAYABERRY]
 Name = Petaya Berry
 NamePlural = Petaya Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_POISON_100
+FlingPower = 10
+NaturalGift = POISON,100
 Description = If a Pokémon holds one of these Berries, its Sp. Atk stat will be raised should it find itself in a pinch.
 #-------------------------------
 [APICOTBERRY]
 Name = Apicot Berry
 NamePlural = Apicot Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_GROUND_100
+FlingPower = 10
+NaturalGift = GROUND,100
 Description = If a Pokémon holds one of these Berries, its Sp. Def stat will be raised should it find itself in a pinch.
 #-------------------------------
 [LANSATBERRY]
 Name = Lansat Berry
 NamePlural = Lansat Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_FLYING_100
+FlingPower = 10
+NaturalGift = FLYING,100
 Description = If a Pokémon holds one of these Berries, its critical-hit ratio will be raised should it find itself in a pinch.
 #-------------------------------
 [STARFBERRY]
 Name = Starf Berry
 NamePlural = Starf Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_PSYCHIC_100
+FlingPower = 10
+NaturalGift = PSYCHIC,100
 Description = If a Pokémon holds one of these Berries, one of its stats will be sharply raised should it find itself in a pinch.
 #-------------------------------
 [ENIGMABERRY]
 Name = Enigma Berry
 NamePlural = Enigma Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_BUG_100
+FlingPower = 10
+NaturalGift = BUG,100
 Description = If a Pokémon holds one of these Berries, it will be able to regain some HP if it is hit by a supereffective move.
 #-------------------------------
 [MICLEBERRY]
 Name = Micle Berry
 NamePlural = Micle Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_ROCK_100
+FlingPower = 10
+NaturalGift = ROCK,100
 Description = If a Pokémon holds one of these Berries, its accuracy will be boosted in a pinch - but only for its next move.
 #-------------------------------
 [CUSTAPBERRY]
 Name = Custap Berry
 NamePlural = Custap Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_GHOST_100
+FlingPower = 10
+NaturalGift = GHOST,100
 Description = If a Pokémon holds one of these Berries, it will be able to act faster in a pinch - but only for its next move.
 #-------------------------------
 [JABOCABERRY]
 Name = Jaboca Berry
 NamePlural = Jaboca Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_DRAGON_100
+FlingPower = 10
+NaturalGift = DRAGON,100
 Description = If a Pokémon holding this Berry is hit by a physical move, the attacker will also take damage.
 #-------------------------------
 [ROWAPBERRY]
 Name = Rowap Berry
 NamePlural = Rowap Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_DARK_100
+FlingPower = 10
+NaturalGift = DARK,100
 Description = If a Pokémon holding this Berry is hit by a special move, the attacker will also take damage.
 #-------------------------------
 [KEEBERRY]
 Name = Kee Berry
 NamePlural = Kee Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_FAIRY_100
+FlingPower = 10
+NaturalGift = FAIRY,100
 Description = If a Pokémon holding this Berry is hit by a physical move, the holder's Defense stat will be raised.
 #-------------------------------
 [MARANGABERRY]
 Name = Maranga Berry
 NamePlural = Maranga Berries
 Pocket = Berries
+Kind = Berry
 Price = 20
-Flags = Berry,Fling_10,NaturalGift_DARK_100
+FlingPower = 10
+NaturalGift = DARK,100
 Description = If a Pokémon holding this Berry is hit by a special move, the holder's Sp. Def stat will be raised.
 #-------------------------------
 [AIRBALLOON]
@@ -2092,7 +2254,7 @@ NamePlural = Air Balloons
 Pocket = HeldItems
 Price = 4000
 BPPrice = 32
-Flags = Fling_10
+FlingPower = 10
 Description = This balloon makes the holder float in the air. If the holder is hit with an attack, the balloon will burst.
 #-------------------------------
 [BRIGHTPOWDER]
@@ -2103,7 +2265,7 @@ PortionNamePlural = bags of Bright Powder
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = This glittery powder casts a tricky glare that lowers the accuracy of opposing Pokémon's moves.
 #-------------------------------
 [EVIOLITE]
@@ -2112,7 +2274,7 @@ NamePlural = Eviolites
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_40
+FlingPower = 40
 Description = This mysterious evolutionary lump boosts the Defense and Sp. Def stats if the holder can still evolve.
 #-------------------------------
 [FLOATSTONE]
@@ -2121,7 +2283,7 @@ NamePlural = Float Stones
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_30
+FlingPower = 30
 Description = This very light stone reduces the weight of the holder.
 #-------------------------------
 [DESTINYKNOT]
@@ -2130,7 +2292,7 @@ NamePlural = Destiny Knots
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = Should the holder of this bright-red thread become infatuated, the Pokémon it is infatuated with will become so too.
 #-------------------------------
 [ROCKYHELMET]
@@ -2139,7 +2301,7 @@ NamePlural = Rocky Helmets
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_60
+FlingPower = 60
 Description = If another Pokémon makes direct contact with the holder, that Pokémon will be damaged.
 #-------------------------------
 [ASSAULTVEST]
@@ -2148,7 +2310,7 @@ NamePlural = Assault Vests
 Pocket = HeldItems
 Price = 1000
 BPPrice = 48
-Flags = Fling_80
+FlingPower = 80
 Description = This offensive vest boosts the holder's Sp. Def stat but prevents the use of status moves.
 #-------------------------------
 [SAFETYGOGGLES]
@@ -2159,7 +2321,7 @@ PortionNamePlural = pairs of Safety Goggles
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_80
+FlingPower = 80
 Description = These goggles protect the holder from both weather damage and the effects of powders and spores.
 #-------------------------------
 [PROTECTIVEPADS]
@@ -2168,7 +2330,7 @@ NamePlural = Protective Pads
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_30
+FlingPower = 30
 Description = These pads protect the holder from effects triggered by making direct contact with another Pokémon.
 #-------------------------------
 [EJECTBUTTON]
@@ -2177,7 +2339,7 @@ NamePlural = Eject Buttons
 Pocket = HeldItems
 Price = 4000
 BPPrice = 32
-Flags = Fling_30
+FlingPower = 30
 Description = If the holder is damaged by an attack, it will be switched out of battle to be replaced by another Pokémon.
 #-------------------------------
 [REDCARD]
@@ -2186,7 +2348,7 @@ NamePlural = Red Cards
 Pocket = HeldItems
 Price = 4000
 BPPrice = 32
-Flags = Fling_10
+FlingPower = 10
 Description = If the holder is damaged by an attack, the mysterious power of this card can remove the attacker from the battle.
 #-------------------------------
 [SHEDSHELL]
@@ -2194,7 +2356,7 @@ Name = Shed Shell
 NamePlural = Shed Shells
 Pocket = HeldItems
 Price = 4000
-Flags = Fling_10
+FlingPower = 10
 Description = Hard and sturdy, this discarded carapace enables the holder to switch out of battle without fail.
 #-------------------------------
 [SMOKEBALL]
@@ -2202,7 +2364,7 @@ Name = Smoke Ball
 NamePlural = Smoke Balls
 Pocket = HeldItems
 Price = 4000
-Flags = Fling_30
+FlingPower = 30
 Description = It enables the holder to flee from any wild Pokémon encounter without fail.
 #-------------------------------
 [LUCKYEGG]
@@ -2211,7 +2373,7 @@ NamePlural = Lucky Eggs
 Pocket = HeldItems
 Price = 10000
 BPPrice = 77
-Flags = Fling_30
+FlingPower = 30
 Description = It's an egg filled with happiness that earns the holder extra Exp. Points.
 #-------------------------------
 [EXPSHARE]
@@ -2219,7 +2381,7 @@ Name = Exp. Share
 NamePlural = Exp. Shares
 Pocket = HeldItems
 Price = 3000
-Flags = Fling_30
+FlingPower = 30
 Description = The holder gets a share of a battle's Exp. Points without battling.
 #-------------------------------
 [AMULETCOIN]
@@ -2227,7 +2389,7 @@ Name = Amulet Coin
 NamePlural = Amulet Coins
 Pocket = HeldItems
 Price = 10000
-Flags = Fling_30
+FlingPower = 30
 Description = It doubles any prize money received as long as the holder joins the battle at least once.
 #-------------------------------
 [SOOTHEBELL]
@@ -2236,7 +2398,7 @@ NamePlural = Soothe Bells
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = The comforting chime of this bell calms the holder, making it friendly.
 #-------------------------------
 [CLEANSETAG]
@@ -2244,7 +2406,7 @@ Name = Cleanse Tag
 NamePlural = Cleanse Tags
 Pocket = HeldItems
 Price = 5000
-Flags = Fling_30
+FlingPower = 30
 Description = It helps keep wild Pokémon away when the holder is the head of the party.
 #-------------------------------
 [CHOICEBAND]
@@ -2253,7 +2415,7 @@ NamePlural = Choice Bands
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = This curious headband boosts the holder's Attack stat but only allows the use of a single move.
 #-------------------------------
 [CHOICESPECS]
@@ -2264,7 +2426,7 @@ PortionNamePlural = pairs of Choice Specs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = These curious glasses boost the holder's Sp. Atk stat but only allow the use of a single move.
 #-------------------------------
 [CHOICESCARF]
@@ -2273,7 +2435,7 @@ NamePlural = Choice Scarves
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = This curious scarf boosts the holder's Speed stat but only allows the use of a single move.
 #-------------------------------
 [HEATROCK]
@@ -2282,7 +2444,7 @@ NamePlural = Heat Rocks
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_60
+FlingPower = 60
 Description = When the holder changes the weather to harsh sunlight, the sunlight will persist for longer than usual.
 #-------------------------------
 [DAMPROCK]
@@ -2291,7 +2453,7 @@ NamePlural = Damp Rocks
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_60
+FlingPower = 60
 Description = When the holder changes the weather to rain, the rain will persist for longer than usual.
 #-------------------------------
 [SMOOTHROCK]
@@ -2300,7 +2462,7 @@ NamePlural = Smooth Rocks
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = When the holder changes the weather to a sandstorm, the storm will persist for longer than usual.
 #-------------------------------
 [ICYROCK]
@@ -2309,7 +2471,7 @@ NamePlural = Icy Rocks
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_40
+FlingPower = 40
 Description = When the holder changes the weather to hail, the hail will persist for longer than usual.
 #-------------------------------
 [TERRAINEXTENDER]
@@ -2318,7 +2480,7 @@ NamePlural = Terrain Extenders
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_60
+FlingPower = 60
 Description = It extends the duration of terrain caused by the holder's move or Ability.
 #-------------------------------
 [LIGHTCLAY]
@@ -2329,7 +2491,7 @@ PortionNamePlural = lumps of Light Clay
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_30
+FlingPower = 30
 Description = When the holder uses protective moves like Light Screen or Reflect, their effects will last longer than usual.
 #-------------------------------
 [GRIPCLAW]
@@ -2338,7 +2500,7 @@ NamePlural = Grip Claws
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_90
+FlingPower = 90
 Description = When the holder uses moves that deal damage over several turns, their effects will last longer than usual.
 #-------------------------------
 [BINDINGBAND]
@@ -2347,7 +2509,7 @@ NamePlural = Binding Bands
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_30
+FlingPower = 30
 Description = This band boosts the power of binding moves used by the holder.
 #-------------------------------
 [BIGROOT]
@@ -2356,7 +2518,7 @@ NamePlural = Big Roots
 Pocket = HeldItems
 Price = 4000
 BPPrice = 24
-Flags = Fling_10
+FlingPower = 10
 Description = This root boosts the amount of HP the holder restores to itself when it uses HP-stealing moves.
 #-------------------------------
 [BLACKSLUDGE]
@@ -2367,7 +2529,7 @@ PortionNamePlural = blobs of Black Sludge
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_30
+FlingPower = 30
 Description = If the holder is a Poison type, this sludge will gradually restores its HP. It damages any other type.
 #-------------------------------
 [LEFTOVERS]
@@ -2378,7 +2540,7 @@ PortionNamePlural = servings of Leftovers
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = The holder's HP is slowly but steadily restored throughout a battle.
 #-------------------------------
 [SHELLBELL]
@@ -2387,7 +2549,7 @@ NamePlural = Shell Bells
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_30
+FlingPower = 30
 Description = The holder restores a little HP to itself every time it inflicts damage with an attack.
 #-------------------------------
 [MENTALHERB]
@@ -2396,7 +2558,7 @@ NamePlural = Mental Herbs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 24
-Flags = Fling_10
+FlingPower = 10
 Description = The holder will be able to shake off infatuation and move-binding effects to move freely - but only once.
 #-------------------------------
 [WHITEHERB]
@@ -2405,7 +2567,7 @@ NamePlural = White Herbs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 24
-Flags = Fling_10
+FlingPower = 10
 Description = The holder restores any lowered stat in battle - but only once.
 #-------------------------------
 [POWERHERB]
@@ -2414,7 +2576,7 @@ NamePlural = Power Herbs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 24
-Flags = Fling_10
+FlingPower = 10
 Description = It allows the holder to immediately use a move that normally requires a turn to charge - but only once.
 #-------------------------------
 [ABSORBBULB]
@@ -2423,7 +2585,7 @@ NamePlural = Absorb Bulbs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 24
-Flags = Fling_30
+FlingPower = 30
 Description = This single-use bulb raises the Sp. Atk stat if the holder is damaged by a Water-type attack.
 #-------------------------------
 [CELLBATTERY]
@@ -2432,7 +2594,7 @@ NamePlural = Cell Batteries
 Pocket = HeldItems
 Price = 4000
 BPPrice = 24
-Flags = Fling_30
+FlingPower = 30
 Description = This single-use battery raises the Attack stat if the holder is damaged by an Electric-type attack.
 #-------------------------------
 [LUMINOUSMOSS]
@@ -2443,7 +2605,7 @@ PortionNamePlural = clumps of Luminous Moss
 Pocket = HeldItems
 Price = 4000
 BPPrice = 24
-Flags = Fling_30
+FlingPower = 30
 Description = This single-use luminous moss raises the Sp. Def stat if the holder if damaged by a Water-type attack.
 #-------------------------------
 [SNOWBALL]
@@ -2452,7 +2614,7 @@ NamePlural = Snowballs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 24
-Flags = Fling_30
+FlingPower = 30
 Description = This single-use ball of snow raises the Attack stat if the holder is damaged by an Ice-type attack.
 #-------------------------------
 [WEAKNESSPOLICY]
@@ -2461,7 +2623,7 @@ NamePlural = Weakness Policies
 Pocket = HeldItems
 Price = 1000
 BPPrice = 32
-Flags = Fling_80
+FlingPower = 80
 Description = This single-use policy sharply raises the Attack and Sp. Atk stats if the holder is hit with a move it's weak to.
 #-------------------------------
 [ADRENALINEORB]
@@ -2470,7 +2632,7 @@ NamePlural = Adrenaline Orbs
 Pocket = HeldItems
 Price = 300
 BPPrice = 24
-Flags = Fling_30
+FlingPower = 30
 Description = This single-use orb raises the Speed stat if the holder is intimidated.
 #-------------------------------
 [ELECTRICSEED]
@@ -2478,7 +2640,7 @@ Name = Electric Seed
 NamePlural = Electric Seeds
 Pocket = HeldItems
 Price = 4000
-Flags = Fling_10
+FlingPower = 10
 Description = If the terrain becomes Electric Terrain, the holder will use this seed to raise its own Defense stat - but only once.
 #-------------------------------
 [GRASSYSEED]
@@ -2486,7 +2648,7 @@ Name = Grassy Seed
 NamePlural = Grassy Seeds
 Pocket = HeldItems
 Price = 4000
-Flags = Fling_10
+FlingPower = 10
 Description = If the terrain becomes Grassy Terrain, the holder will use this seed to raise its own Defense stat - but only once.
 #-------------------------------
 [MISTYSEED]
@@ -2494,7 +2656,7 @@ Name = Misty Seed
 NamePlural = Misty Seeds
 Pocket = HeldItems
 Price = 4000
-Flags = Fling_10
+FlingPower = 10
 Description = If the terrain becomes Misty Terrain, the holder will use this seed to raise its own Sp. Def stat - but only once.
 #-------------------------------
 [PSYCHICSEED]
@@ -2502,7 +2664,7 @@ Name = Psychic Seed
 NamePlural = Psychic Seeds
 Pocket = HeldItems
 Price = 4000
-Flags = Fling_10
+FlingPower = 10
 Description = If the terrain becomes Psychic Terrain, the holder will use this seed to raise its own Sp. Def stat - but only once.
 #-------------------------------
 [LIFEORB]
@@ -2511,7 +2673,7 @@ NamePlural = Life Orbs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_30
+FlingPower = 30
 Description = It boosts the power of the holder's moves, but the holder also loses a small amount of HP with each attack it lands.
 #-------------------------------
 [EXPERTBELT]
@@ -2520,7 +2682,7 @@ NamePlural = Expert Belts
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = It's a well-worn belt that slightly boosts the power of the holder's supereffective moves.
 #-------------------------------
 [METRONOME]
@@ -2529,7 +2691,7 @@ NamePlural = Metronomes
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_30
+FlingPower = 30
 Description = It boosts the power of a move that's used repeatedly. The move's power returns to normal if the chain is broken.
 #-------------------------------
 [MUSCLEBAND]
@@ -2538,7 +2700,7 @@ NamePlural = Muscle Bands
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = This headband exudes strength, slightly boosting the power of the holder's physical moves.
 #-------------------------------
 [WISEGLASSES]
@@ -2549,7 +2711,7 @@ PortionNamePlural = pairs of Wise Glasses
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = This thick pair of glasses slightly boosts the power of the holder's special moves.
 #-------------------------------
 [RAZORCLAW]
@@ -2558,7 +2720,7 @@ NamePlural = Razor Claws
 Pocket = HeldItems
 Price = 5000
 BPPrice = 32
-Flags = Fling_80
+FlingPower = 80
 Description = This sharply hooked claw boosts the critical-hit ratio of the holder's moves.
 #-------------------------------
 [SCOPELENS]
@@ -2567,7 +2729,7 @@ NamePlural = Scope Lenses
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_30
+FlingPower = 30
 Description = It's a lens for scoping out weak points. It boosts the critical-hit ratio of the holder's moves.
 #-------------------------------
 [WIDELENS]
@@ -2576,7 +2738,7 @@ NamePlural = Wide Lenses
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = It's a magnifying lens that slightly boosts the accuracy of the holder's moves.
 #-------------------------------
 [ZOOMLENS]
@@ -2585,7 +2747,7 @@ NamePlural = Zoom Lenses
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = When the holder acts after its target, its move will be more accurate than usual.
 #-------------------------------
 [KINGSROCK]
@@ -2594,7 +2756,7 @@ NamePlural = King's Rocks
 Pocket = HeldItems
 Price = 5000
 BPPrice = 32
-Flags = Fling_30
+FlingPower = 30
 Description = It may cause the target to flinch whenever the holder inflicts damage on them with an attack.
 #-------------------------------
 [RAZORFANG]
@@ -2603,7 +2765,7 @@ NamePlural = Razor Fangs
 Pocket = HeldItems
 Price = 5000
 BPPrice = 32
-Flags = Fling_30
+FlingPower = 30
 Description = This sharply hooked fang may cause the target to flinch whenever the holder inflicts damage on them with an attack.
 #-------------------------------
 [LAGGINGTAIL]
@@ -2612,7 +2774,7 @@ NamePlural = Lagging Tails
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_10
+FlingPower = 10
 Description = A tail of something, this item is tremendously heavy and makes the holder move slower than usual.
 #-------------------------------
 [QUICKCLAW]
@@ -2621,7 +2783,7 @@ NamePlural = Quick Claws
 Pocket = HeldItems
 Price = 4000
 BPPrice = 48
-Flags = Fling_80
+FlingPower = 80
 Description = This light, sharp claw lets the holder move first occasionally.
 #-------------------------------
 [FOCUSBAND]
@@ -2630,7 +2792,7 @@ NamePlural = Focus Bands
 Pocket = HeldItems
 Price = 4000
 BPPrice = 32
-Flags = Fling_10
+FlingPower = 10
 Description = When the holder is hit with a move that should knock it out, it may be able to endure it with 1 HP.
 #-------------------------------
 [FOCUSSASH]
@@ -2639,7 +2801,7 @@ NamePlural = Focus Sashes
 Pocket = HeldItems
 Price = 4000
 BPPrice = 32
-Flags = Fling_10
+FlingPower = 10
 Description = If the holder has full HP and is hit with a move that should knock it out, it will endure with 1 HP - but only once.
 #-------------------------------
 [FLAMEORB]
@@ -2648,7 +2810,7 @@ NamePlural = Flame Orbs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 16
-Flags = Fling_30
+FlingPower = 30
 Description = It's a bizarre orb that gives off heat when touched and will affect the holder with a burn during battle.
 #-------------------------------
 [TOXICORB]
@@ -2657,7 +2819,7 @@ NamePlural = Toxic Orbs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 16
-Flags = Fling_30
+FlingPower = 30
 Description = It's a bizarre orb that exudes toxins when touched and will badly poison the holder during battle.
 #-------------------------------
 [STICKYBARB]
@@ -2666,7 +2828,7 @@ NamePlural = Sticky Barbs
 Pocket = HeldItems
 Price = 4000
 BPPrice = 16
-Flags = Fling_80
+FlingPower = 80
 Description = It damages the holder every turn and may latch on to Pokémon that make direct contact with the holder.
 #-------------------------------
 [IRONBALL]
@@ -2675,7 +2837,7 @@ NamePlural = Iron Balls
 Pocket = HeldItems
 Price = 4000
 BPPrice = 16
-Flags = Fling_130
+FlingPower = 130
 Description = It lowers the holder's Speed stat and makes a Flying type or levitating holder vulnerable to Ground-type moves.
 #-------------------------------
 [RINGTARGET]
@@ -2684,7 +2846,7 @@ NamePlural = Ring Targets
 Pocket = HeldItems
 Price = 4000
 BPPrice = 16
-Flags = Fling_10
+FlingPower = 10
 Description = Moves that would normally have no effect due to type matchups will still hit the holder.
 #-------------------------------
 [MACHOBRACE]
@@ -2693,7 +2855,7 @@ NamePlural = Macho Braces
 Pocket = HeldItems
 Price = 3000
 BPPrice = 16
-Flags = Fling_60
+FlingPower = 60
 Description = Holding this stiff, heavy brace reduces a Pokémon's Speed in battle but allows its stats to grow more quickly.
 #-------------------------------
 [POWERWEIGHT]
@@ -2702,7 +2864,7 @@ NamePlural = Power Weights
 Pocket = HeldItems
 Price = 3000
 BPPrice = 16
-Flags = Fling_70
+FlingPower = 70
 Description = Holding this weight reduces a Pokémon's Speed in battle but allows its HP stat to grow more quickly.
 #-------------------------------
 [POWERBRACER]
@@ -2711,7 +2873,7 @@ NamePlural = Power Bracers
 Pocket = HeldItems
 Price = 3000
 BPPrice = 16
-Flags = Fling_70
+FlingPower = 70
 Description = Holding this bracer reduces a Pokémon's Speed in battle but allows its Attack stat to grow more quickly.
 #-------------------------------
 [POWERBELT]
@@ -2720,7 +2882,7 @@ NamePlural = Power Belts
 Pocket = HeldItems
 Price = 3000
 BPPrice = 16
-Flags = Fling_70
+FlingPower = 70
 Description = Holding this belt reduces a Pokémon's Speed in battle but allows its Defense stat to grow more quickly.
 #-------------------------------
 [POWERLENS]
@@ -2729,7 +2891,7 @@ NamePlural = Power Lenses
 Pocket = HeldItems
 Price = 3000
 BPPrice = 16
-Flags = Fling_70
+FlingPower = 70
 Description = Holding this lens reduces a Pokémon's Speed in battle but allows its Sp. Atk stat to grow more quickly.
 #-------------------------------
 [POWERBAND]
@@ -2738,7 +2900,7 @@ NamePlural = Power Bands
 Pocket = HeldItems
 Price = 3000
 BPPrice = 16
-Flags = Fling_70
+FlingPower = 70
 Description = Holding this band reduces a Pokémon's Speed in battle but allows its Sp. Def stat to grow more quickly.
 #-------------------------------
 [POWERANKLET]
@@ -2747,7 +2909,7 @@ NamePlural = Power Anklets
 Pocket = HeldItems
 Price = 3000
 BPPrice = 16
-Flags = Fling_70
+FlingPower = 70
 Description = Holding this anklet reduces a Pokémon's Speed in battle but allows its Speed stat to grow more quickly.
 #-------------------------------
 [LAXINCENSE]
@@ -2757,7 +2919,7 @@ PortionName = jar of Lax Incense
 PortionNamePlural = jars of Lax Incense
 Pocket = HeldItems
 Price = 5000
-Flags = Fling_10
+FlingPower = 10
 Description = The curious aroma of this incense may cause moves to miss its holder.
 #-------------------------------
 [FULLINCENSE]
@@ -2767,7 +2929,7 @@ PortionName = jar of Full Incense
 PortionNamePlural = jars of Full Incense
 Pocket = HeldItems
 Price = 5000
-Flags = Fling_10
+FlingPower = 10
 Description = This incense has a curious aroma that makes the holder move slower than usual.
 #-------------------------------
 [LUCKINCENSE]
@@ -2777,7 +2939,7 @@ PortionName = jar of Luck Incense
 PortionNamePlural = jars of Luck Incense
 Pocket = HeldItems
 Price = 11000
-Flags = Fling_10
+FlingPower = 10
 Description = It doubles any prize prize money received as long as the holder joins the battle at least once.
 #-------------------------------
 [PUREINCENSE]
@@ -2787,7 +2949,7 @@ PortionName = jar of Pure Incense
 PortionNamePlural = jars of Pure Incense
 Pocket = HeldItems
 Price = 6000
-Flags = Fling_10
+FlingPower = 10
 Description = It helps keep wild Pokémon away when the holder is the head of the party.
 #-------------------------------
 [SEAINCENSE]
@@ -2797,7 +2959,7 @@ PortionName = jar of Sea Incense
 PortionNamePlural = jars of Sea Incense
 Pocket = HeldItems
 Price = 2000
-Flags = Fling_10
+FlingPower = 10
 Description = This incense has a curious aroma that boosts the power of the holder's Water-type moves.
 #-------------------------------
 [WAVEINCENSE]
@@ -2807,7 +2969,7 @@ PortionName = jar of Wave Incense
 PortionNamePlural = jars of Wave Incense
 Pocket = HeldItems
 Price = 2000
-Flags = Fling_10
+FlingPower = 10
 Description = This incense has a curious aroma that boosts the power of the holder's Water-type moves.
 #-------------------------------
 [ROSEINCENSE]
@@ -2817,7 +2979,7 @@ PortionName = jar of Rose Incense
 PortionNamePlural = jars of Rose Incense
 Pocket = HeldItems
 Price = 2000
-Flags = Fling_10
+FlingPower = 10
 Description = This incense has a curious aroma that boosts the power of the holder's Grass-type moves.
 #-------------------------------
 [ODDINCENSE]
@@ -2827,7 +2989,7 @@ PortionName = jar of Odd Incense
 PortionNamePlural = jars of Odd Incense
 Pocket = HeldItems
 Price = 2000
-Flags = Fling_10
+FlingPower = 10
 Description = This incense has a curious aroma that boosts the power of the holder's Psychic-type moves.
 #-------------------------------
 [ROCKINCENSE]
@@ -2837,7 +2999,7 @@ PortionName = jar of Rock Incense
 PortionNamePlural = jars of Rock Incense
 Pocket = HeldItems
 Price = 2000
-Flags = Fling_10
+FlingPower = 10
 Description = This incense has a curious aroma that boosts the power of the holder's Rock-type moves.
 #-------------------------------
 [CHARCOAL]
@@ -2847,7 +3009,7 @@ PortionName = piece of Charcoal
 PortionNamePlural = pieces of Charcoal
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = It's a combustible fuel that boosts the power of the holder's Fire-type moves.
 #-------------------------------
 [MYSTICWATER]
@@ -2855,7 +3017,7 @@ Name = Mystic Water
 NamePlural = Mystic Waters
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = This teardrop-shaped gem boosts the power of the holder's Water-type moves.
 #-------------------------------
 [MAGNET]
@@ -2863,7 +3025,7 @@ Name = Magnet
 NamePlural = Magnets
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = It's a powerful magnet that boosts the power of the holder's Electric-type moves.
 #-------------------------------
 [MIRACLESEED]
@@ -2871,7 +3033,7 @@ Name = Miracle Seed
 NamePlural = Miracle Seeds
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = It's a seed imbued with life-force that boosts the power of the holder's Grass-type moves.
 #-------------------------------
 [NEVERMELTICE]
@@ -2881,7 +3043,7 @@ PortionName = piece of Never-Melt Ice
 PortionNamePlural = pieces of Never-Melt Ice
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = It's a heat-repelling piece of ice that boosts the power of the holder's Ice-type moves.
 #-------------------------------
 [BLACKBELT]
@@ -2889,7 +3051,7 @@ Name = Black Belt
 NamePlural = Black Belts
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = This belt helps with focus and boosts the power of the holder's Fighting-type moves.
 #-------------------------------
 [POISONBARB]
@@ -2897,7 +3059,7 @@ Name = Poison Barb
 NamePlural = Poison Barbs
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_70
+FlingPower = 70
 Description = This small poisonous barb boosts the power of the holder's Poison-type moves.
 #-------------------------------
 [SOFTSAND]
@@ -2907,7 +3069,7 @@ PortionName = bag of Soft Sand
 PortionNamePlural = bags of Soft Sand
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_10
+FlingPower = 10
 Description = It's a loose, silky sand that boosts the power of the holder's Ground-type moves.
 #-------------------------------
 [SHARPBEAK]
@@ -2915,7 +3077,7 @@ Name = Sharp Beak
 NamePlural = Sharp Beaks
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = It's a long, sharp beak that boosts the power of the holder's Flying-type moves.
 #-------------------------------
 [TWISTEDSPOON]
@@ -2923,7 +3085,7 @@ Name = Twisted Spoon
 NamePlural = Twisted Spoons
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = This spoon is imbued with telekinetic energy and boosts the power of the holder's Psychic-type moves.
 #-------------------------------
 [SILVERPOWDER]
@@ -2933,7 +3095,7 @@ PortionName = pile of Silver Powder
 PortionNamePlural = piles of Silver Powder
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_10
+FlingPower = 10
 Description = It's a shiny silver powder that boosts the power of the holder's Bug-type moves.
 #-------------------------------
 [HARDSTONE]
@@ -2941,7 +3103,7 @@ Name = Hard Stone
 NamePlural = Hard Stones
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_100
+FlingPower = 100
 Description = It's a durable stone that boosts the power of the holder's Rock-type moves.
 #-------------------------------
 [SPELLTAG]
@@ -2949,7 +3111,7 @@ Name = Spell Tag
 NamePlural = Spell Tags
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = It's a sinister, eerie tag that boosts the power of the holder's Ghost-type moves.
 #-------------------------------
 [DRAGONFANG]
@@ -2957,7 +3119,7 @@ Name = Dragon Fang
 NamePlural = Dragon Fangs
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_70
+FlingPower = 70
 Description = This hard, sharp fang boosts the power of the holder's Dragon-type moves.
 #-------------------------------
 [BLACKGLASSES]
@@ -2967,7 +3129,7 @@ PortionName = pair of Black Glasses
 PortionNamePlural = pairs of Black Glasses
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = It's a pair of shady-looking glasses that boosts the power of the holder's Dark-type moves.
 #-------------------------------
 [METALCOAT]
@@ -2975,7 +3137,7 @@ Name = Metal Coat
 NamePlural = Metal Coats
 Pocket = HeldItems
 Price = 2000
-Flags = Fling_30
+FlingPower = 30
 Description = It's a special metallic coating that boosts the power of the holder's Steel-type moves.
 #-------------------------------
 [SILKSCARF]
@@ -2983,7 +3145,7 @@ Name = Silk Scarf
 NamePlural = Silk Scarves
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_10
+FlingPower = 10
 Description = It's a sumptuous scarf that boosts the power of the holder's Normal-type moves.
 #-------------------------------
 [FLAMEPLATE]
@@ -2991,7 +3153,7 @@ Name = Flame Plate
 NamePlural = Flame Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of fire and boosts the power of the holder's Fire-type moves.
 #-------------------------------
 [SPLASHPLATE]
@@ -2999,7 +3161,7 @@ Name = Splash Plate
 NamePlural = Splash Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of water and boosts the power of the holder's Water-type moves.
 #-------------------------------
 [ZAPPLATE]
@@ -3007,7 +3169,7 @@ Name = Zap Plate
 NamePlural = Zap Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of electricity and boosts the power of the holder's Electric moves.
 #-------------------------------
 [MEADOWPLATE]
@@ -3015,7 +3177,7 @@ Name = Meadow Plate
 NamePlural = Meadow Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of plants and boosts the power of the holder's Grass-type moves.
 #-------------------------------
 [ICICLEPLATE]
@@ -3023,7 +3185,7 @@ Name = Icicle Plate
 NamePlural = Icicle Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of ice and boosts the power of the holder's Ice-type moves.
 #-------------------------------
 [FISTPLATE]
@@ -3031,7 +3193,7 @@ Name = Fist Plate
 NamePlural = Fist Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of combat and boosts the power of the holder's Fighting moves.
 #-------------------------------
 [TOXICPLATE]
@@ -3039,7 +3201,7 @@ Name = Toxic Plate
 NamePlural = Toxic Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of poison and boosts the power of the holder's Poison-type moves.
 #-------------------------------
 [EARTHPLATE]
@@ -3047,7 +3209,7 @@ Name = Earth Plate
 NamePlural = Earth Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of the earth and boosts the power of the holder's Ground moves.
 #-------------------------------
 [SKYPLATE]
@@ -3055,7 +3217,7 @@ Name = Sky Plate
 NamePlural = Sky Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of flight and boosts the power of the holder's Flying-type moves.
 #-------------------------------
 [MINDPLATE]
@@ -3063,7 +3225,7 @@ Name = Mind Plate
 NamePlural = Mind Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of the mind and boosts the power of the holder's Psychic moves.
 #-------------------------------
 [INSECTPLATE]
@@ -3071,7 +3233,7 @@ Name = Insect Plate
 NamePlural = Insect Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of bugs and boosts the power of the holder's Bug-type moves.
 #-------------------------------
 [STONEPLATE]
@@ -3079,7 +3241,7 @@ Name = Stone Plate
 NamePlural = Stone Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of rock and boosts the power of the holder's Rock-type moves.
 #-------------------------------
 [SPOOKYPLATE]
@@ -3087,7 +3249,7 @@ Name = Spooky Plate
 NamePlural = Spooky Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of ghosts and boosts the power of the holder's Ghost moves.
 #-------------------------------
 [DRACOPLATE]
@@ -3095,7 +3257,7 @@ Name = Draco Plate
 NamePlural = Draco Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of dragons and boosts the power of the holder's Dragon moves.
 #-------------------------------
 [DREADPLATE]
@@ -3103,7 +3265,7 @@ Name = Dread Plate
 NamePlural = Dread Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of darkness and boosts the power of the holder's Dark-type moves.
 #-------------------------------
 [IRONPLATE]
@@ -3111,7 +3273,7 @@ Name = Iron Plate
 NamePlural = Iron Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of steel and boosts the power of the holder's Steel-type moves.
 #-------------------------------
 [PIXIEPLATE]
@@ -3119,151 +3281,151 @@ Name = Pixie Plate
 NamePlural = Pixie Plates
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = This stone tablet is imbued with the essence of fairies and boosts the power of the holder's Fairy-type moves.
 #-------------------------------
 [FIREGEM]
 Name = Fire Gem
 NamePlural = Fire Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of fire and will boost the power of a Fire-type move - but only once.
 #-------------------------------
 [WATERGEM]
 Name = Water Gem
 NamePlural = Water Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of water and will boost the power of a Water-type move - but only once.
 #-------------------------------
 [ELECTRICGEM]
 Name = Electric Gem
 NamePlural = Electric Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of electricity and will boost the power of an Electric-type move - but only once.
 #-------------------------------
 [GRASSGEM]
 Name = Grass Gem
 NamePlural = Grass Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of plants and will boost the power of a Grass-type move - but only once.
 #-------------------------------
 [ICEGEM]
 Name = Ice Gem
 NamePlural = Ice Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of ice and will boost the power of an Ice-type move - but only once.
 #-------------------------------
 [FIGHTINGGEM]
 Name = Fighting Gem
 NamePlural = Fighting Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of combat and will boost the power of a Fighting-type move - but only once.
 #-------------------------------
 [POISONGEM]
 Name = Poison Gem
 NamePlural = Poison Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of poison and will boost the power of a Poison-type move - but only once.
 #-------------------------------
 [GROUNDGEM]
 Name = Ground Gem
 NamePlural = Ground Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of the earth and will boost the power of a Ground-type move - but only once.
 #-------------------------------
 [FLYINGGEM]
 Name = Flying Gem
 NamePlural = Flying Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of flight and will boost the power of a Flying-type move - but only once.
 #-------------------------------
 [PSYCHICGEM]
 Name = Psychic Gem
 NamePlural = Psychic Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of the mind and will boost the power of a Psychic-type move - but only once.
 #-------------------------------
 [BUGGEM]
 Name = Bug Gem
 NamePlural = Bug Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of bugs and will boost the power of a Bug-type move - but only once.
 #-------------------------------
 [ROCKGEM]
 Name = Rock Gem
 NamePlural = Rock Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of rock and will boost the power of a Rock-type move - but only once.
 #-------------------------------
 [GHOSTGEM]
 Name = Ghost Gem
 NamePlural = Ghost Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of ghosts and will boost the power of a Ghost-type move - but only once.
 #-------------------------------
 [DRAGONGEM]
 Name = Dragon Gem
 NamePlural = Dragon Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of dragons and will boost the power of a Dragon-type move - but only once.
 #-------------------------------
 [DARKGEM]
 Name = Dark Gem
 NamePlural = Dark Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of darkness and will boost the power of a Dark-type move - but only once.
 #-------------------------------
 [STEELGEM]
 Name = Steel Gem
 NamePlural = Steel Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of steel and will boost the power of a Steel-type move - but only once.
 #-------------------------------
 [FAIRYGEM]
 Name = Fairy Gem
 NamePlural = Fairy Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of fairies and will boost the power of a Fairy-type move - but only once.
 #-------------------------------
 [NORMALGEM]
 Name = Normal Gem
 NamePlural = Normal Gems
 Pocket = HeldItems
+Kind = TypeGem
 Price = 200
-Flags = TypeGem
 Description = This gem is imbued with the essence of normalcy and will boost the power of a Normal-type move - but only once.
 #-------------------------------
 [LIGHTBALL]
@@ -3271,7 +3433,7 @@ Name = Light Ball
 NamePlural = Light Balls
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_30
+FlingPower = 30
 Description = An item to be held by Pikachu. It's a mysterious orb that boosts Pikachu's Attack and Sp. Atk stats.
 #-------------------------------
 [LUCKYPUNCH]
@@ -3280,7 +3442,7 @@ NamePlural = Lucky Punches
 Pocket = HeldItems
 Price = 1000
 BPPrice = 7
-Flags = Fling_40
+FlingPower = 40
 Description = An item to be held by Chansey. This lucky boxing glove boosts the critical-hit ratio of Chansey's moves.
 #-------------------------------
 [METALPOWDER]
@@ -3290,7 +3452,7 @@ PortionName = bag of Metal Powder
 PortionNamePlural = bags of Metal Powder
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_10
+FlingPower = 10
 Description = An item to be held by Ditto. Extremely fine yet hard, this odd powder boosts Ditto's Defense stat.
 #-------------------------------
 [QUICKPOWDER]
@@ -3300,7 +3462,7 @@ PortionName = bag of Quick Powder
 PortionNamePlural = bags of Quick Powder
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_10
+FlingPower = 10
 Description = An item to be held by Ditto. Extremely fine yet hard, this odd powder boosts Ditto's Speed stat.
 #-------------------------------
 [THICKCLUB]
@@ -3308,7 +3470,7 @@ Name = Thick Club
 NamePlural = Thick Clubs
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_90
+FlingPower = 90
 Description = An item to be held by Cubone or Marowak. This hard bone of unknown origin boosts their Attack stat.
 #-------------------------------
 [STICK]
@@ -3316,7 +3478,7 @@ Name = Stick
 NamePlural = Sticks
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_60
+FlingPower = 60
 Description = An item to be held by Farfetch'd. This  very long and stiff stalk of leek boosts the critical-hit ratio of its moves.
 #-------------------------------
 [SOULDEW]
@@ -3324,7 +3486,7 @@ Name = Soul Dew
 NamePlural = Soul Dews
 Pocket = HeldItems
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = A wondrous orb to be held by Latios or Latias. It boosts the power of their Psychic- and Dragon-type moves.
 #-------------------------------
 [DEEPSEATOOTH]
@@ -3333,7 +3495,7 @@ NamePlural = Deep Sea Teeth
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_90
+FlingPower = 90
 Description = An item to be held by Clamperl. This fang gleams a sharp silver and boosts Clamperl's Sp. Atk stat.
 #-------------------------------
 [DEEPSEASCALE]
@@ -3342,7 +3504,7 @@ NamePlural = Deep Sea Scales
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_30
+FlingPower = 30
 Description = An item to be held by Clamperl. This scale shines with a faint pink and boosts Clamperl's Sp. Def stat.
 #-------------------------------
 [ADAMANTORB]
@@ -3350,7 +3512,7 @@ Name = Adamant Orb
 NamePlural = Adamant Orbs
 Pocket = HeldItems
 Price = 10000
-Flags = Fling_60
+FlingPower = 60
 Description = A brightly shining gem to be held by Dialga. It boosts the power of Dialga's Dragon- and Steel-type moves.
 #-------------------------------
 [LUSTROUSORB]
@@ -3358,7 +3520,7 @@ Name = Lustrous Orb
 NamePlural = Lustrous Orbs
 Pocket = HeldItems
 Price = 10000
-Flags = Fling_60
+FlingPower = 60
 Description = A beautifully shining gem to be held by Palkia. It boosts the power of Palkia's Dragon- and Water-type moves.
 #-------------------------------
 [GRISEOUSORB]
@@ -3366,7 +3528,7 @@ Name = Griseous Orb
 NamePlural = Griseous Orbs
 Pocket = HeldItems
 Price = 10000
-Flags = Fling_60
+FlingPower = 60
 Description = A shining gem to be held by Giratina. It boosts the power of Giratina's Dragon- and Ghost-type moves.
 #-------------------------------
 [DOUSEDRIVE]
@@ -3374,7 +3536,7 @@ Name = Douse Drive
 NamePlural = Douse Drives
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_70
+FlingPower = 70
 Description = A cassette to be held by Genesect. It changes Genesect's Techno Blast move so it becomes Water type.
 #-------------------------------
 [SHOCKDRIVE]
@@ -3382,7 +3544,7 @@ Name = Shock Drive
 NamePlural = Shock Drives
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_70
+FlingPower = 70
 Description = A cassette to be held by Genesect. It changes Genesect's Techno Blast move so it becomes Electric type.
 #-------------------------------
 [BURNDRIVE]
@@ -3390,7 +3552,7 @@ Name = Burn Drive
 NamePlural = Burn Drives
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_70
+FlingPower = 70
 Description = A cassette to be held by Genesect. It changes Genesect's Techno Blast move so it becomes Fire type.
 #-------------------------------
 [CHILLDRIVE]
@@ -3398,7 +3560,7 @@ Name = Chill Drive
 NamePlural = Chill Drives
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_70
+FlingPower = 70
 Description = A cassette to be held by Genesect. It changes Genesect's Techno Blast move so it becomes Ice type.
 #-------------------------------
 [FIREMEMORY]
@@ -3406,7 +3568,7 @@ Name = Fire Memory
 NamePlural = Fire Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Fire-type data and changes Silvally's type.
 #-------------------------------
 [WATERMEMORY]
@@ -3414,7 +3576,7 @@ Name = Water Memory
 NamePlural = Water Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Water-type data and changes Silvally's type.
 #-------------------------------
 [ELECTRICMEMORY]
@@ -3422,7 +3584,7 @@ Name = Electric Memory
 NamePlural = Electric Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Electric-type data and changes Silvally's type.
 #-------------------------------
 [GRASSMEMORY]
@@ -3430,7 +3592,7 @@ Name = Grass Memory
 NamePlural = Grass Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Grass-type data and changes Silvally's type.
 #-------------------------------
 [ICEMEMORY]
@@ -3438,7 +3600,7 @@ Name = Ice Memory
 NamePlural = Ice Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Ice-type data and changes Silvally's type.
 #-------------------------------
 [FIGHTINGMEMORY]
@@ -3446,7 +3608,7 @@ Name = Fighting Memory
 NamePlural = Fighting Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Fighting-type data and changes Silvally's type.
 #-------------------------------
 [POISONMEMORY]
@@ -3454,7 +3616,7 @@ Name = Poison Memory
 NamePlural = Poison Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Poison-type data and changes Silvally's type.
 #-------------------------------
 [GROUNDMEMORY]
@@ -3462,7 +3624,7 @@ Name = Ground Memory
 NamePlural = Ground Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Ground-type data and changes Silvally's type.
 #-------------------------------
 [FLYINGMEMORY]
@@ -3470,7 +3632,7 @@ Name = Flying Memory
 NamePlural = Flying Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Flying-type data and changes Silvally's type.
 #-------------------------------
 [PSYCHICMEMORY]
@@ -3478,7 +3640,7 @@ Name = Psychic Memory
 NamePlural = Psychic Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Psychic-type data and changes Silvally's type.
 #-------------------------------
 [BUGMEMORY]
@@ -3486,7 +3648,7 @@ Name = Bug Memory
 NamePlural = Bug Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Bug-type data and changes Silvally's type.
 #-------------------------------
 [ROCKMEMORY]
@@ -3494,7 +3656,7 @@ Name = Rock Memory
 NamePlural = Rock Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Rock-type data and changes Silvally's type.
 #-------------------------------
 [GHOSTMEMORY]
@@ -3502,7 +3664,7 @@ Name = Ghost Memory
 NamePlural = Ghost Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Ghost-type data and changes Silvally's type.
 #-------------------------------
 [DRAGONMEMORY]
@@ -3510,7 +3672,7 @@ Name = Dragon Memory
 NamePlural = Dragon Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Dragon-type data and changes Silvally's type.
 #-------------------------------
 [DARKMEMORY]
@@ -3518,7 +3680,7 @@ Name = Dark Memory
 NamePlural = Dark Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Dark-type data and changes Silvally's type.
 #-------------------------------
 [STEELMEMORY]
@@ -3526,7 +3688,7 @@ Name = Steel Memory
 NamePlural = Steel Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Steel-type data and changes Silvally's type.
 #-------------------------------
 [FAIRYMEMORY]
@@ -3534,7 +3696,7 @@ Name = Fairy Memory
 NamePlural = Fairy Memories
 Pocket = HeldItems
 Price = 1000
-Flags = Fling_50
+FlingPower = 50
 Description = An item to be held by Silvally. This memory disc contains Fairy-type data and changes Silvally's type.
 #-------------------------------
 [EVERSTONE]
@@ -3543,7 +3705,7 @@ NamePlural = Everstones
 Pocket = HeldItems
 Price = 3000
 BPPrice = 16
-Flags = Fling_30
+FlingPower = 30
 Description = A Pokémon holding this peculiar stone is prevented from evolving.
 #-------------------------------
 [DRAGONSCALE]
@@ -3552,7 +3714,7 @@ NamePlural = Dragon Scales
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_30
+FlingPower = 30
 Description = A very tough and inflexible scale. Dragon-type Pokémon may be holding this item when caught.
 #-------------------------------
 [UPGRADE]
@@ -3561,7 +3723,7 @@ NamePlural = Upgrades
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_30
+FlingPower = 30
 Description = A transparent device somehow filled with all sorts of data. It was produced by Silph Co.
 #-------------------------------
 [DUBIOUSDISC]
@@ -3570,7 +3732,7 @@ NamePlural = Dubious Discs
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_50
+FlingPower = 50
 Description = A transparent device overflowing with dubious data. It's loved by a certain Pokémon.
 #-------------------------------
 [PROTECTOR]
@@ -3579,7 +3741,7 @@ NamePlural = Protectors
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_80
+FlingPower = 80
 Description = A protective item of some sort. It is extremely stiff and heavy. It's loved by a certain Pokémon.
 #-------------------------------
 [ELECTIRIZER]
@@ -3588,7 +3750,7 @@ NamePlural = Electirizers
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_80
+FlingPower = 80
 Description = A box packed with a tremendous amount of electric energy. It's loved by a certain Pokémon.
 #-------------------------------
 [MAGMARIZER]
@@ -3597,7 +3759,7 @@ NamePlural = Magmarizers
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_80
+FlingPower = 80
 Description = A box packed with a tremendous amount of magma energy. It's loved by a certain Pokémon.
 #-------------------------------
 [REAPERCLOTH]
@@ -3608,7 +3770,7 @@ PortionNamePlural = scraps of Reaper Cloth
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_10
+FlingPower = 10
 Description = A cloth imbued with horrifyingly strong spiritual energy. It's loved by a certain Pokémon.
 #-------------------------------
 [PRISMSCALE]
@@ -3617,7 +3779,7 @@ NamePlural = Prism Scales
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_30
+FlingPower = 30
 Description = A mysterious scale that causes a certain Pokémon to evolve. It shines in rainbow colors.
 #-------------------------------
 [OVALSTONE]
@@ -3626,7 +3788,7 @@ NamePlural = Oval Stones
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_80
+FlingPower = 80
 Description = A peculiar stone that can make a certain species of Pokémon evolve. It is round and smooth.
 #-------------------------------
 [WHIPPEDDREAM]
@@ -3637,7 +3799,7 @@ PortionNamePlural = dollops of Whipped Dream
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_80
+FlingPower = 80
 Description = A soft and sweet treat made of fluffy, puffy, whipped and whirled cream. It's loved by a certain Pokémon.
 #-------------------------------
 [SACHET]
@@ -3646,430 +3808,477 @@ NamePlural = Sachets
 Pocket = HeldItems
 Price = 2000
 BPPrice = 32
-Flags = Fling_80
+FlingPower = 80
 Description = A sachet filled with fragrant perfumes that are just slightly overwhelming. Yet it's loved by a certain Pokémon.
 #-------------------------------
 [VENUSAURITE]
 Name = Venusaurite
 NamePlural = Venusaurites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Venusaur holding this stone will be able to Mega Evolve.
 #-------------------------------
 [CHARIZARDITEX]
 Name = Charizardite X
 NamePlural = Charizardite Xs
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Charizard holding this stone will be able to Mega Evolve.
 #-------------------------------
 [CHARIZARDITEY]
 Name = Charizardite Y
 NamePlural = Charizardite Ys
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Charizard holding this stone will be able to Mega Evolve.
 #-------------------------------
 [BLASTOISINITE]
 Name = Blastoisinite
 NamePlural = Blastoisinites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Blastoise holding this stone will be able to Mega Evolve.
 #-------------------------------
 [BEEDRILLITE]
 Name = Beedrillite
 NamePlural = Beedrillites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Beedrill holding this stone will be able to Mega Evolve.
 #-------------------------------
 [PIDGEOTITE]
 Name = Pidgeotite
 NamePlural = Pidgeotites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Pidgeot holding this stone will be able to Mega Evolve.
 #-------------------------------
 [ALAKAZITE]
 Name = Alakazite
 NamePlural = Alakazites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. An Alakazam holding this stone will be able to Mega Evolve.
 #-------------------------------
 [SLOWBRONITE]
 Name = Slowbronite
 NamePlural = Slowbronites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Slowbro holding this stone will be able to Mega Evolve.
 #-------------------------------
 [GENGARITE]
 Name = Gengarite
 NamePlural = Gengarites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Gengar holding this stone will be able to Mega Evolve.
 #-------------------------------
 [KANGASKHANITE]
 Name = Kangaskhanite
 NamePlural = Kangaskhanites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Kangaskhan holding this stone will be able to Mega Evolve.
 #-------------------------------
 [PINSIRITE]
 Name = Pinsirite
 NamePlural = Pinsirites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Pinsir holding this stone will be able to Mega Evolve.
 #-------------------------------
 [GYARADOSITE]
 Name = Gyaradosite
 NamePlural = Gyaradosites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Gyarados holding this stone will be able to Mega Evolve.
 #-------------------------------
 [AERODACTYLITE]
 Name = Aerodactylite
 NamePlural = Aerodactylites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. An Aerodactyl holding this stone will be able to Mega Evolve.
 #-------------------------------
 [MEWTWONITEX]
 Name = Mewtwonite X
 NamePlural = Mewtwonite Xs
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Mewtwo holding this stone will be able to Mega Evolve.
 #-------------------------------
 [MEWTWONITEY]
 Name = Mewtwonite Y
 NamePlural = Mewtwonite Ys
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Mewtwo holding this stone will be able to Mega Evolve.
 #-------------------------------
 [AMPHAROSITE]
 Name = Ampharosite
 NamePlural = Ampharosites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. An Ampharos holding this stone will be able to Mega Evolve.
 #-------------------------------
 [STEELIXITE]
 Name = Steelixite
 NamePlural = Steelixites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Steelix holding this stone will be able to Mega Evolve.
 #-------------------------------
 [SCIZORITE]
 Name = Scizorite
 NamePlural = Scizorites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Scizor holding this stone will be able to Mega Evolve.
 #-------------------------------
 [HERACRONITE]
 Name = Heracronite
 NamePlural = Heracronites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Heracross holding this stone will be able to Mega Evolve.
 #-------------------------------
 [HOUNDOOMINITE]
 Name = Houndoominite
 NamePlural = Houndoominites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Houndoom holding this stone will be able to Mega Evolve.
 #-------------------------------
 [TYRANITARITE]
 Name = Tyranitarite
 NamePlural = Tyranitarites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Tyranitar holding this stone will be able to Mega Evolve.
 #-------------------------------
 [SCEPTILITE]
 Name = Sceptilite
 NamePlural = Sceptilites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Sceptile holding this stone will be able to Mega Evolve.
 #-------------------------------
 [BLAZIKENITE]
 Name = Blazikenite
 NamePlural = Blazikenites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Blaziken holding this stone will be able to Mega Evolve.
 #-------------------------------
 [SWAMPERTITE]
 Name = Swampertite
 NamePlural = Swampertites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Swampert holding this stone will be able to Mega Evolve.
 #-------------------------------
 [GARDEVOIRITE]
 Name = Gardevoirite
 NamePlural = Gardevoirites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Gardevoir holding this stone will be able to Mega Evolve.
 #-------------------------------
 [SABLENITE]
 Name = Sablenite
 NamePlural = Sablenites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Sableye holding this stone will be able to Mega Evolve.
 #-------------------------------
 [MAWILITE]
 Name = Mawilite
 NamePlural = Mawilites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Mawile holding this stone will be able to Mega Evolve.
 #-------------------------------
 [AGGRONITE]
 Name = Aggronite
 NamePlural = Aggronites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. An Aggron holding this stone will be able to Mega Evolve.
 #-------------------------------
 [MEDICHAMITE]
 Name = Medichamite
 NamePlural = Medichamites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Medicham holding this stone will be able to Mega Evolve.
 #-------------------------------
 [MANECTITE]
 Name = Manectite
 NamePlural = Manectites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Manectric holding this stone will be able to Mega Evolve.
 #-------------------------------
 [SHARPEDONITE]
 Name = Sharpedonite
 NamePlural = Sharpedonites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Sharpedo holding this stone will be able to Mega Evolve.
 #-------------------------------
 [CAMERUPTITE]
 Name = Cameruptite
 NamePlural = Cameruptites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Camerupt holding this stone will be able to Mega Evolve.
 #-------------------------------
 [ALTARIANITE]
 Name = Altarianite
 NamePlural = Altarianites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. An Altaria holding this stone will be able to Mega Evolve.
 #-------------------------------
 [BANETTITE]
 Name = Banettite
 NamePlural = Banettites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Banette holding this stone will be able to Mega Evolve.
 #-------------------------------
 [ABSOLITE]
 Name = Absolite
 NamePlural = Absolites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. An Absol holding this stone will be able to Mega Evolve.
 #-------------------------------
 [GLALITITE]
 Name = Glalitite
 NamePlural = Glalitites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Glalie holding this stone will be able to Mega Evolve.
 #-------------------------------
 [SALAMENCITE]
 Name = Salamencite
 NamePlural = Salamencites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Salamence holding this stone will be able to Mega Evolve.
 #-------------------------------
 [METAGROSSITE]
 Name = Metagrossite
 NamePlural = Metagrossites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Metagross holding this stone will be able to Mega Evolve.
 #-------------------------------
 [LATIASITE]
 Name = Latiasite
 NamePlural = Latiasites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Latias holding this stone will be able to Mega Evolve.
 #-------------------------------
 [LATIOSITE]
 Name = Latiosite
 NamePlural = Latiosites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Latios holding this stone will be able to Mega Evolve.
 #-------------------------------
 [LOPUNNITE]
 Name = Lopunnite
 NamePlural = Lopunnites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Lopunny holding this stone will be able to Mega Evolve.
 #-------------------------------
 [GARCHOMPITE]
 Name = Garchompite
 NamePlural = Garchompites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Garchomp holding this stone will be able to Mega Evolve.
 #-------------------------------
 [LUCARIONITE]
 Name = Lucarionite
 NamePlural = Lucarionites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Lucario holding this stone will be able to Mega Evolve.
 #-------------------------------
 [ABOMASITE]
 Name = Abomasite
 NamePlural = Abomasites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. An Abomasnow holding this stone will be able to Mega Evolve.
 #-------------------------------
 [GALLADITE]
 Name = Galladite
 NamePlural = Galladites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Gallade holding this stone will be able to Mega Evolve.
 #-------------------------------
 [AUDINITE]
 Name = Audinite
 NamePlural = Audinites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. An Audino holding this stone will be able to Mega Evolve.
 #-------------------------------
 [DIANCITE]
 Name = Diancite
 NamePlural = Diancites
 Pocket = MegaStones
+Kind = MegaStone
 Price = 0
 BPPrice = 64
-Flags = MegaStone,Fling_80
+FlingPower = 80
 Description = One of a variety of mysterious Mega Stones. A Diancie holding this stone will be able to Mega Evolve.
 #-------------------------------
 [REDORB]
@@ -4094,7 +4303,7 @@ NamePlural = X Attacks
 Pocket = BattleItems
 Price = 1000
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Attack stat of a Pokémon in battle.
 #-------------------------------
 [XATTACK2]
@@ -4103,7 +4312,7 @@ NamePlural = X Attack 2s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Attack stat of a Pokémon in battle.
 #-------------------------------
 [XATTACK3]
@@ -4112,7 +4321,7 @@ NamePlural = X Attack 3s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that drastically raises the Attack stat of a Pokémon in battle.
 #-------------------------------
 [XATTACK6]
@@ -4121,7 +4330,7 @@ NamePlural = X Attack 6s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that immensely raises the Attack stat of a Pokémon in battle.
 #-------------------------------
 [XDEFENSE]
@@ -4130,7 +4339,7 @@ NamePlural = X Defenses
 Pocket = BattleItems
 Price = 2000
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Defense stat of a Pokémon in battle.
 #-------------------------------
 [XDEFENSE2]
@@ -4139,7 +4348,7 @@ NamePlural = X Defense 2s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Defense stat of a Pokémon in battle.
 #-------------------------------
 [XDEFENSE3]
@@ -4148,7 +4357,7 @@ NamePlural = X Defense 3s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that drastically raises the Defense stat of a Pokémon in battle.
 #-------------------------------
 [XDEFENSE6]
@@ -4157,7 +4366,7 @@ NamePlural = X Defense 6s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that immensely raises the Defense stat of a Pokémon in battle.
 #-------------------------------
 [XSPATK]
@@ -4166,7 +4375,7 @@ NamePlural = X Sp. Atks
 Pocket = BattleItems
 Price = 1000
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Sp. Atk stat of a Pokémon in battle.
 #-------------------------------
 [XSPATK2]
@@ -4175,7 +4384,7 @@ NamePlural = X Sp. Atk 2s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Sp. Atk stat of a Pokémon in battle.
 #-------------------------------
 [XSPATK3]
@@ -4184,7 +4393,7 @@ NamePlural = X Sp. Atk 3s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that drastically raises the Sp. Atk stat of a Pokémon in battle.
 #-------------------------------
 [XSPATK6]
@@ -4193,7 +4402,7 @@ NamePlural = X Sp. Atk 6s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that immensely raises the Sp. Atk stat of a Pokémon in battle.
 #-------------------------------
 [XSPDEF]
@@ -4202,7 +4411,7 @@ NamePlural = X Sp. Defs
 Pocket = BattleItems
 Price = 2000
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Sp. Def stat of a Pokémon in battle.
 #-------------------------------
 [XSPDEF2]
@@ -4211,7 +4420,7 @@ NamePlural = X Sp. Def 2s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Sp. Def stat of a Pokémon in battle.
 #-------------------------------
 [XSPDEF3]
@@ -4220,7 +4429,7 @@ NamePlural = X Sp. Def 3s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that drastically raises the Sp. Def stat of a Pokémon in battle.
 #-------------------------------
 [XSPDEF6]
@@ -4229,7 +4438,7 @@ NamePlural = X Sp. Def 6s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that immensely raises the Sp. Def stat of a Pokémon in battle.
 #-------------------------------
 [XSPEED]
@@ -4238,7 +4447,7 @@ NamePlural = X Speeds
 Pocket = BattleItems
 Price = 1000
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Speed stat of a Pokémon in battle.
 #-------------------------------
 [XSPEED2]
@@ -4247,7 +4456,7 @@ NamePlural = X Speed 2s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises the Speed stat of a Pokémon in battle.
 #-------------------------------
 [XSPEED3]
@@ -4256,7 +4465,7 @@ NamePlural = X Speed 3s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that drastically raises the Speed stat of a Pokémon in battle.
 #-------------------------------
 [XSPEED6]
@@ -4265,7 +4474,7 @@ NamePlural = X Speed 6s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that immensely raises the Speed stat of a Pokémon in battle.
 #-------------------------------
 [XACCURACY]
@@ -4274,7 +4483,7 @@ NamePlural = X Accuracies
 Pocket = BattleItems
 Price = 1000
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises a Pokémon's accuracy in battle.
 #-------------------------------
 [XACCURACY2]
@@ -4283,7 +4492,7 @@ NamePlural = X Accuracy 2s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that sharply raises a Pokémon's accuracy in battle.
 #-------------------------------
 [XACCURACY3]
@@ -4292,7 +4501,7 @@ NamePlural = X Accuracy 3s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that drastically raises a Pokémon's accuracy in battle.
 #-------------------------------
 [XACCURACY6]
@@ -4301,7 +4510,7 @@ NamePlural = X Accuracy 6s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that immensely raises a Pokémon's accuracy in battle.
 #-------------------------------
 [DIREHIT]
@@ -4310,7 +4519,7 @@ NamePlural = Dire Hits
 Pocket = BattleItems
 Price = 1000
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that can be used once to sharply raise the critical-hit ratio of a Pokémon in battle.
 #-------------------------------
 [DIREHIT2]
@@ -4319,7 +4528,7 @@ NamePlural = Dire Hit 2s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that can be used once to sharply raise the critical-hit ratio of a Pokémon in battle.
 #-------------------------------
 [DIREHIT3]
@@ -4328,7 +4537,7 @@ NamePlural = Dire Hit 3s
 Pocket = BattleItems
 Price = 0
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Description = An item that can be used once to drastically raise the critical-hit ratio of a Pokémon in battle.
 #-------------------------------
 [GUARDSPEC]
@@ -4337,7 +4546,7 @@ NamePlural = Guard Specs.
 Pocket = BattleItems
 Price = 1500
 BattleUse = Direct
-Flags = Fling_30
+FlingPower = 30
 Description = An item that prevents Pokémon on your side from having their stats lowered in battle for five turns.
 #-------------------------------
 [RESETURGE]
@@ -4345,7 +4554,7 @@ Name = Reset Urge
 NamePlural = Reset Urges
 Pocket = BattleItems
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = An item that removes any stat changes of an ally Pokémon.
 #-------------------------------
 [ABILITYURGE]
@@ -4353,7 +4562,7 @@ Name = Ability Urge
 NamePlural = Ability Urges
 Pocket = BattleItems
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = An item that activates the Ability of an ally Pokémon.
 #-------------------------------
 [ITEMURGE]
@@ -4361,7 +4570,7 @@ Name = Item Urge
 NamePlural = Item Urges
 Pocket = BattleItems
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = An item that causes an ally Pokémon to use its held item.
 #-------------------------------
 [ITEMDROP]
@@ -4369,7 +4578,7 @@ Name = Item Drop
 NamePlural = Item Drops
 Pocket = BattleItems
 Price = 0
-Flags = Fling_30
+FlingPower = 30
 Description = An item that causes an ally Pokémon to drop its held item.
 #-------------------------------
 [BLUEFLUTE]
@@ -4379,7 +4588,7 @@ Pocket = BattleItems
 Price = 100
 FieldUse = OnPokemon
 BattleUse = OnPokemon
-Flags = Fling_30
+FlingPower = 30
 Consumable = false
 Description = A flute made from blue glass. It awakens sleeping Pokémon.
 #-------------------------------
@@ -4389,7 +4598,7 @@ NamePlural = Yellow Flutes
 Pocket = BattleItems
 Price = 300
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Consumable = false
 Description = A flute made from yellow glass. It snaps Pokémon out of confusion.
 #-------------------------------
@@ -4399,7 +4608,7 @@ NamePlural = Red Flutes
 Pocket = BattleItems
 Price = 200
 BattleUse = OnBattler
-Flags = Fling_30
+FlingPower = 30
 Consumable = false
 Description = A flute made from red glass. It snaps Pokémon out of infatuation.
 #-------------------------------
@@ -4409,7 +4618,7 @@ NamePlural = Poké Dolls
 Pocket = BattleItems
 Price = 100
 BattleUse = Direct
-Flags = Fling_30
+FlingPower = 30
 Description = A doll that attracts the attention of Pokémon. It guarantees escape from any battle with wild Pokémon.
 #-------------------------------
 [FLUFFYTAIL]
@@ -4418,7 +4627,7 @@ NamePlural = Fluffy Tails
 Pocket = BattleItems
 Price = 100
 BattleUse = Direct
-Flags = Fling_30
+FlingPower = 30
 Description = A toy that attracts the attention of Pokémon. It guarantees escape from any battle with wild Pokémon.
 #-------------------------------
 [POKETOY]
@@ -4427,7 +4636,7 @@ NamePlural = Poké Toys
 Pocket = BattleItems
 Price = 100
 BattleUse = Direct
-Flags = Fling_30
+FlingPower = 30
 Description = A toy that attracts the attention of Pokémon. It guarantees escape from any battle with wild Pokémon.
 #-------------------------------
 [TM01]
@@ -5388,293 +5597,293 @@ Description = The user dives on the first turn, then floats up and attacks on th
 Name = Bicycle
 NamePlural = Bicycles
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = A folding bike that enables a rider to get around much faster than with Running Shoes.
 #-------------------------------
 [OLDROD]
 Name = Old Rod
 NamePlural = Old Rods
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = An old and beat-up fishing rod. Use it at bodies of water to fish for Pokémon.
 #-------------------------------
 [GOODROD]
 Name = Good Rod
 NamePlural = Good Rods
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = A new, good-quality fishing rod. Use it at bodies of water to fish for Pokémon.
 #-------------------------------
 [SUPERROD]
 Name = Super Rod
 NamePlural = Super Rods
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = An awesome, high-spec fishing rod. Use it at bodies of water to fish for Pokémon.
 #-------------------------------
 [ITEMFINDER]
 Name = Itemfinder
 NamePlural = Itemfinders
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = The latest device for showing the location of hidden items.
 #-------------------------------
 [DOWSINGMACHINE]
 Name = Dowsing Machine
 NamePlural = Dowsing Machines
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = The latest device for showing the location of hidden items.
 #-------------------------------
 [POKERADAR]
 Name = Poké Radar
 NamePlural = Poké Radars
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = A tool that can search out Pokémon that are hiding in the tall grass. Its battery is recharged as you walk.
 #-------------------------------
 [TOWNMAP]
 Name = Town Map
 NamePlural = Town Maps
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = A very convenient map that can be viewed anytime. It even shows you your present location in the region.
 #-------------------------------
 [EXPALL]
 Name = Exp. Share
 NamePlural = Exp. Shares
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = This special device allows all the Pokémon on your team to share in Exp. Points gained.
 #-------------------------------
 [EXPALLOFF]
 Name = Exp. Share
 NamePlural = Exp. Shares
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = Turning on this special device will allow all the Pokémon on your team to share in Exp. Points gained.
 #-------------------------------
 [COINCASE]
 Name = Coin Case
 NamePlural = Coin Cases
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = Direct
-Flags = KeyItem
 Description = A case for holding coins obtained at the Game Corner. It can hold up to 99,999 coins.
 #-------------------------------
 [POKEFLUTE]
 Name = Poké Flute
 NamePlural = Poké Flutes
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
 BattleUse = Direct
-Flags = KeyItem
 Description = A flute that can play with such a beautiful tone that even sleeping Pokémon find themselves woken up.
 #-------------------------------
 [SOOTSACK]
 Name = Soot Sack
 NamePlural = Soot Sacks
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = A sack used to gather and hold volcanic ash.
 #-------------------------------
 [SILPHSCOPE]
 Name = Silph Scope
 NamePlural = Silph Scopes
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = A scope that lets you see what cannot usually be seen. It is made by Silph Co.
 #-------------------------------
 [DEVONSCOPE]
 Name = Devon Scope
 NamePlural = Devon Scopes
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = A special device made by Devon Corporation that signals the presence of any unseen Pokémon.
 #-------------------------------
 [SQUIRTBOTTLE]
 Name = Squirt Bottle
 NamePlural = Squirt Bottles
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = A watering can shaped like a Squirtle. It helps promote the healthy growth of any Berries planted in good, soft soil.
 #-------------------------------
 [SPRAYDUCK]
 Name = Sprayduck
 NamePlural = Sprayducks
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = A watering can shaped like a Psyduck. It helps promote the healthy growth of any Berries planted in good, soft soil.
 #-------------------------------
 [WAILMERPAIL]
 Name = Wailmer Pail
 NamePlural = Wailmer Pails
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = A watering can shaped like a Wailmer. It helps promote the healthy growth of any Berries planted in good, soft soil.
 #-------------------------------
 [SPRINKLOTAD]
 Name = Sprinklotad
 NamePlural = Sprinklotads
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = A watering can shaped like a Lotad. It helps promote the healthy growth of any Berries planted in good, soft soil.
 #-------------------------------
 [GRACIDEA]
 Name = Gracidea
 NamePlural = Gracideas
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = A flower sometimes bundled into a bouquet to express gratitude on special occasions, such as birthdays.
 #-------------------------------
 [REVEALGLASS]
 Name = Reveal Glass
 NamePlural = Reveal Glasses
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = A mysterious looking glass that reveals the truth. It can return a Pokémon to its original shape.
 #-------------------------------
 [PRISONBOTTLE]
 Name = Prison Bottle
 NamePlural = Prison Bottles
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = A bottle believed to have been used to seal away the power of a certain Pokémon long, long ago.
 #-------------------------------
 [ZYGARDECUBE]
 Name = Zygarde Cube
 NamePlural = Zygarde Cubes
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = An item in which Zygarde Cores and Cells are gathered. You can also use it to change Zygarde's forms and Ability.
 #-------------------------------
 [DNASPLICERS]
 Name = DNA Splicers
 NamePlural = DNA Splicers
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = A splicer that fuses Kyurem and a certain Pokémon. They are said to have originally been one.
 #-------------------------------
 [DNASPLICERSUSED]
 Name = DNA Splicers
 NamePlural = DNA Splicers
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = A splicer that separates Kyurem and a certain Pokémon when they have been fused.
 #-------------------------------
 [NSOLARIZER]
 Name = N-Solarizer
 NamePlural = N-Solarizers
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = A machine to fuse Necrozma, which needs light, and Solgaleo.
 #-------------------------------
 [NSOLARIZERUSED]
 Name = N-Solarizer
 NamePlural = N-Solarizers
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = A machine to separate Necrozma, which needed light, from Solgaleo.
 #-------------------------------
 [NLUNARIZER]
 Name = N-Lunarizer
 NamePlural = N-Lunarizers
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = A machine to fuse Necrozma, which needs light, and Lunala.
 #-------------------------------
 [NLUNARIZERUSED]
 Name = N-Lunarizer
 NamePlural = N-Lunarizers
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
 FieldUse = OnPokemon
-Flags = KeyItem
 Description = A machine to separate Necrozma, which needed light, from Lunala.
 #-------------------------------
 [OVALCHARM]
 Name = Oval Charm
 NamePlural = Oval Charms
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = Having one of these mysterious oval charms makes it more likely Pokémon Eggs might be found at the Day Care.
 #-------------------------------
 [SHINYCHARM]
 Name = Shiny Charm
 NamePlural = Shiny Charms
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = Having one of these mysterious shiny charms makes it more likely you'll encounter Shiny Pokémon in the wild.
 #-------------------------------
 [MEGARING]
 Name = Mega Ring
 NamePlural = Mega Rings
 Pocket = KeyItems
+Kind = MegaRing
 Price = 0
-Flags = KeyItem
 Description = This ring contains an unknown power that somehow enables a Pokémon carrying a Mega Stone to Mega Evolve.
 #-------------------------------
 [AURORATICKET]
 Name = Aurora Ticket
 NamePlural = Aurora Tickets
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = A ticket required to board the ship to Berth Island. It glows beautifully.
 #-------------------------------
 [OLDSEAMAP]
 Name = Old Sea Map
 NamePlural = Old Sea Maps
 Pocket = KeyItems
+Kind = KeyItem
 Price = 0
-Flags = KeyItem
 Description = A faded sea chart that shows the way to a certain island.
