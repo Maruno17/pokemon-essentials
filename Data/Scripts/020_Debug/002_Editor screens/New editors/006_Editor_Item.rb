@@ -54,7 +54,7 @@ class Debug::PBSEditor::Item < Debug::EditorBase
     container.add_labelled_text_box(:item_description, _INTL("Description"), "")
     @pockets = {}
     GameData::BagPocket.each { |pocket| @pockets[pocket.id] = pocket.name }
-    container.add_labelled_dropdown_list(:item_pocket, _INTL("Pocket"), @pockets, 0, NAME_TEXT_BOX_WIDTH)
+    container.add_labelled_dropdown_list(:item_pocket, _INTL("Bag pocket"), @pockets, 0, NAME_TEXT_BOX_WIDTH)
     container.add_labelled_checkbox(:item_show_quantity, _INTL("Show Bag quantity?"), false)
     shift_controls_and_labels([:item_show_quantity],
                               container.width / 2, -container.class::LINE_SPACING)
@@ -124,6 +124,7 @@ class Debug::PBSEditor::Item < Debug::EditorBase
     ret.instance_eval { @real_name_plural = @real_name + "s" }
     return ret
   end
+
   #-----------------------------------------------------------------------------
 
   def load_game_data

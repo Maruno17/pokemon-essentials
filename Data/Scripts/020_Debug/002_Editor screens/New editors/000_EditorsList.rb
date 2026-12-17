@@ -14,8 +14,6 @@ MenuHandlers.add(:debug_menu, :new_pbs_editors_menu, {
 # GameData
 #====================
 # Type
-# Move
-# Item                                   has an editor already (remake it)
 # BerryPlant
 # Species (including forms)              has an editor already (remake it)
 # SpeciesMetrics                         has an editor already (remake it)

@@ -59,7 +59,7 @@ module GameData
     def initialize(hash)
       @id               = hash[:id]
       @real_name        = hash[:real_name]        || "Unnamed"
-      @type             = hash[:type]             || :NONE
+      @type             = hash[:type]             || GameData::Type::DATA.keys.first
       @category         = hash[:category]         || 2
       @power            = hash[:power]            || 0
       @accuracy         = hash[:accuracy]         || 100

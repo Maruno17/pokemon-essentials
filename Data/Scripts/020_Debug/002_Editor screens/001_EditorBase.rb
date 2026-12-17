@@ -35,6 +35,29 @@ module Debug
     ret.prepend([:NONE, "---"]) if include_none
     return ret.to_h
   end
+
+  def self.targets_to_hash(include_none = false)
+    ret = []
+    GameData::Target.each { |itm| ret.push([itm.id, itm.name]) }
+    ret.sort! { |a, b| a[1] <=> b[1] }
+    ret.prepend([:NONE, "---"]) if include_none
+    return ret.to_h
+  end
+
+  def self.move_function_codes
+    codes = Battle::Move.descendants
+    codes.map! { |code| (code.name + "").gsub!("Battle::Move::", "") }
+    codes.sort!
+    ["None", "Unimplemented", "Confusion", "Struggle", "StatUpMove",
+     "MultiStatUpMove", "StatDownMove", "TargetStatDownMove",
+     "TargetMultiStatDownMove", "FixedDamageMove", "TwoTurnMove", "HealingMove",
+     "RecoilMove", "ProtectMove", "WeatherMove", "TerrainMove", "PledgeMove"].each do |code|
+      codes.delete(code)
+    end
+    codes.prepend("None")
+    codes.push("Unimplemented")
+    return codes
+  end
 end
 
 #===============================================================================
@@ -59,15 +82,16 @@ class Debug::EditorBase
   HEADER_OFFSET_Y     = 3
   ROW_HEIGHT          = 24
 
-  NAME_TEXT_BOX_WIDTH   = 192
-  MESSAGE_BUTTON_WIDTH  = 150
-  MESSAGE_BUTTON_HEIGHT = 32
-  BIG_BUTTON_WIDTH      = 150
-  BIG_BUTTON_HEIGHT     = 32
-  MEDIUM_BUTTON_WIDTH   = 150
-  MEDIUM_BUTTON_HEIGHT  = 26
-  INLINE_BUTTON_WIDTH   = 50   # For small buttons next to text
-  INLINE_BUTTON_HEIGHT  = 20
+  NAME_TEXT_BOX_WIDTH      = 192
+  HALF_NAME_TEXT_BOX_WIDTH = (NAME_TEXT_BOX_WIDTH - (ELEMENT_SPACING * 2)) / 2
+  MESSAGE_BUTTON_WIDTH     = 150
+  MESSAGE_BUTTON_HEIGHT    = 32
+  BIG_BUTTON_WIDTH         = 150
+  BIG_BUTTON_HEIGHT        = 32
+  MEDIUM_BUTTON_WIDTH      = 150
+  MEDIUM_BUTTON_HEIGHT     = 26
+  INLINE_BUTTON_WIDTH      = 50   # For small buttons next to text
+  INLINE_BUTTON_HEIGHT     = 20
 
   SCROLLBAR_THICKNESS = UIControls::Scrollbar::SLIDER_WIDTH
   LIST_HEIGHT_PADDING = (EDGE_BUFFER + 1) * 2   # For gap and border at top and bottom of list control
@@ -395,16 +419,17 @@ class Debug::EditorBase
     end
   end
 
-  def add_flag_controls(container_id, rows, with_checkbox_list = false, checkbox_list_rows = 8)
+  def add_flag_controls(container_id, rows, with_checkbox_list = false, checkbox_list_rows = 8, side_by_side = false)
+    list_width = 220
     container = @containers[container_id]
     if with_checkbox_list
       flags_options = []
       self.class::COMMON_FLAGS.each { |val| flags_options.push([flags_options.length, val]) }
-      container.add_labelled_checkbox_list(:common_flags, _INTL("Common flags"), checkbox_list_rows, flags_options, 256)
+      container.add_labelled_checkbox_list(:common_flags, _INTL("Common flags"), checkbox_list_rows, flags_options, list_width)
     end
     container.pixel_offset += 2
-    container.add_labelled_list(:flags, _INTL("Flags"), rows, [], 256)
-    container.add_labelled_text_box_with_button(:flag, _INTL("Edit flag"), "", _INTL("Apply"), 256, NAME_TEXT_BOX_WIDTH)
+    container.add_labelled_list(:flags, _INTL("Flags"), rows, [], list_width)
+    container.add_labelled_text_box_with_button(:flag, _INTL("Edit flag"), "", _INTL("Apply"), list_width, NAME_TEXT_BOX_WIDTH)
     # Flag Add and Delete buttons
     button_pos = container.next_control_position(true)
     # TODO: The -2 here is probably something like (ROW_HEIGHT - INLINE_BUTTON_HEIGHT) / 2.
@@ -425,8 +450,19 @@ class Debug::EditorBase
       )
     end
     container.increment_row_count
+    if with_checkbox_list && side_by_side
+      height_before = container.get_control(:delete_flag).y + container.get_control(:delete_flag).height
+      height_after = container.get_control(:common_flags).y + container.get_control(:common_flags).height
+      distance_up = container.get_control(:flags).y - container.get_control(:common_flags).y
+      shift_controls_and_labels([:flags, :flag, :flag_button, :add_flag, :delete_flag],
+                                container.width / 2, -distance_up)
+      container.increment_row_count(((height_after - height_before) / container.class::LINE_SPACING) + 1)
+      container.pixel_offset -= (height_before - height_after) % container.class::LINE_SPACING
+    end
   end
 
+  # TODO: The lines should probably be a control rather than drawing on the
+  #       background. If a container scrolls, the lines need to move with it.
   def add_section_line(container_id, add_row = true, adjustment: 0)
     container = @containers[container_id]
     container.increment_row_count if add_row
@@ -437,8 +473,8 @@ class Debug::EditorBase
   def shift_controls_and_labels(control_ids, x_offset, y_offset)
     control_ids.each do |ctrl|
       ["", "_label"].each do |appendix|
-        get_control(:"#{ctrl.to_s + appendix}").x += x_offset
-        get_control(:"#{ctrl.to_s + appendix}").y += y_offset
+        get_control(:"#{ctrl.to_s + appendix}")&.x += x_offset
+        get_control(:"#{ctrl.to_s + appendix}")&.y += y_offset
       end
     end
   end
