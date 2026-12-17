@@ -95,6 +95,7 @@ GameData::BagPocket.register({
 
 GameData::BagPocket.register({
   :id            => :Mail,
+  :name          => _INTL("Mail"),
   :parent_pocket => :Items
 })
 
@@ -129,6 +130,7 @@ GameData::BagPocket.register({
 
 GameData::BagPocket.register({
   :id            => :MegaStones,
+  :name          => _INTL("Mega Stones"),
   :parent_pocket => :HeldItems
 })
 

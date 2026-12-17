@@ -195,8 +195,10 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
     ].each do |property|
       container.add_labelled_2D_number_text_boxes(*property)
     end
-    container.add_labelled_text_box(:pbs_file_suffix, _INTL("PBS file suffix"), "", NAME_TEXT_BOX_WIDTH)
+    add_section_line(:region_properties)
     add_flag_controls(:region_properties, 4, !COMMON_FLAGS.empty?, COMMON_FLAGS.length.clamp(1, 8))
+    add_section_line(:region_properties, adjustment: 2)
+    container.add_labelled_text_box(:pbs_file_suffix, _INTL("PBS file suffix"), "", NAME_TEXT_BOX_WIDTH)
     # Recalculate container's scrollbar
     container.refresh_scrollbar_range
   end

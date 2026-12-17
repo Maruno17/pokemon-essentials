@@ -149,7 +149,7 @@ module GameData
       @real_name_plural         = hash[:real_name_plural] || "Unnamed"
       @real_portion_name        = hash[:real_portion_name]
       @real_portion_name_plural = hash[:real_portion_name_plural]
-      @pocket                   = hash[:pocket]           || :None
+      @pocket                   = hash[:pocket]           || GameData::BagPocket::DATA.keys.first
       @kind                     = hash[:kind]
       @price                    = hash[:price]            || 0
       @sell_price               = hash[:sell_price]       || (@price / Settings::ITEM_SELL_PRICE_DIVISOR)
@@ -318,6 +318,9 @@ module GameData
       when "Consumable"
         ret = @consumable
         ret = nil if ret || is_important?   # Only return false, only for non-important items
+      when "ShowQuantity"
+        ret = @show_quantity
+        ret = nil if ret == !is_important?   # Only return if not what is expected
       end
       return ret
     end

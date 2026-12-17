@@ -736,7 +736,11 @@ class UIControls::TextBoxDropdownList < UIControls::TextBox
     # Create menu
     shown_options = @options
     if @value && @value != ""
-      shown_options = @options.select { |val| val.downcase.include?(@value.downcase) }
+      if @options.is_a?(Hash)
+        shown_options = @options.select { |key, val| val.downcase.include?(@value.downcase) }
+      else   # Array
+        shown_options = @options.select { |val| val.downcase.include?(@value.downcase) }
+      end
     end
     @dropdown_menu = UIControls::List.new(@text_box_rect.width + @button_rect.width, menu_height,
                                           @dropdown_menu_viewport, shown_options, TEXT_BOX_HEIGHT)
@@ -846,7 +850,7 @@ class UIControls::TextBoxDropdownList < UIControls::TextBox
     if @dropdown_menu
       if @dropdown_menu.changed?
         new_val = @dropdown_menu.value
-        new_val = @dropdown_menu.options[new_val] if new_val.is_a?(Integer)
+        new_val = @dropdown_menu.options[new_val] || new_val if new_val.is_a?(Integer) || @options.is_a?(Hash)
         if new_val && new_val != @value
           self.value = new_val
           set_changed
@@ -882,8 +886,14 @@ class UIControls::TextBoxDropdownList < UIControls::TextBox
     super
     # Filter the dropdown menu options based on @value if it changes
     if @dropdown_menu && @initial_value && @value != @initial_value
-      @dropdown_menu.options = @options.select do |key, val|
-        key.to_s.downcase.include?(@value.downcase) || val&.downcase&.include?(@value.downcase)
+      if @options.is_a?(Hash)
+        @dropdown_menu.options = @options.select do |key, val|
+          key.to_s.downcase.include?(@value.downcase) || val&.downcase&.include?(@value.downcase)
+        end
+      else   # Array
+        @dropdown_menu.options = @options.select do |val|
+          val&.downcase&.include?(@value.downcase)
+        end
       end
     end
   end

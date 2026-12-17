@@ -17,6 +17,24 @@ module Debug
   def self.save_settings(settings)
     File.open(DEBUG_SETTINGS_FILE_PATH, "wb") { |file| Marshal.dump(settings, file) }
   end
+
+  #=============================================================================
+
+  def self.types_to_hash(include_none = false)
+    ret = []
+    GameData::Type.each { |itm| ret.push([itm.id, itm.name]) }
+    ret.sort! { |a, b| a[1] <=> b[1] }
+    ret.prepend([:NONE, "---"]) if include_none
+    return ret.to_h
+  end
+
+  def self.moves_to_hash(include_none = false)
+    ret = []
+    GameData::Move.each { |itm| ret.push([itm.id, itm.name]) }
+    ret.sort! { |a, b| a[1] <=> b[1] }
+    ret.prepend([:NONE, "---"]) if include_none
+    return ret.to_h
+  end
 end
 
 #===============================================================================
@@ -109,6 +127,7 @@ class Debug::EditorBase
     @viewports = []
     @bitmaps = {}
     @sprites = {}
+    @section_lines = {}
     @settings = Debug.load_settings
     @quit = false
     initialize_parameters
@@ -193,6 +212,7 @@ class Debug::EditorBase
         if self.class::CONTAINER_LABEL_WIDTHS[key]
           @containers[key].label_offset_x = self.class::CONTAINER_LABEL_WIDTHS[key]
         end
+        @section_lines[key] = []
       end
     end
   end
@@ -261,6 +281,16 @@ class Debug::EditorBase
 
   def item_name_for_item_list(item, number)
     return "[#{number}] #{item.real_name}"
+  end
+
+  def new_item_to_add(new_item_id)
+    item_hash = {:id => new_item_id}
+    ret = GameData.const_get(self.class::GAME_DATA).new(item_hash)
+    if ret.respond_to?(:real_name)
+      new_name = "New #{self.class::GAME_DATA}"
+      ret.instance_eval { @real_name = new_name }
+    end
+    return ret
   end
 
   def container_with_control(control)
@@ -367,13 +397,12 @@ class Debug::EditorBase
 
   def add_flag_controls(container_id, rows, with_checkbox_list = false, checkbox_list_rows = 8)
     container = @containers[container_id]
-    container.add_underlined_label(:flags_section_label, _INTL("Flags"))
     if with_checkbox_list
       flags_options = []
       self.class::COMMON_FLAGS.each { |val| flags_options.push([flags_options.length, val]) }
       container.add_labelled_checkbox_list(:common_flags, _INTL("Common flags"), checkbox_list_rows, flags_options, 256)
-      container.pixel_offset += 2
     end
+    container.pixel_offset += 2
     container.add_labelled_list(:flags, _INTL("Flags"), rows, [], 256)
     container.add_labelled_text_box_with_button(:flag, _INTL("Edit flag"), "", _INTL("Apply"), 256, NAME_TEXT_BOX_WIDTH)
     # Flag Add and Delete buttons
@@ -396,6 +425,22 @@ class Debug::EditorBase
       )
     end
     container.increment_row_count
+  end
+
+  def add_section_line(container_id, add_row = true, adjustment: 0)
+    container = @containers[container_id]
+    container.increment_row_count if add_row
+    container.refresh_scrollbar_range
+    @section_lines[container_id].push(container.total_height + adjustment)
+  end
+
+  def shift_controls_and_labels(control_ids, x_offset, y_offset)
+    control_ids.each do |ctrl|
+      ["", "_label"].each do |appendix|
+        get_control(:"#{ctrl.to_s + appendix}").x += x_offset
+        get_control(:"#{ctrl.to_s + appendix}").y += y_offset
+      end
+    end
   end
 
   #-----------------------------------------------------------------------------
@@ -469,6 +514,18 @@ class Debug::EditorBase
         new_area[2] = WINDOW_WIDTH - new_area[0] - CONTAINER_BORDER if area[2] < 0
         new_area[3] = WINDOW_HEIGHT - new_area[1] - CONTAINER_BORDER if area[3] < 0
         @sprites[:background].bitmap.border_rect(*new_area, CONTAINER_BORDER, bg_color, contrast_color, middle_color)
+      end
+    end
+    # Lines separating sections
+    padding = UIControls::Label::LEFT_PADDING + 1
+    @section_lines.each_pair do |container_id, values|
+      container = @containers[container_id]
+      values.each do |height|
+        @sprites[:background].bitmap.fill_rect(
+          container.x + padding,
+          container.y + height + (UIControls::ListedContainer::LINE_SPACING / 2),
+          container.width - padding - 1, 1, contrast_color
+        )
       end
     end
   end
@@ -560,13 +617,7 @@ class Debug::EditorBase
         if @data.keys.include?(new_item_id)
           raise _INTL("Couldn't find an unused item ID (checked {1}_1 to {1}_1000).", new_item_id)
         end
-        new_item = GameData.const_get(self.class::GAME_DATA).new({
-          :id => new_item_id
-        })
-        if new_item.respond_to?(:real_name)
-          new_name = "New #{self.class::GAME_DATA}"
-          new_item.instance_eval { @real_name = new_name }
-        end
+        new_item = new_item_to_add(new_item_id)
         # Create new data hash which includes the item item in the appropriate
         # position
         # TODO: https://stackoverflow.com/questions/17236816/inserting-an-entry-in-ruby-hash-at-specific-position
@@ -711,6 +762,7 @@ class Debug::EditorBase
 
   #-----------------------------------------------------------------------------
 
+  # TODO: If no controls are busy, up/down should change items.
   def update_input; end
 
   def update

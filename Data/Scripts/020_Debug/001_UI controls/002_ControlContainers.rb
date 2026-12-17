@@ -203,7 +203,7 @@ end
 #===============================================================================
 class UIControls::ListedContainer < UIControls::BaseContainer
   attr_accessor :label_offset_x, :label_offset_y
-  attr_accessor :pixel_offset
+  attr_accessor :row_count, :pixel_offset
 
   LINE_SPACING         = 24
   HEADER_HEIGHT        = 32
@@ -335,22 +335,26 @@ class UIControls::ListedContainer < UIControls::BaseContainer
     add_list(id, rows, options, max_width, true)
   end
 
-  def add_dropdown_list(id, options, value, has_label = false)
-    add_control(id, UIControls::DropdownList.new(*control_size(has_label), @viewport, options, value), has_label)
+  def add_dropdown_list(id, options, value, max_width = -1, has_label = false)
+    size = control_size(has_label)
+    size[0] = max_width if max_width > 0 && size[0] > max_width
+    add_control(id, UIControls::DropdownList.new(*size, @viewport, options, value), has_label)
   end
 
-  def add_labelled_dropdown_list(id, label, options, value)
+  def add_labelled_dropdown_list(id, label, options, value, max_width = -1)
     add_label(id, label)
-    add_dropdown_list(id, options, value, true)
+    add_dropdown_list(id, options, value, max_width, true)
   end
 
-  def add_text_box_dropdown_list(id, options, value, has_label = false)
-    add_control(id, UIControls::TextBoxDropdownList.new(*control_size(has_label), @viewport, options, value), has_label)
+  def add_text_box_dropdown_list(id, options, value, max_width = -1, has_label = false)
+    size = control_size(has_label)
+    size[0] = max_width if max_width > 0 && size[0] > max_width
+    add_control(id, UIControls::TextBoxDropdownList.new(*size, @viewport, options, value), has_label)
   end
 
-  def add_labelled_text_box_dropdown_list(id, label, options, value)
+  def add_labelled_text_box_dropdown_list(id, label, options, value, max_width = -1)
     add_label(id, label)
-    add_text_box_dropdown_list(id, options, value, true)
+    add_text_box_dropdown_list(id, options, value, max_width, true)
   end
 
   def add_checkbox_list(id, rows, options, max_width, has_label = false)
