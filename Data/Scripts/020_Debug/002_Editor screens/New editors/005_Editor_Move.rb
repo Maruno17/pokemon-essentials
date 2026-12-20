@@ -2,26 +2,31 @@
 #
 #===============================================================================
 class Debug::PBSEditor::Move < Debug::EditorBase
-  GAME_DATA    = :Move
-  COMMON_FLAGS = ["Contact", "ThawsUser", "HighCriticalHitRate",
-                  "TramplesMinimize", "CanProtect", "CanMirrorMove",
-                  "CannotMetronome"]
+  GAME_DATA           = :Move
+  MOVE_LIST_ROWS      = 25
+  COMMON_FLAGS        = ["Contact", "ThawsUser", "HighCriticalHitRate",
+                         "TramplesMinimize", "CanProtect", "CanMirrorMove",
+                         "CannotMetronome"]
+  BASIC_PROPERTY_SETS = {   # Basic way of setting a changed property
+    :move_type          => :@type,
+    :move_accuracy      => :@accuracy,
+    :move_pp            => :@total_pp,
+    :move_priority      => :@priority,
+    :move_target        => :@target,
+    :move_function_code => :@function_code,
+    :move_effect_chance => :@effect_chance
+  }
 
-  MOVE_LIST_ROWS = 25
-
-  MOVE_LIST_CONTAINER_X      = 0
-  MOVE_LIST_CONTAINER_Y      = MENU_BAR_Y + MENU_BAR_HEIGHT
-  MOVE_LIST_CONTAINER_WIDTH  = 210
-  MOVE_LIST_CONTAINER_HEIGHT = -1   # All remaining height
-
+  MOVE_LIST_CONTAINER_X       = 0
+  MOVE_LIST_CONTAINER_Y       = MENU_BAR_Y + MENU_BAR_HEIGHT
+  MOVE_LIST_CONTAINER_WIDTH   = 210
+  MOVE_LIST_CONTAINER_HEIGHT  = -1   # All remaining height
   PROPERTIES_CONTAINER_X      = MOVE_LIST_CONTAINER_X + MOVE_LIST_CONTAINER_WIDTH
   PROPERTIES_CONTAINER_Y      = MOVE_LIST_CONTAINER_Y
   PROPERTIES_CONTAINER_WIDTH  = -1   # All remaining width
   PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
 
   # NOTE: These coordinates/sizes include the thickness of CONTAINER_BORDER.
-  #       That thickness is deducted from the values as appropriate when
-  #       creating the containers.
   CONTAINER_AREAS = {
     :item_list => [MOVE_LIST_CONTAINER_X, MOVE_LIST_CONTAINER_Y, MOVE_LIST_CONTAINER_WIDTH, MOVE_LIST_CONTAINER_HEIGHT]
   }
@@ -87,7 +92,7 @@ class Debug::PBSEditor::Move < Debug::EditorBase
     add_section_line(:properties)
     add_flag_controls(:properties, 4, !COMMON_FLAGS.empty?, COMMON_FLAGS.length.clamp(1, 8), true)
     add_section_line(:properties, adjustment: 2)
-    container.add_labelled_text_box(:pbs_file_suffix, _INTL("PBS file suffix"), "", NAME_TEXT_BOX_WIDTH)
+    add_pbs_file_suffix_control(:properties)
     # Recalculate container's scrollbar
     container.refresh_scrollbar_range
   end
@@ -151,56 +156,35 @@ class Debug::PBSEditor::Move < Debug::EditorBase
   def apply_changed_move_property(property)
     container = @containers[:properties]
     case property
-    when :move_type
-      new_val = get_control(property).value
-      @item.instance_eval { @type = new_val }
     when :move_category
       new_val = get_control(property).value
       if new_val == 2   # Now status
-        @item.instance_eval { @power = 0 }
+        @item.instance_variable_set(:@power, 0)
       elsif @item.category == 2   # Was status, now damaging
-        @item.instance_eval { @power = 10 }
+        @item.instance_variable_set(:@power, 10)
       end
       container.get_control(:move_power).value = @item.power
-      @item.instance_eval { @category = new_val }
+      @item.instance_variable_set(:@category, new_val)
       enable_and_disable_components_check
     when :move_power
       new_val = get_control(property).value
       if new_val == 0   # Now status
-        @item.instance_eval { @category = 2 }
+        @item.instance_variable_set(:@category, 2)
       elsif @item.power == 0   # Was status, now damaging
-        @item.instance_eval { @category = 0 }
+        @item.instance_variable_set(:@category, 0)
       end
       container.get_control(:move_category).value = @item.category
-      @item.instance_eval { @power = new_val }
+      @item.instance_variable_set(:@power, new_val)
       enable_and_disable_components_check
-    when :move_accuracy
-      new_val = get_control(property).value
-      @item.instance_eval { @accuracy = new_val }
-    when :move_pp
-      new_val = get_control(property).value
-      @item.instance_eval { @total_pp = new_val }
-    when :move_priority
-      new_val = get_control(property).value
-      @item.instance_eval { @priority = new_val }
-    when :move_target
-      new_val = get_control(property).value
-      @item.instance_eval { @target = new_val }
     when :move_kind1, :move_kind2
       new_val1 = get_control(:move_kind1).value
       new_val2 = get_control(:move_kind2).value
       new_kind = []
       new_kind.push(new_val1) if new_val1 != :None
       new_kind.push(new_val2) if new_val2 != :None
-      @item.instance_eval { @kind = new_kind }
+      @item.instance_variable_set(:@kind, new_val)
       container.get_control(:move_kind1).value = (@item.kind) ? @item.kind[0] || :None : :None
       container.get_control(:move_kind2).value = (@item.kind) ? @item.kind[1] || :None : :None
-    when :move_function_code
-      new_val = get_control(property).value
-      @item.instance_eval { @function_code = new_val }
-    when :move_effect_chance
-      new_val = get_control(property).value
-      @item.instance_eval { @effect_chance = new_val }
     else
       return false
     end

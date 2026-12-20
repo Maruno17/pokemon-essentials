@@ -2,49 +2,40 @@
 #
 #===============================================================================
 class Debug::PBSEditor::TownMap < Debug::EditorBase
-  GAME_DATA    = :TownMap
-  COMMON_FLAGS = []
+  GAME_DATA               = :TownMap
+  REGIONS_LIST_ROWS       = 8
+  GAME_SWITCHES_LIST_ROWS = 8
+  COMMON_FLAGS            = []
 
-  REGIONS_LIST_ROWS           = 8
-  GAME_SWITCHES_LIST_ROWS     = 8
-  POINT_CONTROLS_BUTTON_WIDTH = 96
-
-  ITEM_LIST_CONTAINER_X      = 0
-  ITEM_LIST_CONTAINER_Y      = MENU_BAR_Y + MENU_BAR_HEIGHT
-  ITEM_LIST_CONTAINER_WIDTH  = 210
-  ITEM_LIST_CONTAINER_HEIGHT = UIControls::ListedContainer::HEADER_HEIGHT +               # Header
-                               (REGIONS_LIST_ROWS * ROW_HEIGHT) + LIST_HEIGHT_PADDING +   # List box
-                               ELEMENT_SPACING + MEDIUM_BUTTON_HEIGHT + EDGE_BUFFER +     # Buttons
-                               (CONTAINER_BORDER * 2)                                     # Border
-
-  DISPLAY_OPTIONS_CONTAINER_X      = ITEM_LIST_CONTAINER_X
-  DISPLAY_OPTIONS_CONTAINER_Y      = ITEM_LIST_CONTAINER_Y + ITEM_LIST_CONTAINER_HEIGHT
-  DISPLAY_OPTIONS_CONTAINER_WIDTH  = ITEM_LIST_CONTAINER_WIDTH
-  DISPLAY_OPTIONS_CONTAINER_HEIGHT = -1   # All remaining height
-
-  MAP_X      = ITEM_LIST_CONTAINER_X + ITEM_LIST_CONTAINER_WIDTH + CONTAINER_BORDER
-  MAP_Y      = ITEM_LIST_CONTAINER_Y + CONTAINER_BORDER
-  MAP_WIDTH  = UI::TownMapVisuals::MAP_SIZE[0]
-  MAP_HEIGHT = UI::TownMapVisuals::MAP_SIZE[1]
-
-  MAP_CONTAINER_X      = ITEM_LIST_CONTAINER_X + ITEM_LIST_CONTAINER_WIDTH
-  MAP_CONTAINER_Y      = ITEM_LIST_CONTAINER_Y
-  MAP_CONTAINER_WIDTH  = MAP_WIDTH + (EDGE_BUFFER * 2) + 1 + SCROLLBAR_THICKNESS + (CONTAINER_BORDER * 2)
-  MAP_CONTAINER_HEIGHT = MAP_HEIGHT + (EDGE_BUFFER * 2) + 1 + SCROLLBAR_THICKNESS + (CONTAINER_BORDER * 2)
-
+  ITEM_LIST_CONTAINER_X              = 0
+  ITEM_LIST_CONTAINER_Y              = MENU_BAR_Y + MENU_BAR_HEIGHT
+  ITEM_LIST_CONTAINER_WIDTH          = 210
+  ITEM_LIST_CONTAINER_HEIGHT         = UIControls::ListedContainer::HEADER_HEIGHT +               # Header
+                                       (REGIONS_LIST_ROWS * ROW_HEIGHT) + LIST_HEIGHT_PADDING +   # List box
+                                       ELEMENT_SPACING + MEDIUM_BUTTON_HEIGHT + EDGE_BUFFER +     # Buttons
+                                       (CONTAINER_BORDER * 2)                                     # Border
+  DISPLAY_OPTIONS_CONTAINER_X        = ITEM_LIST_CONTAINER_X
+  DISPLAY_OPTIONS_CONTAINER_Y        = ITEM_LIST_CONTAINER_Y + ITEM_LIST_CONTAINER_HEIGHT
+  DISPLAY_OPTIONS_CONTAINER_WIDTH    = ITEM_LIST_CONTAINER_WIDTH
+  DISPLAY_OPTIONS_CONTAINER_HEIGHT   = -1   # All remaining height
+  MAP_X                              = ITEM_LIST_CONTAINER_X + ITEM_LIST_CONTAINER_WIDTH + CONTAINER_BORDER
+  MAP_Y                              = ITEM_LIST_CONTAINER_Y + CONTAINER_BORDER
+  MAP_WIDTH                          = UI::TownMapVisuals::MAP_SIZE[0]
+  MAP_HEIGHT                         = UI::TownMapVisuals::MAP_SIZE[1]
+  MAP_CONTAINER_X                    = ITEM_LIST_CONTAINER_X + ITEM_LIST_CONTAINER_WIDTH
+  MAP_CONTAINER_Y                    = ITEM_LIST_CONTAINER_Y
+  MAP_CONTAINER_WIDTH                = MAP_WIDTH + (EDGE_BUFFER * 2) + 1 + SCROLLBAR_THICKNESS + (CONTAINER_BORDER * 2)
+  MAP_CONTAINER_HEIGHT               = MAP_HEIGHT + (EDGE_BUFFER * 2) + 1 + SCROLLBAR_THICKNESS + (CONTAINER_BORDER * 2)
   REGION_PROPERTIES_CONTAINER_X      = MAP_CONTAINER_X + MAP_CONTAINER_WIDTH
   REGION_PROPERTIES_CONTAINER_Y      = ITEM_LIST_CONTAINER_Y
   REGION_PROPERTIES_CONTAINER_WIDTH  = -1   # All remaining width
   REGION_PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
-
-  POINT_PROPERTIES_CONTAINER_X      = MAP_CONTAINER_X
-  POINT_PROPERTIES_CONTAINER_Y      = MAP_CONTAINER_Y + MAP_CONTAINER_HEIGHT
-  POINT_PROPERTIES_CONTAINER_WIDTH  = MAP_CONTAINER_WIDTH
-  POINT_PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
+  POINT_PROPERTIES_CONTAINER_X       = MAP_CONTAINER_X
+  POINT_PROPERTIES_CONTAINER_Y       = MAP_CONTAINER_Y + MAP_CONTAINER_HEIGHT
+  POINT_PROPERTIES_CONTAINER_WIDTH   = MAP_CONTAINER_WIDTH
+  POINT_PROPERTIES_CONTAINER_HEIGHT  = -1   # All remaining height
 
   # NOTE: These coordinates/sizes include the thickness of CONTAINER_BORDER.
-  #       That thickness is deducted from the values as appropriate when
-  #       creating the containers.
   CONTAINER_AREAS = {
     :item_list       => [ITEM_LIST_CONTAINER_X, ITEM_LIST_CONTAINER_Y, ITEM_LIST_CONTAINER_WIDTH, ITEM_LIST_CONTAINER_HEIGHT],
     :display_options => [DISPLAY_OPTIONS_CONTAINER_X, DISPLAY_OPTIONS_CONTAINER_Y, DISPLAY_OPTIONS_CONTAINER_WIDTH, DISPLAY_OPTIONS_CONTAINER_HEIGHT],
@@ -144,7 +135,7 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
 
   def initialize_regions_list_controls
     # List, Add button, Delete button
-    add_item_list_controls(:item_list, REGIONS_LIST_ROWS, :basic)
+    add_item_list_controls(:item_list, REGIONS_LIST_ROWS, :basic, false)
   end
 
   def initialize_display_options
@@ -198,7 +189,7 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
     add_section_line(:region_properties)
     add_flag_controls(:region_properties, 4, !COMMON_FLAGS.empty?, COMMON_FLAGS.length.clamp(1, 8))
     add_section_line(:region_properties, adjustment: 2)
-    container.add_labelled_text_box(:pbs_file_suffix, _INTL("PBS file suffix"), "", NAME_TEXT_BOX_WIDTH)
+    add_pbs_file_suffix_control(:region_properties)
     # Recalculate container's scrollbar
     container.refresh_scrollbar_range
   end
@@ -220,7 +211,7 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
     )
     # Delete point button
     container.increment_row_count   # Empty row
-    container.add_button(:delete_point, _INTL("Delete point"), POINT_CONTROLS_BUTTON_WIDTH, MEDIUM_BUTTON_HEIGHT)
+    container.add_button(:delete_point, _INTL("Delete point"), MEDIUM_BUTTON_WIDTH, MEDIUM_BUTTON_HEIGHT)
     # Recalculate container's scrollbar
     container.refresh_scrollbar_range
   end
@@ -288,7 +279,7 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
     max_height = (@sprites[:map].height - (margins[1] * 2)) / point_size[1]
     return if @item.size[0] <= max_width && @item.size[1] <= max_height
     return if max_width < 2 || max_height < 2   # Avoids an error with clamp
-    @item.instance_eval { @size = [@size[0].clamp(2, max_width), @size[1].clamp(2, max_height)] }
+    @item.instance_variable_set(:@size, [@item.size[0].clamp(2, max_width), @item.size[1].clamp(2, max_height)])
     @containers[:region_properties].get_control(:size_x).value = @item.size[0]
     @containers[:region_properties].get_control(:size_y).value = @item.size[1]
   end
@@ -576,14 +567,14 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
     when :filename_button
       new_val = choose_graphic_file(MAP_FOLDER, @item.filename, GRAPHICS_BLACKLIST) || ""
       if new_val != @item.filename
-        @item.instance_eval { @filename = new_val }
+        @item.instance_variable_set(:@filename, new_val)
         refresh_map_filename
       end
     when :margins_x, :margins_y
       new_val_x = container.get_control(:margins_x).value
       new_val_y = container.get_control(:margins_y).value
       if new_val_x != @item.margins[0] || new_val_y != @item.margins[1]
-        @item.instance_eval { @margins = [new_val_x, new_val_y] }
+        @item.instance_variable_set(:@margins, [new_val_x, new_val_y])
         clamp_size_property
         refresh_map_extra_graphics
         refresh_map_grid
@@ -593,7 +584,7 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
       new_val_x = container.get_control(:point_size_x).value
       new_val_y = container.get_control(:point_size_y).value
       if new_val_x != @item.point_size[0] || new_val_y != @item.point_size[1]
-        @item.instance_eval { @point_size = [new_val_x, new_val_y] }
+        @item.instance_variable_set(:@point_size, [new_val_x, new_val_y])
         clamp_size_property
         refresh_map_extra_graphics
         refresh_map_grid
@@ -603,7 +594,7 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
       new_val_x = container.get_control(:size_x).value
       new_val_y = container.get_control(:size_y).value
       if new_val_x != @item.size[0] || new_val_y != @item.size[1]
-        @item.instance_eval { @size = [new_val_x, new_val_y] }
+        @item.instance_variable_set(:@size, [new_val_x, new_val_y])
         clamp_size_property
         refresh_map_grid
         refresh_map_points
@@ -701,6 +692,7 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
   #-----------------------------------------------------------------------------
 
   def update_input
+    super
     # Scroll map with mouse wheel
     return if !@containers[:map].get_control(:map_control).mouse_in_control?
     wheel_v = Input.scroll_v

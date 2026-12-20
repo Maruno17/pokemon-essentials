@@ -2,24 +2,28 @@
 #
 #===============================================================================
 class Debug::PBSEditor::Item < Debug::EditorBase
-  GAME_DATA    = :Item
-  COMMON_FLAGS = ["CannotDeposit"]
+  GAME_DATA           = :Item
+  ITEM_LIST_ROWS      = 25
+  COMMON_FLAGS        = ["CannotDeposit"]
+  BASIC_PROPERTY_SETS = {   # Basic way of setting a changed property
+    :item_name_plural   => :@real_name_plural,
+    :item_pocket        => :@pocket,
+    :item_sell_price    => :@sell_price,
+    :item_bp_price      => :@bp_price,
+    :item_fling_power   => :@fling_power,
+    :item_show_quantity => :@show_quantity
+  }
 
-  ITEM_LIST_ROWS = 25
-
-  ITEM_LIST_CONTAINER_X      = 0
-  ITEM_LIST_CONTAINER_Y      = MENU_BAR_Y + MENU_BAR_HEIGHT
-  ITEM_LIST_CONTAINER_WIDTH  = 210
-  ITEM_LIST_CONTAINER_HEIGHT = -1   # All remaining height
-
+  ITEM_LIST_CONTAINER_X       = 0
+  ITEM_LIST_CONTAINER_Y       = MENU_BAR_Y + MENU_BAR_HEIGHT
+  ITEM_LIST_CONTAINER_WIDTH   = 210
+  ITEM_LIST_CONTAINER_HEIGHT  = -1   # All remaining height
   PROPERTIES_CONTAINER_X      = ITEM_LIST_CONTAINER_X + ITEM_LIST_CONTAINER_WIDTH
   PROPERTIES_CONTAINER_Y      = ITEM_LIST_CONTAINER_Y
   PROPERTIES_CONTAINER_WIDTH  = -1   # All remaining width
   PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
 
   # NOTE: These coordinates/sizes include the thickness of CONTAINER_BORDER.
-  #       That thickness is deducted from the values as appropriate when
-  #       creating the containers.
   CONTAINER_AREAS = {
     :item_list => [ITEM_LIST_CONTAINER_X, ITEM_LIST_CONTAINER_Y, ITEM_LIST_CONTAINER_WIDTH, ITEM_LIST_CONTAINER_HEIGHT]
   }
@@ -101,7 +105,7 @@ class Debug::PBSEditor::Item < Debug::EditorBase
     add_section_line(:properties, false)
     add_flag_controls(:properties, 4, !COMMON_FLAGS.empty?, COMMON_FLAGS.length.clamp(1, 8))
     add_section_line(:properties, adjustment: 2)
-    container.add_labelled_text_box(:pbs_file_suffix, _INTL("PBS file suffix"), "", NAME_TEXT_BOX_WIDTH)
+    add_pbs_file_suffix_control(:properties)
     # Recalculate container's scrollbar
     container.refresh_scrollbar_range
   end
@@ -121,7 +125,7 @@ class Debug::PBSEditor::Item < Debug::EditorBase
 
   def new_item_to_add(new_item_id)
     ret = super
-    ret.instance_eval { @real_name_plural = @real_name + "s" }
+    ret.instance_variable_set(:@real_name_plural, ret.real_name + "s")
     return ret
   end
 
@@ -216,61 +220,41 @@ class Debug::PBSEditor::Item < Debug::EditorBase
   def apply_changed_item_property(property)
     container = @containers[:properties]
     case property
-    when :item_name_plural
-      new_val = get_control(property).value
-      @item.instance_eval { @real_name_plural = new_val }
     when :item_portion_name
       new_val = get_control(property).value
-      @item.instance_eval { @real_portion_name = (new_val.empty?) ? nil : new_val }
+      @item.instance_variable_set(:@real_portion_name, (new_val.empty?) ? nil : new_val)
     when :item_portion_name_plural
       new_val = get_control(property).value
-      @item.instance_eval { @real_portion_name_plural = (new_val.empty?) ? nil : new_val }
-    when :item_pocket
-      new_val = get_control(property).value
-      @item.instance_eval { @pocket = new_val }
+      @item.instance_variable_set(:@real_portion_name_plural, (new_val.empty?) ? nil : new_val)
     when :item_kind
       new_val = get_control(property).value
       if new_val != @item.kind
-        @item.instance_eval { @kind = (new_val == :None) ? nil : new_val }
+        @item.instance_variable_set(:@kind, (new_val == :None) ? nil : new_val)
         enable_and_disable_components_check
       end
     when :item_price
       new_val = get_control(property).value
-      @item.instance_eval do
-        @price = new_val
-        @sell_price = new_val / Settings::ITEM_SELL_PRICE_DIVISOR
-      end
+      @item.instance_variable_set(:@price, new_val)
+      @item.instance_variable_set(:@sell_price, new_val / Settings::ITEM_SELL_PRICE_DIVISOR)
       get_control(:item_sell_price).value = @item.sell_price
-    when :item_sell_price
-      new_val = get_control(property).value
-      @item.instance_eval { @sell_price = new_val }
-    when :item_bp_price
-      new_val = get_control(property).value
-      @item.instance_eval { @bp_price = new_val }
     when :item_field_use
       new_val = get_control(property).value
-      @item.instance_eval { @field_use = new_val }
+      @item.instance_variable_set(:@field_use, new_val)
       enable_and_disable_components_check
-    when :item_fling_power
-      new_val = get_control(property).value
-      @item.instance_eval { @fling_power = new_val }
     when :item_ng_type, :item_ng_power
       new_type = get_control(:item_ng_type).value
       new_power = get_control(:item_ng_power).value
-      @item.instance_eval { @natural_gift = (new_type == :NONE) ? nil : [new_type, new_power] }
+      @item.instance_variable_set(:@natural_gift, (new_type == :NONE) ? nil : [new_type, new_power])
       get_control(:item_ng_type).value  = (@item.natural_gift) ? @item.natural_gift[0] : @types.keys.first
       get_control(:item_ng_power).value = (@item.natural_gift) ? @item.natural_gift[1] : 0
     when :item_consumable
       new_val = get_control(property).value
-      @item.instance_eval { @consumable = (new_val) ? nil : new_val }
-    when :item_show_quantity
-      new_val = get_control(property).value
-      @item.instance_eval { @show_quantity = new_val }
+      @item.instance_variable_set(:@consumable, (new_val) ? nil : new_val)
     when :item_move
       new_val = get_control(property).value
       new_val = @moves.key(new_val) if @moves.has_value?(new_val)
       new_val = nil if !@moves.has_key?(new_val) || new_val == :NONE
-      @item.instance_eval { @move = new_val }
+      @item.instance_variable_set(:@move, new_val)
     else
       return false
     end

@@ -88,7 +88,7 @@ class Debug::EditorBase
   MESSAGE_BUTTON_HEIGHT    = 32
   BIG_BUTTON_WIDTH         = 150
   BIG_BUTTON_HEIGHT        = 32
-  MEDIUM_BUTTON_WIDTH      = 150
+  MEDIUM_BUTTON_WIDTH      = 96
   MEDIUM_BUTTON_HEIGHT     = 26
   INLINE_BUTTON_WIDTH      = 50   # For small buttons next to text
   INLINE_BUTTON_HEIGHT     = 20
@@ -151,8 +151,8 @@ class Debug::EditorBase
     @viewports = []
     @bitmaps = {}
     @sprites = {}
-    @section_lines = {}
     @settings = Debug.load_settings
+    @filter = ""
     @quit = false
     initialize_parameters
     initialize_viewports
@@ -210,6 +210,7 @@ class Debug::EditorBase
     [BASE_CONTAINER_AREAS,
      self.class::CONTAINER_AREAS,
      self.class::SCROLLABLE_CONTAINER_AREAS].each do |areas|
+      next if areas.nil?
       areas.each_pair do |key, area|
         # Calculate the size of the container (area includes CONTAINER_BORDER
         # all round)
@@ -233,10 +234,9 @@ class Debug::EditorBase
           @containers[key] = UIControls::ViewportedListedContainer.new(*new_area, @viewport)
         end
         # Set the width of the label column in the container
-        if self.class::CONTAINER_LABEL_WIDTHS[key]
+        if self.class::CONTAINER_LABEL_WIDTHS && self.class::CONTAINER_LABEL_WIDTHS[key]
           @containers[key].label_offset_x = self.class::CONTAINER_LABEL_WIDTHS[key]
         end
-        @section_lines[key] = []
       end
     end
   end
@@ -312,7 +312,7 @@ class Debug::EditorBase
     ret = GameData.const_get(self.class::GAME_DATA).new(item_hash)
     if ret.respond_to?(:real_name)
       new_name = "New #{self.class::GAME_DATA}"
-      ret.instance_eval { @real_name = new_name }
+      ret.instance_variable_set(:@real_name, new_name)
     end
     return ret
   end
@@ -377,15 +377,27 @@ class Debug::EditorBase
   #-----------------------------------------------------------------------------
 
   # version is one of: :basic, :rearrange
-  def add_item_list_controls(container_id, rows, version = :rearrange)
-    @item_list_container_id = container_id
+  def add_item_list_controls(container_id, rows, version = :rearrange, include_filter = true)
     @item_list_version = version
     container = @containers[container_id]
     # Item list
     item_list_width = container.width - (EDGE_SPACING * 2)
-    item_list_height = (rows * ROW_HEIGHT) + LIST_HEIGHT_PADDING
+    item_list_height = (rows * container.class::LINE_SPACING) + LIST_HEIGHT_PADDING
     list = UIControls::List.new(item_list_width, item_list_height, container.viewport, [])
     container.add_control_at(:item_list, EDGE_SPACING, 0, list)
+    filter_height = 0
+    if include_filter
+      filter_height = container.class::LINE_SPACING - ELEMENT_SPACING
+      label_width = 42
+      clear_button_width = 52
+      text_box_width = container.width - label_width - ELEMENT_SPACING - clear_button_width - EDGE_BUFFER
+      container.add_control_at(:filter_label, 0, item_list_height,
+                               UIControls::Label.new(label_width, container.class::LINE_SPACING, container.viewport, _INTL("Filter")))
+      container.add_control_at(:filter, label_width, item_list_height,
+                               UIControls::TextBox.new(text_box_width, container.class::LINE_SPACING, container.viewport, ""))
+      container.add_control_at(:clear_filter_button, container.width - clear_button_width - EDGE_BUFFER, item_list_height + 2,
+                               UIControls::Button.new(clear_button_width, container.class::INLINE_BUTTON_HEIGHT, container.viewport, _INTL("Clear")))
+    end
     # Add and Delete buttons
     button_width = (item_list_width - ELEMENT_SPACING) / 2
     [
@@ -396,7 +408,7 @@ class Debug::EditorBase
       container.add_control_at(
         button[0],
         EDGE_BUFFER + (i * (button_width + ELEMENT_SPACING)),
-        item_list_height + ELEMENT_SPACING,
+        item_list_height + filter_height + ELEMENT_SPACING,
         btn
       )
     end
@@ -411,7 +423,7 @@ class Debug::EditorBase
         container.add_control_at(
           button[0],
           EDGE_BUFFER + (i * (button_width + ELEMENT_SPACING)),
-          item_list_height + MEDIUM_BUTTON_HEIGHT + (ELEMENT_SPACING * 2),
+          item_list_height + filter_height + MEDIUM_BUTTON_HEIGHT + (ELEMENT_SPACING * 2),
           btn
         )
       end
@@ -424,7 +436,7 @@ class Debug::EditorBase
     container = @containers[container_id]
     if with_checkbox_list
       flags_options = []
-      self.class::COMMON_FLAGS.each { |val| flags_options.push([flags_options.length, val]) }
+      self.class::COMMON_FLAGS&.each { |val| flags_options.push([flags_options.length, val]) }
       container.add_labelled_checkbox_list(:common_flags, _INTL("Common flags"), checkbox_list_rows, flags_options, list_width)
     end
     container.pixel_offset += 2
@@ -461,13 +473,20 @@ class Debug::EditorBase
     end
   end
 
-  # TODO: The lines should probably be a control rather than drawing on the
-  #       background. If a container scrolls, the lines need to move with it.
+  def add_pbs_file_suffix_control(container_id)
+    @containers[container_id].add_labelled_text_box(:pbs_file_suffix, _INTL("PBS file suffix"), "", NAME_TEXT_BOX_WIDTH)
+  end
+
   def add_section_line(container_id, add_row = true, adjustment: 0)
     container = @containers[container_id]
     container.increment_row_count if add_row
     container.refresh_scrollbar_range
-    @section_lines[container_id].push(container.total_height + adjustment)
+    padding = UIControls::Label::LEFT_PADDING + 1
+    sprite = BitmapSprite.new(container.width, container.class::LINE_SPACING, container.viewport)
+    sprite.y = container.total_height + adjustment
+    sprite.bitmap.fill_rect(padding, container.class::LINE_SPACING / 2,
+                            container.width - padding - 1, 1, get_color_of(:line))
+    container.sprites[:"section_line#{sprite.y}"] = sprite
   end
 
   def shift_controls_and_labels(control_ids, x_offset, y_offset)
@@ -544,24 +563,13 @@ class Debug::EditorBase
     [BASE_CONTAINER_AREAS,
      self.class::CONTAINER_AREAS,
      self.class::SCROLLABLE_CONTAINER_AREAS].each do |areas|
+      next if areas.nil?
       areas.each_pair do |key, area|
         new_area = [area[0] + CONTAINER_BORDER, area[1] + CONTAINER_BORDER,
                     area[2] - (CONTAINER_BORDER * 2), area[3] - (CONTAINER_BORDER * 2)]
         new_area[2] = WINDOW_WIDTH - new_area[0] - CONTAINER_BORDER if area[2] < 0
         new_area[3] = WINDOW_HEIGHT - new_area[1] - CONTAINER_BORDER if area[3] < 0
         @sprites[:background].bitmap.border_rect(*new_area, CONTAINER_BORDER, bg_color, contrast_color, middle_color)
-      end
-    end
-    # Lines separating sections
-    padding = UIControls::Label::LEFT_PADDING + 1
-    @section_lines.each_pair do |container_id, values|
-      container = @containers[container_id]
-      values.each do |height|
-        @sprites[:background].bitmap.fill_rect(
-          container.x + padding,
-          container.y + height + (UIControls::ListedContainer::LINE_SPACING / 2),
-          container.width - padding - 1, 1, contrast_color
-        )
       end
     end
   end
@@ -579,13 +587,19 @@ class Debug::EditorBase
 
   def refresh_item_list
     item_list = []
-    index = 0
+    index = -1
+    counter = 0
     @data.each_pair do |id, item|
+      counter += 1
+      item_name = item_name_for_item_list(item, counter)
+      next if @filter != "" && !item_name.downcase.include?(@filter.downcase) &&
+              !item_name.downcase.gsub("é", "e").include?(@filter.downcase)
       index = item_list.length if id == @item_id
-      item_list.push([id, item_name_for_item_list(item, item_list.length + 1)])
+      item_list.push([id, item_name])
     end
     get_control(:item_list).options = item_list
-    get_control(:item_list).selected = index
+    get_control(:item_list).selected = (index < 0) ? 0 : index
+    set_item(item_list.first[0]) if index < 0 && !item_list.empty?
   end
 
   def refresh_and_set_flags
@@ -631,8 +645,11 @@ class Debug::EditorBase
       Debug.save_settings(@settings)
       self.color_scheme = @settings[:color_scheme]
     when :item_list
-      new_val = @containers[@item_list_container_id].get_control(property).value
+      new_val = get_control(property).value
       set_item(new_val) if new_val != @item_id
+    when :clear_filter_button
+      get_control(:filter).value = ""
+      update_filter
     when :add_item
       case @item_list_version
       when :basic
@@ -697,7 +714,7 @@ class Debug::EditorBase
         if @data.keys.include?(new_item_id)
           raise _INTL("Couldn't find an unused item ID (checked {1}_1 to {1}_1000).", new_item_id)
         end
-        @copied_item.instance_eval { @id = new_item_id }
+        @copied_item.instance_variable_set(:@id, new_item_id)
         @data = @data.replace_key(@item_id, new_item_id)
         @data[new_item_id] = @copied_item
         @copied_item = nil
@@ -708,7 +725,7 @@ class Debug::EditorBase
       new_val = get_control(property).value
       if new_val != @item_id
         if @data.keys.none?(new_val)
-          @item.instance_eval { @id = new_val }
+          @item.instance_variable_set(:@id, new_val)
           @data = @data.replace_key(@item_id, new_val)
           set_item(new_val)
         else
@@ -719,15 +736,16 @@ class Debug::EditorBase
     when :item_name
       new_val = get_control(property).value
       if new_val != @item.real_name
-        @item.instance_eval { @real_name = new_val }
+        @item.instance_variable_set(:@real_name, new_val)
         refresh_item_list
       end
     when :item_description
       new_val = get_control(property).value
-      if new_val != @item.real_description
-        @item.instance_eval { @real_description = new_val }
-        refresh_item_list
-      end
+      @item.instance_variable_set(:@real_description, new_val)
+    end
+    if self.class::BASIC_PROPERTY_SETS && self.class::BASIC_PROPERTY_SETS[property]
+      new_val = get_control(property).value
+      @item.instance_variable_set(self.class::BASIC_PROPERTY_SETS[property], new_val)
     end
   end
 
@@ -735,9 +753,7 @@ class Debug::EditorBase
     case property
     when :pbs_file_suffix
       new_val = get_control(property).value
-      if new_val != @item.pbs_file_suffix
-        @item.instance_eval { @pbs_file_suffix = new_val }
-      end
+      @item.instance_variable_set(:@pbs_file_suffix, new_val)
     else
       return false
     end
@@ -798,8 +814,28 @@ class Debug::EditorBase
 
   #-----------------------------------------------------------------------------
 
-  # TODO: If no controls are busy, up/down should change items.
-  def update_input; end
+  def update_input
+    return if @containers.any? { |key, container| container.busy? }
+    if Input.repeat?(Input::UP)
+      idx = get_control(:item_list).selected
+      if idx > 0
+        get_control(:item_list).selected -= 1
+        apply_changed_property(:item_list)
+      end
+    elsif Input.repeat?(Input::DOWN)
+      idx = get_control(:item_list).selected
+      if idx < get_control(:item_list).options.length - 1
+        get_control(:item_list).selected += 1
+        apply_changed_property(:item_list)
+      end
+    end
+  end
+
+  def update_filter
+    return if @filter == get_control(:filter).value
+    @filter = get_control(:filter).value
+    refresh_item_list
+  end
 
   def update
     @containers.each_value { |container| container.update }
@@ -813,6 +849,7 @@ class Debug::EditorBase
       container.clear_changed
     end
     update_input if !found_changed
+    update_filter
   end
 
   #-----------------------------------------------------------------------------

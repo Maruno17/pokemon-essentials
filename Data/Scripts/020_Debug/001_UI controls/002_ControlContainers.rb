@@ -5,11 +5,12 @@
 # viewports.
 #===============================================================================
 class UIControls::BaseContainer
-  attr_reader   :x, :y, :z, :width, :height
-  attr_reader   :visible
-  attr_reader   :viewport
-  attr_reader   :controls
-  attr_reader   :changed_controls
+  attr_reader :x, :y, :z, :width, :height
+  attr_reader :viewport
+  attr_reader :visible
+  attr_reader :sprites
+  attr_reader :controls
+  attr_reader :changed_controls
 
   include UIControls::StyleMixin
 
