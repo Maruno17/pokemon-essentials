@@ -261,22 +261,3 @@ class Debug::PBSEditor::Item < Debug::EditorBase
     return true
   end
 end
-
-#===============================================================================
-#
-#===============================================================================
-MenuHandlers.add(:debug_menu, :edit_pbs_item, {
-  "name"        => _INTL("Edit items.txt"),
-  "parent"      => :new_pbs_editors_menu,
-  "description" => _INTL("Edit the defined items."),
-  "effect"      => proc {
-    pbBGMStop
-    pbSetResizeFactor(1)
-    Graphics.resize_screen(Debug::EditorBase::WINDOW_WIDTH, Debug::EditorBase::WINDOW_HEIGHT)
-    Graphics.center
-    Debug::PBSEditor::Item.new.run
-    Graphics.resize_screen(Settings::SCREEN_WIDTH, Settings::SCREEN_HEIGHT)
-    pbSetResizeFactor($PokemonSystem.screensize)
-    $game_map&.autoplay
-  }
-})

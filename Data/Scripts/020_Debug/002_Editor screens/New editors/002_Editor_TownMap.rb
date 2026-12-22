@@ -718,22 +718,3 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
     @map_viewport.ox = @containers[:map].get_control(:h_scrollbar).position
   end
 end
-
-#===============================================================================
-#
-#===============================================================================
-MenuHandlers.add(:debug_menu, :edit_pbs_town_map, {
-  "name"        => _INTL("Edit town_map.txt"),
-  "parent"      => :new_pbs_editors_menu,
-  "description" => _INTL("Edit the contents of the Town Maps."),
-  "effect"      => proc {
-    pbBGMStop
-    pbSetResizeFactor(1)
-    Graphics.resize_screen(Debug::EditorBase::WINDOW_WIDTH, Debug::EditorBase::WINDOW_HEIGHT)
-    Graphics.center
-    Debug::PBSEditor::TownMap.new.run
-    Graphics.resize_screen(Settings::SCREEN_WIDTH, Settings::SCREEN_HEIGHT)
-    pbSetResizeFactor($PokemonSystem.screensize)
-    $game_map&.autoplay
-  }
-})

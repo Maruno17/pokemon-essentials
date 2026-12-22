@@ -177,7 +177,7 @@ class Debug::EditorBase
 
   def initialize_viewports
     @viewport = Viewport.new(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT)
-    @viewport.z = 99_999
+    @viewport.z = 99_999 + ((@data) ? 100 : 0)
     @viewports.push(@viewport)
     @pop_up_viewport = Viewport.new(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT)
     @pop_up_viewport.z = @viewport.z + 50
@@ -234,7 +234,7 @@ class Debug::EditorBase
           @containers[key] = UIControls::ViewportedListedContainer.new(*new_area, @viewport)
         end
         # Set the width of the label column in the container
-        if self.class::CONTAINER_LABEL_WIDTHS && self.class::CONTAINER_LABEL_WIDTHS[key]
+        if self.class.const_defined?(:CONTAINER_LABEL_WIDTHS) && self.class::CONTAINER_LABEL_WIDTHS[key]
           @containers[key].label_offset_x = self.class::CONTAINER_LABEL_WIDTHS[key]
         end
       end
@@ -586,6 +586,7 @@ class Debug::EditorBase
   end
 
   def refresh_item_list
+    return if !@data
     item_list = []
     index = -1
     counter = 0
@@ -743,7 +744,7 @@ class Debug::EditorBase
       new_val = get_control(property).value
       @item.instance_variable_set(:@real_description, new_val)
     end
-    if self.class::BASIC_PROPERTY_SETS && self.class::BASIC_PROPERTY_SETS[property]
+    if self.class.const_defined?(:BASIC_PROPERTY_SETS) && self.class::BASIC_PROPERTY_SETS[property]
       new_val = get_control(property).value
       @item.instance_variable_set(self.class::BASIC_PROPERTY_SETS[property], new_val)
     end
@@ -816,6 +817,7 @@ class Debug::EditorBase
 
   def update_input
     return if @containers.any? { |key, container| container.busy? }
+    return if !container_with_control(:item_list)
     if Input.repeat?(Input::UP)
       idx = get_control(:item_list).selected
       if idx > 0
@@ -832,6 +834,7 @@ class Debug::EditorBase
   end
 
   def update_filter
+    return if !container_with_control(:filter)
     return if @filter == get_control(:filter).value
     @filter = get_control(:filter).value
     refresh_item_list
