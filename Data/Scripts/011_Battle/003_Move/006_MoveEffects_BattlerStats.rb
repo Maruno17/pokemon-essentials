@@ -572,6 +572,10 @@ class Battle::Move::RaiseUserAtkSpd1RemoveEntryHazardsAndSubstitutes < Battle::M
                       user.pbOwnSide.effects[PBEffects::Spikes] > 0 ||
                       user.pbOwnSide.effects[PBEffects::ToxicSpikes] > 0 ||
                       user.pbOwnSide.effects[PBEffects::StickyWeb]
+    failed = false if user.pbOpposingSide.effects[PBEffects::StealthRock] ||
+                      user.pbOpposingSide.effects[PBEffects::Spikes] > 0 ||
+                      user.pbOpposingSide.effects[PBEffects::ToxicSpikes] > 0 ||
+                      user.pbOpposingSide.effects[PBEffects::StickyWeb]
     if failed
       @battle.pbDisplay(_INTL("But it failed!"))
       return true
@@ -580,7 +584,6 @@ class Battle::Move::RaiseUserAtkSpd1RemoveEntryHazardsAndSubstitutes < Battle::M
   end
 
   def pbEffectGeneral(user)
-    super
     something_tidied = false
     @battle.allBattlers.each do |b|
       next if b.effects[PBEffects::Substitute] == 0
@@ -732,6 +735,7 @@ class Battle::Move::RaiseUserStatDependingOnCommander1 < Battle::Move::StatUpMov
   end
 
   def pbOnStartUse(user, targets)
+    @statUp[0] = nil
     return if user.effects[PBEffects::CommandedBy] < 0
     commander = @battle.battlers[user.effects[PBEffects::CommandedBy]]
     @statUp[0] = [:ATTACK, :DEFENSE, :SPEED][commander.form]

@@ -738,6 +738,8 @@ def pbMessageDisplay_UpdateControl(control, msg_window, control_params, extra_sp
     msg_window.y = Graphics.height - msg_window.height
     pbPositionNearMsgWindow(extra_sprites[:face_window], msg_window, :left)
     if control_params[:appear_timer_start]   # If sliding in, recalculate position
+      y_start = Graphics.height
+      y_end = Graphics.height - msg_window.height
       msg_window.y = lerp(y_start, y_end, control_params[:appear_duration],
                           control_params[:appear_timer_start], System.uptime)
     end
@@ -750,6 +752,8 @@ def pbMessageDisplay_UpdateControl(control, msg_window, control_params, extra_sp
     msg_window.y = 0
     pbPositionNearMsgWindow(extra_sprites[:face_window], msg_window, :left)
     if control_params[:appear_timer_start]
+      y_start = -msg_window.height
+      y_end = 0
       msg_window.y = lerp(y_start, y_end, control_params[:appear_duration],
                           control_params[:appear_timer_start], System.uptime)
     end

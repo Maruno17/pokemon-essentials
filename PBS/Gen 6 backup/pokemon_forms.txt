@@ -1075,7 +1075,6 @@ EVs = ATTACK,2,SPECIAL_ATTACK,1
 [PUMPKABOO,1]
 FormName = Medium Variety
 BaseStats = 49,66,70,51,44,55
-HiddenAbilities = INSOMNIA
 Height = 0.4
 Weight = 5.0
 #-------------------------------
@@ -1088,7 +1087,6 @@ Weight = 7.5
 [PUMPKABOO,3]
 FormName = Jumbo Variety
 BaseStats = 59,66,70,41,44,55
-HiddenAbilities = INSOMNIA
 Height = 0.8
 Weight = 15.0
 WildItemCommon = MIRACLESEED
@@ -1098,7 +1096,6 @@ WildItemRare = MIRACLESEED
 [GOURGEIST,1]
 FormName = Medium Variety
 BaseStats = 65,90,122,84,58,75
-HiddenAbilities = INSOMNIA
 Height = 0.9
 Weight = 12.5
 #-------------------------------
@@ -1111,7 +1108,6 @@ Weight = 14.0
 [GOURGEIST,3]
 FormName = Jumbo Variety
 BaseStats = 85,100,122,54,58,75
-HiddenAbilities = INSOMNIA
 Height = 1.7
 Weight = 39.0
 WildItemCommon = MIRACLESEED

@@ -737,9 +737,7 @@ class UI::PokemonStorageVisuals < UI::BaseVisuals
   def initialize_viewport
     super
     @pokemon_viewport = new_viewport(6, 80, 168, 168)   # Coords are relative to top left of side pane graphic
-    @pokemon_viewport.z += 1
     @side_pane_viewport = new_viewport(0, 0, Graphics.width, Graphics.height)
-    @side_pane_viewport.z += 2
   end
 
   def initialize_bitmaps

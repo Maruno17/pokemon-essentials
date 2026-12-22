@@ -21,7 +21,7 @@ Battle::AI::Handlers::MoveFailureCheck.add("SwitchOutUserStatusMove",
     if user.wild?
       next true if !battle.pbCanRun?(user.index) || user.battler.allAllies.length > 0
     elsif !battle.pbCanChooseNonActive?(user.index) ||
-          user.effects[PBEffects::Commanding] >= 0 || user.effects[PBEffects::CommandedBy] >= 0
+          user.effects[PBEffects::Commanding] >= 0 || user.effects[PBEffects::CommandedBy] != -1
       next true
     end
     next false
@@ -65,7 +65,7 @@ Battle::AI::Handlers::MoveEffectScore.add("SwitchOutUserStatusMove",
 Battle::AI::Handlers::MoveEffectScore.add("SwitchOutUserDamagingMove",
   proc { |score, move, user, ai, battle|
     next score if !battle.pbCanChooseNonActive?(user.index)
-    next score if user.effects[PBEffects::Commanding] >= 0 || user.effects[PBEffects::CommandedBy] >= 0
+    next score if user.effects[PBEffects::Commanding] >= 0 || user.effects[PBEffects::CommandedBy] != -1
     # Don't want to switch in ace
     score -= 20 if ai.trainer.has_skill_flag?("ReserveLastPokemon") &&
                    battle.pbTeamAbleNonActiveCount(user.index) == 1
@@ -171,7 +171,7 @@ Battle::AI::Handlers::MoveFailureAgainstTargetCheck.add("UserMakeSubstituteSwitc
     next true if user.effects[PBEffects::Substitute] > 0
     next true if user.hp <= [(user.totalhp / 2.0).ceil, 1].max
     next true if user.wild? || !battle.pbCanChooseNonActive?(user.index)
-    next true if user.effects[PBEffects::Commanding] >= 0 || user.effects[PBEffects::CommandedBy] >= 0
+    next true if user.effects[PBEffects::Commanding] >= 0 || user.effects[PBEffects::CommandedBy] != -1
     next false
   }
 )

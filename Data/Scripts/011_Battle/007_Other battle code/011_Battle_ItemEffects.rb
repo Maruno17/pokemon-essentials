@@ -886,7 +886,7 @@ Battle::ItemEffects::DamageCalcFromUser.add(:CORNERSTONEMASK,
   }
 )
 
-Battle::ItemEffects::DamageCalcFromUser.copy(:CORNERSTONEMASK, :HEARTHFLAMEEMASK, :WELLSPRINGMASK)
+Battle::ItemEffects::DamageCalcFromUser.copy(:CORNERSTONEMASK, :HEARTHFLAMEMASK, :WELLSPRINGMASK)
 
 Battle::ItemEffects::DamageCalcFromUser.add(:DARKGEM,
   proc { |item, user, target, move, mults, power, type|
@@ -1664,7 +1664,7 @@ Battle::ItemEffects::AfterMoveUseFromTarget.add(:EJECTBUTTON,
     next if battle.pbAllFainted?(battler.idxOpposingSide)
     next if !battle.pbCanChooseNonActive?(battler.index)
     next if battler.effects[PBEffects::Commanding] >= 0 ||
-            battler.effects[PBEffects::CommandedBy] >= 0
+            battler.effects[PBEffects::CommandedBy] != -1
     battle.pbCommonAnimation("HeldItem", battler)
     battle.pbDisplay(_INTL("{1} is switched out with the {2}!", battler.pbThis, battler.itemName))
     battler.pbConsumeItem(true, false)

@@ -42,7 +42,7 @@ class Battle
   def pbCanSwitchOut?(idxBattler, party_screen = nil)
     battler = @battlers[idxBattler]
     return true if battler.fainted?
-    if battler.effects[PBEffects::Commanding] >= 0 || battler.effects[PBEffects::CommandedBy] >= 0
+    if battler.effects[PBEffects::Commanding] >= 0 || battler.effects[PBEffects::CommandedBy] != -1
       party_screen&.show_message(_INTL("{1} can't be switched out!", battler.pbThis))
       return false
     end

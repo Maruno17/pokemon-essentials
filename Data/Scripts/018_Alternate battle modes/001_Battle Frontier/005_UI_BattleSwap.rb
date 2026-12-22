@@ -146,7 +146,8 @@ class BattleSwapScene
 
   def pbSummary(list, index)
     visibleSprites = pbFadeOutAndHide(@sprites) { pbUpdate }
-    screen = UI::PokemonSummary.new(list, index).main
+    screen = UI::PokemonSummary.new(list, index)
+    screen.main
     @sprites["list"].index = screen.result
     pbFadeInAndShow(@sprites, visibleSprites) { pbUpdate }
   end

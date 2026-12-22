@@ -1098,7 +1098,9 @@ class Battle::Move::SetTargetAbilityToSimple < Battle::Move
   end
 
   def pbFailsAgainstTarget?(user, target, show_message)
-    if target.unlosableAbility? || [:SIMPLE, :TRUANT].include?(target.ability_id)
+    if (target.unlosableAbility? &&
+        !([:COMMANDER].include?(target.ability_id) && !target.hasActiveItem?(:ABILITYSHIELD))) ||
+       [:SIMPLE, :TRUANT].include?(target.ability_id)
       @battle.pbDisplay(_INTL("But it failed!")) if show_message
       return true
     end
@@ -1365,7 +1367,8 @@ class Battle::Move::NegateTargetAbility < Battle::Move
   def canMagicCoat?; return true; end
 
   def pbFailsAgainstTarget?(user, target, show_message)
-    if target.unstoppableAbility? || target.effects[PBEffects::GastroAcid]
+    if target.unstoppableAbility? || target.ability == :COMMANDER ||
+       target.effects[PBEffects::GastroAcid]
       @battle.pbDisplay(_INTL("But it failed!")) if show_message
       return true
     end

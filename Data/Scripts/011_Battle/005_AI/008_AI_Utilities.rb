@@ -102,15 +102,15 @@ class Battle::AI
   #-----------------------------------------------------------------------------
 
   # Used by Revival Blessing.
-  def choose_pokemon_to_revive(user)
+  def choose_pokemon_to_revive(revival_user)
     targets = []
-    @battle.eachInTeamFromBattlerIndex(@user.index) do |team_pkmn, i|
+    @battle.eachInTeamFromBattlerIndex(revival_user.index) do |team_pkmn, i|
       next if !team_pkmn.fainted?
-      usage = get_usability_of_item_on_pkmn(:REVIVE, i, user.idxOwnSide)
+      usage = get_usability_of_item_on_pkmn(:REVIVE, i, revival_user.idxOwnSide)
       targets += usage[:revive]
     end
     idxParty = targets.last[1]   # Latest fainted Pokémon in party
-    return @battle.pbParty(user.idxOwnSide)[idxParty]
+    return @battle.pbParty(revival_user.idxOwnSide)[idxParty]
   end
 
   #-----------------------------------------------------------------------------
@@ -282,7 +282,7 @@ Battle::AI::Handlers::AbilityRanking.add(:COMMANDER,
     next 0 if battler.battler.allAllies.none? do |b|
       b.isSpecies?(:DONDOZO) && !b.effects[PBEffects::Transform] &&
       ai.battle.pbGetOwnerIndexFromBattlerIndex(battler.index) == ai.battle.pbGetOwnerIndexFromBattlerIndex(b.index) &&
-      b.effects[PBEffects::CommandedBy] < 0
+      b.effects[PBEffects::CommandedBy] == -1
     end
     next score
   }
@@ -329,7 +329,7 @@ Battle::AI::Handlers::AbilityRanking.add(:FRIENDGUARD,
   }
 )
 
-Battle::AI::Handlers::AbilityRanking.copy(:FRIENDGUARD, :HEALER, :SYMBOISIS, :TELEPATHY)
+Battle::AI::Handlers::AbilityRanking.copy(:FRIENDGUARD, :HEALER, :SYMBIOSIS, :TELEPATHY)
 
 Battle::AI::Handlers::AbilityRanking.add(:GALEWINGS,
   proc { |ability, score, battler, ai|

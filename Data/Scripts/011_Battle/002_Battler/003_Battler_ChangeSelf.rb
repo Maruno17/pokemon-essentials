@@ -76,16 +76,16 @@ class Battle::Battler
     end
     return if @fainted   # Has already fainted properly
     if @effects[PBEffects::Substitute] > 0
-      @battle.visuals.pbSwapBattlerAndSubstitute(user.index, :doll_fade_battler_in)
+      @battle.visuals.pbSwapBattlerAndSubstitute(@index, :doll_fade_battler_in)
     end
     @battle.visuals.pbForceBattlerInvisibility(@index, false)
     if @effects[PBEffects::Commanding] >= 0
+      @battle.battlers[@effects[PBEffects::Commanding]].effects[PBEffects::CommandedBy] = -2
       @effects[PBEffects::Commanding] = -1
-      @battle.battlers[@effects[PBEffects::Commanding]].effects[PBEffects::CommandedBy] = -1
     elsif @effects[PBEffects::CommandedBy] >= 0
       @battle.visuals.pbForceBattlerInvisibility(@effects[PBEffects::CommandedBy], false)
-      @effects[PBEffects::CommandedBy] = -1
       @battle.battlers[@effects[PBEffects::CommandedBy]].effects[PBEffects::Commanding] = -1
+      @effects[PBEffects::CommandedBy] = -1
     end
     @battle.pbDisplayBrief(_INTL("{1} fainted!", pbThis)) if showMessage
     PBDebug.log("[Pokémon fainted] #{pbThis} (#{@index})") if !showMessage

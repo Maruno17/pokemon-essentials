@@ -833,7 +833,7 @@ class Battle::Battler
       @battle.pbDisplay(_INTL("But it failed!")) if show_message
       return false
     end
-    if @effects[PBEffects::Commanding] >= 0 || @effects[PBEffects::CommandedBy] >= 0
+    if @effects[PBEffects::Commanding] >= 0 || @effects[PBEffects::CommandedBy] != -1
       @battle.pbDisplay(_INTL("But it failed!")) if show_message
       return false
     end

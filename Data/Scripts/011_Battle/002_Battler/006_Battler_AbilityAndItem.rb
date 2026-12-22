@@ -111,13 +111,13 @@ class Battle::Battler
       Battle::AbilityEffects.triggerTrace(self.ability, self, @battle, onSwitchIn)
     end
     # Commander
-    if isSpecies?(:TATSUGIRI) && self.ability == :COMMANDER &&
+    if isSpecies?(:TATSUGIRI) && hasActiveAbility?(:COMMANDER) &&
        @effects[PBEffects::Commanding] < 0 && @effects[PBEffects::SkyDrop] < 0
       ally = nil
       allAllies.each do |b|
         next if !b.isSpecies?(:DONDOZO) || b.effects[PBEffects::Transform]
         next if @battle.pbGetOwnerIndexFromBattlerIndex(@index) != @battle.pbGetOwnerIndexFromBattlerIndex(b.index)
-        next if b.effects[PBEffects::CommandedBy] >= 0
+        next if b.effects[PBEffects::CommandedBy] != -1
         next if b.effects[PBEffects::SkyDrop] >= 0
         ally = b
         break

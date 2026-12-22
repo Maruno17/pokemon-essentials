@@ -705,6 +705,8 @@ end
 # User revives a fainted Pokémon in their party to 50% HP. (Revival Blessing)
 #===============================================================================
 class Battle::Move::RevivePokemonToHalfHP < Battle::Move
+  def healingMove?; return true; end
+
   def pbMoveFailed?(user, targets)
     failed = true
     @battle.eachInTeamFromBattlerIndex(user.index) do |pkmn, party_index|

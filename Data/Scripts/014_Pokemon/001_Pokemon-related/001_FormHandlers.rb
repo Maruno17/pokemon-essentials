@@ -864,7 +864,7 @@ MultipleForms.register(:POLTCHAGEIST, {
   }
 })
 
-MultipleForms.copy(:POLTCHAGEIST, :SINISCHA)
+MultipleForms.copy(:POLTCHAGEIST, :SINISTCHA)
 
 MultipleForms.register(:OGERPON, {
   "getForm" => proc { |pkmn|

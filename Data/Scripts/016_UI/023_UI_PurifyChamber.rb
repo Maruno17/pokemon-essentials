@@ -1251,7 +1251,8 @@ class PurifyChamberScene
     end
     return if party.length == 0
     oldsprites = pbFadeOutAndHide(@sprites)
-    screen = UI::PokemonSummary.new(party, startindex).main
+    screen = UI::PokemonSummary.new(party, startindex)
+    screen.main
     selection = screen.result
     @sprites["setview"].cursor = indexes[selection]
     pbFadeInAndShow(@sprites, oldsprites)

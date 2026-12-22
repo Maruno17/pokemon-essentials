@@ -170,8 +170,8 @@ class Battle::Battler
     @effects[PBEffects::ChoiceBand]          = nil
     @effects[PBEffects::CommandedBy]         = -1
     @effects[PBEffects::Commanding]          = -1
-    @battle.allBattlers(true).each do |b|
-      b.effects[PBEffects::CommandedBy] = -1 if b.effects[PBEffects::CommandedBy] == @index
+    @battle.allBattlers(true).each do |b|   # This code is just a failsafe and shouldn't matter
+      b.effects[PBEffects::CommandedBy] = -2 if b.effects[PBEffects::CommandedBy] == @index
       b.effects[PBEffects::Commanding] = -1 if b.effects[PBEffects::Commanding] == @index
     end
     @effects[PBEffects::Counter]             = -1

@@ -250,6 +250,9 @@ class Battle::AI::AIBattler
             mult = Effectiveness::NORMAL_EFFECTIVE_MULTIPLIER if type == :GROUND && defend_type == :FLYING
           when "FreezeTargetSuperEffectiveAgainstWater"
             mult = Effectiveness::SUPER_EFFECTIVE_MULTIPLIER if defend_type == :WATER
+          when "IgnoreTargetStatStagesNormalEffectiveAgainstFairy"
+            mult = Effectiveness::NORMAL_EFFECTIVE_MULTIPLIER if type == :DRAGON && defend_type == :FAIRY
+                                                                 Effectiveness.ineffective_type?(:DRAGON, :FAIRY)
           end
         end
         ret *= mult

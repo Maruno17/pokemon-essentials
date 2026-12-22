@@ -176,7 +176,7 @@ class Battle::AI
     if HP_HEAL_ITEMS.include?(item)
       if pkmn.hp < pkmn.totalhp
         heal_amount = HP_HEAL_ITEMS[item]
-        heal_amount = pkmn.totalhp / 4 if item == :SITURUSBERRY
+        heal_amount = pkmn.totalhp / 4 if item == :SITRUSBERRY
         ret[:hp_heal] ||= []
         ret[:hp_heal].push([item, party_index, 5, heal_amount])
       end
