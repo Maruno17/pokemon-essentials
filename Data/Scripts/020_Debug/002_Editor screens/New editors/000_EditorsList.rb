@@ -2,23 +2,24 @@
 # TODO: GameData.
 #===============================================================================
 ##### Easy:
+# Metadata (global)
+# MapMetadata
+
 # BerryPlant
 # ShadowPokemon
 # Ribbon
-# TrainerType
-# Metadata (global)
-# MapMetadata
 # DungeonTileset
 # DungeonParameters
 
 ##### Medium:
+# Trainer                trainer list, version list, subcolumn for Pokémon
 # Encounter              map list, version list, customisable method list
 #                        (because can add "Night", etc. to end of any)
 # Type                   data needs to reference itself re: which types exist
-# Trainer                trainer list, version list, subcolumn for Pokémon
-# PhoneMessage           trainer list (inc. "Default"), version list, message type list
 # Regional Dexes         not GameData, unsure how to design it just yet
 # PlayerMetadata         need a pop-up charset picker window
+
+# PhoneMessage           trainer list (inc. "Default"), version list, message type list
 
 ##### Hard:
 # Species (inc. forms)   species list, forms list, changing form 0 should
@@ -99,7 +100,7 @@ class Debug::PBSEditor::Menu < Debug::EditorBase
     [:type,
      :berry_plant, :phone_messages, :ribbon,
      :species, :species_metrics, :shadow_pokemon, :regional_dexes,
-     :trainer_type, :trainer,
+     :trainer,
      :metadata, :player_metadata,
      :map_connections, :map_metadata, :encounter,
      :dungeon_parameters, :dungeon_tileset].each do |id|
@@ -142,7 +143,7 @@ class Debug::PBSEditor::Menu < Debug::EditorBase
     when :species_metrics    then
     when :shadow_pokemon     then
     when :regional_dexes     then
-    when :trainer_type       then
+    when :trainer_type       then Debug::PBSEditor::TrainerType.new.run
     when :trainer            then
     when :metadata           then
     when :player_metadata    then

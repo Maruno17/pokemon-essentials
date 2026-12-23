@@ -58,6 +58,14 @@ module Debug
     codes.push("Unimplemented")
     return codes
   end
+
+  def self.poke_balls_to_hash(include_none = false)
+    ret = []
+    GameData::Item.each { |itm| ret.push([itm.id, itm.name]) if itm.is_poke_ball? }
+    ret.sort! { |a, b| a[1] <=> b[1] }
+    ret.prepend([:NONE, "---"]) if include_none
+    return ret.to_h
+  end
 end
 
 #===============================================================================
@@ -95,6 +103,7 @@ class Debug::EditorBase
 
   SCROLLBAR_THICKNESS = UIControls::Scrollbar::SLIDER_WIDTH
   LIST_HEIGHT_PADDING = (EDGE_BUFFER + 1) * 2   # For gap and border at top and bottom of list control
+  FLAGS_BOX_WIDTH     = 220
 
   MENU_BAR_BUTTON_X           = EDGE_SPACING
   MENU_BAR_BUTTON_Y           = EDGE_SPACING
@@ -124,6 +133,13 @@ class Debug::EditorBase
   GRAPHIC_CHOOSER_WINDOW_WIDTH     = GRAPHIC_CHOOSER_FILE_LIST_X + GRAPHIC_CHOOSER_FILE_LIST_WIDTH + (ELEMENT_SPACING + (GRAPHIC_CHOOSER_PREVIEW_BORDER * 2)) + GRAPHIC_CHOOSER_PREVIEW_SIZE[0] + EDGE_SPACING
   GRAPHIC_CHOOSER_WINDOW_HEIGHT    = GRAPHIC_CHOOSER_FILE_LIST_Y + GRAPHIC_CHOOSER_FILE_LIST_HEIGHT + ELEMENT_SPACING + 20 + EDGE_SPACING
 
+  AUDIO_CHOOSER_FILE_LIST_X      = EDGE_SPACING
+  AUDIO_CHOOSER_FILE_LIST_Y      = HEADER_HEIGHT
+  AUDIO_CHOOSER_FILE_LIST_WIDTH  = (BIG_BUTTON_WIDTH * 2) + (UIControls::List::LIST_FRAME_THICKNESS * 2)
+  AUDIO_CHOOSER_FILE_LIST_HEIGHT = (ROW_HEIGHT * 15) + (UIControls::List::LIST_FRAME_THICKNESS * 2)
+  AUDIO_CHOOSER_WINDOW_WIDTH     = AUDIO_CHOOSER_FILE_LIST_X + AUDIO_CHOOSER_FILE_LIST_WIDTH + ELEMENT_SPACING + BIG_BUTTON_WIDTH + EDGE_SPACING
+  AUDIO_CHOOSER_WINDOW_HEIGHT    = AUDIO_CHOOSER_FILE_LIST_Y + AUDIO_CHOOSER_FILE_LIST_HEIGHT + ELEMENT_SPACING + 20 + EDGE_SPACING
+
   LOCATION_CHOOSER_VIEWPORT_SIZE   = [512, 384]
   LOCATION_CHOOSER_PREVIEW_BORDER  = 2
   LOCATION_CHOOSER_MAP_LIST_X      = EDGE_SPACING
@@ -144,6 +160,8 @@ class Debug::EditorBase
   CONTAINER_LABEL_WIDTHS = {}
 
   GRAPHICS_FILE_TYPES = [".png", ".jpg", ".jpeg"]
+  AUDIO_FILE_TYPES = [".wav", ".ogg", ".mp3", ".midi", ".mid", ".wma"]
+  BGM_FOLDER = "Audio/BGM/"
 
   include UIControls::StyleMixin
 
@@ -432,16 +450,15 @@ class Debug::EditorBase
   end
 
   def add_flag_controls(container_id, rows, with_checkbox_list = false, checkbox_list_rows = 8, side_by_side = false)
-    list_width = 220
     container = @containers[container_id]
     if with_checkbox_list
       flags_options = []
       self.class::COMMON_FLAGS&.each { |val| flags_options.push([flags_options.length, val]) }
-      container.add_labelled_checkbox_list(:common_flags, _INTL("Common flags"), checkbox_list_rows, flags_options, list_width)
+      container.add_labelled_checkbox_list(:common_flags, _INTL("Common flags"), checkbox_list_rows, flags_options, FLAGS_BOX_WIDTH)
     end
     container.pixel_offset += 2
-    container.add_labelled_list(:flags, _INTL("Flags"), rows, [], list_width)
-    container.add_labelled_text_box_with_button(:flag, _INTL("Edit flag"), "", _INTL("Apply"), list_width, NAME_TEXT_BOX_WIDTH)
+    container.add_labelled_list(:flags, _INTL("Flags"), rows, [], FLAGS_BOX_WIDTH)
+    container.add_labelled_text_box_with_button(:flag, _INTL("Edit flag"), "", _INTL("Apply"), FLAGS_BOX_WIDTH, NAME_TEXT_BOX_WIDTH)
     # Flag Add and Delete buttons
     button_pos = container.next_control_position(true)
     # TODO: The -2 here is probably something like (ROW_HEIGHT - INLINE_BUTTON_HEIGHT) / 2.

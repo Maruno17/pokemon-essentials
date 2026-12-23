@@ -259,6 +259,151 @@ class Debug::EditorBase
 
   #-----------------------------------------------------------------------------
 
+  def create_audio_chooser_controls
+    return @audio_chooser_components if @audio_chooser_components
+    control_container = UIControls::ListedContainer.new(
+      (Graphics.width - AUDIO_CHOOSER_WINDOW_WIDTH) / 2,
+      (Graphics.height - AUDIO_CHOOSER_WINDOW_HEIGHT) / 2,
+      AUDIO_CHOOSER_WINDOW_WIDTH, AUDIO_CHOOSER_WINDOW_HEIGHT, @pop_up_viewport
+    )
+    @audio_chooser_components = control_container
+    # Header
+    label = UIControls::Label.new(AUDIO_CHOOSER_WINDOW_WIDTH, HEADER_HEIGHT, control_container.viewport, _INTL("Choose a file"))
+    label.header = true
+    control_container.add_control_at(:header,
+                                     control_container.x + HEADER_OFFSET_X,
+                                     control_container.y + HEADER_OFFSET_Y,
+                                     label)
+    # List of files
+    list = UIControls::List.new(AUDIO_CHOOSER_FILE_LIST_WIDTH, AUDIO_CHOOSER_FILE_LIST_HEIGHT, control_container.viewport, [])
+    control_container.add_control_at(:list,
+                                     control_container.x + AUDIO_CHOOSER_FILE_LIST_X,
+                                     control_container.y + AUDIO_CHOOSER_FILE_LIST_Y,
+                                     list)
+    # Playback buttons
+    [[:play, _INTL("Play")], [:stop, _INTL("Stop")]].each_with_index do |option, i|
+      btn = UIControls::Button.new(BIG_BUTTON_WIDTH, BIG_BUTTON_HEIGHT, control_container.viewport, option[1])
+      control_container.add_control_at(option[0],
+                                       list.x + list.width + ELEMENT_SPACING,
+                                       list.y + (i * (BIG_BUTTON_HEIGHT + ELEMENT_SPACING)),
+                                       btn)
+    end
+    # Filter
+    filter_y = control_container.y + AUDIO_CHOOSER_FILE_LIST_Y + AUDIO_CHOOSER_FILE_LIST_HEIGHT + ELEMENT_SPACING - 2
+    filter_label_width = 60
+    control_container.add_control_at(:filter_label,
+      control_container.x + AUDIO_CHOOSER_FILE_LIST_X,
+      filter_y,
+      UIControls::Label.new(AUDIO_CHOOSER_FILE_LIST_WIDTH, ROW_HEIGHT, control_container.viewport, _INTL("Filter:"))
+    )
+    control_container.add_control_at(:filter,
+      control_container.x + AUDIO_CHOOSER_FILE_LIST_X + filter_label_width,
+      filter_y,
+      UIControls::TextBox.new(AUDIO_CHOOSER_FILE_LIST_WIDTH - filter_label_width - INLINE_BUTTON_WIDTH - ELEMENT_SPACING,
+                              ROW_HEIGHT, control_container.viewport, "")
+    )
+    control_container.add_control_at(:filter_clear,
+      control_container.x + AUDIO_CHOOSER_FILE_LIST_X + AUDIO_CHOOSER_FILE_LIST_WIDTH - INLINE_BUTTON_WIDTH,
+      filter_y + 2,
+      UIControls::Button.new(INLINE_BUTTON_WIDTH, INLINE_BUTTON_HEIGHT, control_container.viewport, _INTL("Clear"))
+    )
+    # Buttons
+    [[:ok, _INTL("OK")], [:cancel, _INTL("Cancel")]].each_with_index do |option, i|
+      btn = UIControls::Button.new(BIG_BUTTON_WIDTH, BIG_BUTTON_HEIGHT, control_container.viewport, option[1])
+      control_container.add_control_at(option[0],
+        control_container.x + control_container.width - BIG_BUTTON_WIDTH - EDGE_BUFFER,
+        control_container.y + control_container.height - BIG_BUTTON_HEIGHT - EDGE_BUFFER - ((BIG_BUTTON_HEIGHT + ELEMENT_SPACING) * (1 - i)),
+        btn
+      )
+    end
+    return control_container
+  end
+
+  def choose_audio_file(folder, selected, blacklist = [], none_option = false)
+    selected ||= ""
+    # Show pop-up window
+    @sprites[:pop_up_background].visible = true   # Semi-transparent black overlay
+    bg_sprite = create_pop_up_window(AUDIO_CHOOSER_WINDOW_WIDTH, AUDIO_CHOOSER_WINDOW_HEIGHT)
+    # Create controls
+    controls = create_audio_chooser_controls
+    controls.visible = true
+    list = controls.get_control(:list)
+    # Get a list of files
+    list = controls.get_control(:list)
+    all_files = get_all_files_in_folder(folder, AUDIO_FILE_TYPES, blacklist)
+    all_files.prepend(["", _INTL("[[None]]")]) if none_option
+    idx = 0
+    all_files.each_with_index do |file, i|
+      next if file[0] != selected
+      idx = i
+      break
+    end
+    # Set control values
+    list.options = all_files
+    list.selected = idx
+    controls.get_control(:filter).value = ""
+    controls.get_control(:play).enabled = (!list.value.nil? && list.value != "")
+    # Interaction loop
+    filter_text = ""
+    ret = nil
+    loop do
+      Graphics.update
+      Input.update
+      controls.update
+      # Check if filter text has changed
+      if controls.get_control(:filter).value != filter_text
+        filter_text = controls.get_control(:filter).value
+        old_val = list.value
+        if filter_text == ""
+          list.options = all_files
+        else
+          files = all_files.filter { |val| val[0].downcase.include?(filter_text.downcase) }
+          list.options = files
+        end
+        list.selected = list.options.index { |val| val && val[0] == old_val } || -1
+      end
+      # Check if other controls have changed
+      if controls.changed?
+        controls.changed_controls.each_pair do |ctrl, value|
+          case ctrl
+          when :ok
+            ret = list.value
+          when :cancel
+            ret = selected
+          when :filter_clear
+            old_val = list.value
+            filter_text = ""
+            controls.get_control(:filter).value = ""
+            list.options = all_files
+            list.selected = list.options.index { |val| val && val[0] == old_val } || -1
+          when :play
+            pbBGMPlay(list.value) if list.value
+          when :stop
+            pbBGMStop
+          end
+          controls.clear_changed
+        end
+        break if ret
+        controls.repaint
+      end
+      # Disable Play button if nothing in the list is selected
+      controls.get_control(:play).enabled = !list.value.nil? && list.value != ""
+      # Cancel with Esc key
+      if !controls.busy? && Input.triggerex?(:ESCAPE)
+        ret = selected
+        break
+      end
+    end
+    # Dispose and return
+    pbBGMStop
+    bg_sprite.dispose
+    controls.visible = false
+    @sprites[:pop_up_background].visible = false
+    return ret
+  end
+
+  #-----------------------------------------------------------------------------
+
   def get_all_maps
     map_infos = pbLoadMapInfos
     map_levels = []

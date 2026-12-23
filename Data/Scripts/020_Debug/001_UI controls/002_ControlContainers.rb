@@ -452,9 +452,10 @@ class UIControls::ViewportedListedContainer < UIControls::ListedContainer
 
   #-----------------------------------------------------------------------------
 
-  def add_labelled_label_with_button(id, label, text, button_text)
+  def add_labelled_label_with_button(id, label, text, button_text, max_width = -1)
     add_label(id, label)
     text_area = control_size(true)
+    text_area[0] = max_width if max_width > 0 && text_area[0] > max_width
     text_area[0] -= INLINE_BUTTON_WIDTH + 2   # Give space for button
     add_control(id, UIControls::Label.new(*text_area, @viewport, text), true)
     add_control(:"#{id}_button",
