@@ -1252,7 +1252,7 @@ module Compiler
           raise _INTL("No trainer data file given in section {1}.", name) + "\n" + FileLineData.linereport
         end
         if !rsection[1]
-          raise _INTL("No trainer data file given in section {1}.", name) + "\n" + FileLineData.linereport
+          raise _INTL("No Pokémon data file given in section {1}.", name) + "\n" + FileLineData.linereport
         end
         rsection[3] = rsection[0]
         rsection[4] = rsection[1]

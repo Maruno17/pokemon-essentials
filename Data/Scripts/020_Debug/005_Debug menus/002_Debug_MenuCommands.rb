@@ -1367,7 +1367,7 @@ MenuHandlers.add(:debug_menu, :position_sprites, {
 })
 
 MenuHandlers.add(:debug_menu, :auto_position_sprites, {
-  "name"        => _INTL("Auto-set pokemon_metrics.txts"),
+  "name"        => _INTL("Auto-set pokemon_metrics.txt"),
   "parent"      => :pbs_editors_menu,
   "description" => _INTL("Automatically reposition all Pokémon sprites in battle. Don't use lightly."),
   "effect"      => proc {
@@ -1507,7 +1507,7 @@ MenuHandlers.add(:debug_menu, :compile_data, {
 MenuHandlers.add(:debug_menu, :create_pbs_files, {
   "name"        => _INTL("Create PBS file(s)"),
   "parent"      => :files_menu,
-  "description" => _INTL("Choose one or all PBS files and create it."),
+  "description" => _INTL("Choose one or all PBS files and create them."),
   "effect"      => proc {
     cmd = 0
     cmds = [
