@@ -163,22 +163,27 @@ Color = Blue
 [ROTOM,1]
 FormName = Heat Rotom
 Types = ELECTRIC,FIRE
+BaseStats = 50,65,107,86,105,107
 #-------------------------------
 [ROTOM,2]
 FormName = Wash Rotom
 Types = ELECTRIC,WATER
+BaseStats = 50,65,107,86,105,107
 #-------------------------------
 [ROTOM,3]
 FormName = Frost Rotom
 Types = ELECTRIC,ICE
+BaseStats = 50,65,107,86,105,107
 #-------------------------------
 [ROTOM,4]
 FormName = Fan Rotom
 Types = ELECTRIC,FLYING
+BaseStats = 50,65,107,86,105,107
 #-------------------------------
 [ROTOM,5]
 FormName = Mow Rotom
 Types = ELECTRIC,GRASS
+BaseStats = 50,65,107,86,105,107
 #-------------------------------
 [GIRATINA,1]
 FormName = Origin Forme

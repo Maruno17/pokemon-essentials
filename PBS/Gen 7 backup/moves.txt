@@ -265,6 +265,7 @@ Category = Status
 Accuracy = 100
 TotalPP = 20
 Target = NearOther
+Priority = 1
 FunctionCode = TargetNextFireMoveDamagesTarget
 Kind = Powder
 Flags = CanProtect,CanMirrorMove
