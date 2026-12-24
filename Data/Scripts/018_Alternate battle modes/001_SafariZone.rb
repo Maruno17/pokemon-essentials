@@ -95,7 +95,7 @@ EventHandlers.add(:on_player_step_taken_can_transfer, :safari_game_counter,
     pbSafariState.steps -= 1
     next if pbSafariState.steps > 0
     pbMessage("\\se[:safari_zone_end]" + _INTL("PA: Ding-dong!") + "\\wtnp[20]\1")
-    pbMessage(_INTL("PA: Your safari game is over!"))
+    pbMessage(_INTL("PA: Your Safari Game is over!"))
     pbSafariState.decision = 1
     pbSafariState.pbGoToStart
     handled[0] = true
