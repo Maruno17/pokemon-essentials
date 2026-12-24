@@ -2377,7 +2377,7 @@ TutorMoves = ACIDSPRAY,BLIZZARD,BODYPRESS,BODYSLAM,BREAKINGSWIPE,BULLDOZE,CHARM,
 Height = 1.7
 Weight = 334.1
 Category = Shell Bunker
-Pokedex = Able to freely control the hardness of its metallic shell. It loathes solitude and is extremely clingy—it will fume and run riot if those dearest to it ever leave its side.
+Pokedex = Able to freely control the hardness of its metallic shell. It loathes solitude and is extremely clingy - it will fume and run riot if those dearest to it ever leave its side.
 Generation = 8
 #-------------------------------
 [PUMPKABOO,1]
@@ -2537,7 +2537,7 @@ HiddenAbilities = SCRAPPY
 Moves = 0,TRIPLEARROWS,1,LEAFSTORM,1,UTURN,1,TACKLE,1,GROWL,1,LEAFAGE,9,PECK,12,SHADOWSNEAK,15,RAZORLEAF,20,SYNTHESIS,25,PLUCK,30,BULKUP,37,SUCKERPUNCH,44,LEAFBLADE,51,FEATHERDANCE,58,BRAVEBIRD
 TutorMoves = AERIALACE,AIRCUTTER,AIRSLASH,AURASPHERE,BATONPASS,BRAVEBIRD,BRICKBREAK,BULKUP,BULLETSEED,CLOSECOMBAT,COACHING,CONFUSERAY,DUALWINGBEAT,ENDURE,ENERGYBALL,FACADE,FALSESWIPE,FEATHERDANCE,FOCUSBLAST,FOCUSPUNCH,FRENZYPLANT,GIGADRAIN,GIGAIMPACT,GRASSKNOT,GRASSPLEDGE,GRASSYGLIDE,GRASSYTERRAIN,HAZE,HELPINGHAND,HYPERBEAM,KNOCKOFF,LEAFSTORM,LIGHTSCREEN,LOWKICK,LOWSWEEP,MAGICALLEAF,NASTYPLOT,NIGHTSHADE,PROTECT,RAINDANCE,REST,REVERSAL,ROCKTOMB,SCARYFACE,SEEDBOMB,SHADOWCLAW,SLEEPTALK,SMACKDOWN,SOLARBEAM,SUBSTITUTE,SUNNYDAY,SWIFT,SWORDSDANCE,TAILWIND,TAKEDOWN,TAUNT,TERABLAST,TRAILBLAZE,UPPERHAND,UTURN
 Weight = 37.0
-Pokedex = Decidueye's feathers insulates the Pokémon against extreme cold. This is firm proof that evolution can be influenced by environment.
+Pokedex = Decidueye's feathers insulate the Pokémon against extreme cold. This is firm proof that evolution can be influenced by environment.
 Generation = 8
 #-------------------------------
 [CRABOMINABLE,1]
@@ -2846,7 +2846,7 @@ BaseExp = 350
 Height = 1.3
 Weight = 248.1
 Color = Red
-Pokedex = A mechanism to remove Magerna's limitations has lain secretly with Magerna for 500 years. This mechanism is triggered by a Mega Stone.
+Pokedex = A mechanism to remove Magearna's limitations has lain secretly with Magearna for 500 years. This mechanism is triggered by a Mega Stone.
 Generation = 9
 #-------------------------------
 [ZERAORA,1]
@@ -3116,7 +3116,7 @@ FormName = Rapid Strike Style
 Types = FIGHTING,WATER
 Moves = 0,SURGINGSTRIKES,1,AQUAJET,1,ROCKSMASH,1,LEER,1,ENDURE,1,FOCUSENERGY,12,AERIALACE,16,SCARYFACE,20,HEADBUTT,24,BRICKBREAK,28,DETECT,32,BULKUP,36,IRONHEAD,40,DYNAMICPUNCH,44,COUNTER,48,CLOSECOMBAT,52,FOCUSPUNCH
 TutorMoves = ACROBATICS,AERIALACE,ATTRACT,AURASPHERE,BODYPRESS,BODYSLAM,BRICKBREAK,BRINE,BULKUP,CAPTIVATE,CHILLINGWATER,CLOSECOMBAT,COACHING,CONFIDE,DIG,DIVE,DOUBLEEDGE,DOUBLETEAM,DRAINPUNCH,ENDURE,FACADE,FALSESWIPE,FIREPUNCH,FLING,FOCUSBLAST,FOCUSENERGY,FOCUSPUNCH,FRUSTRATION,GIGAIMPACT,HELPINGHAND,HIDDENPOWER,ICEPUNCH,ICESPINNER,IRONDEFENSE,IRONHEAD,LIQUIDATION,LOWKICK,LOWSWEEP,MEGAKICK,MEGAPUNCH,METALCLAW,MIMIC,NATURALGIFT,POISONJAB,PROTECT,RAINDANCE,REST,RETALIATE,RETURN,REVENGE,REVERSAL,ROCKSLIDE,ROCKTOMB,ROUND,SCARYFACE,SECRETPOWER,SLEEPTALK,SNORE,STONEEDGE,SUBSTITUTE,SUPERPOWER,SWAGGER,SWIFT,SWORDSDANCE,TAKEDOWN,TAUNT,TERABLAST,THUNDERPUNCH,TRAILBLAZE,UTURN,WATERFALL,WHIRLPOOL,WORKUP,ZENHEADBUTT
-Pokedex = It's believed that this Pokémon modeled its fighting style on the flow of a river—sometimes rapid, sometimes calm.
+Pokedex = It's believed that this Pokémon modeled its fighting style on the flow of a river - sometimes rapid, sometimes calm.
 #-------------------------------
 [CALYREX,1]
 FormName = Ice Rider
@@ -3170,7 +3170,7 @@ Pokedex = It can afflict a target with terrifying illusions that are under its c
 Flags = DefaultForm_3,InheritFormWithEverStone
 #-------------------------------
 [ENAMORUS,1]
-FormName = Therian Form
+FormName = Therian Forme
 BaseStats = 74,115,110,46,135,100
 Abilities = OVERCOAT
 HiddenAbilities = OVERCOAT
@@ -3283,7 +3283,7 @@ HiddenAbilities = SPECIALORDER
 Height = 0.6
 Weight = 24.0
 Color = Yellow
-Pokedex = Using the energy of Mega Evolution, it creates a dish to ride upon, allowing it to move with total freedom-even through the air.
+Pokedex = Using the energy of Mega Evolution, it creates a dish to ride upon, allowing it to move with total freedom - even through the air.
 #-------------------------------
 [DUDUNSPARCE,1]
 FormName = Three-Segment Form
