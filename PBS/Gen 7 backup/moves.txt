@@ -302,7 +302,7 @@ Accuracy = 0
 TotalPP = 10
 Target = NearOther
 FunctionCode = TrapTargetInBattle
-Flags = CanMirrorMove
+Flags = CanProtect,CanMirrorMove
 Description = The user ensnares the target with thin, gooey silk so it can't flee from battle or switch out.
 #-------------------------------
 [STICKYWEB]
