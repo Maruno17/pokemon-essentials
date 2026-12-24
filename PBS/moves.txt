@@ -6988,7 +6988,7 @@ Description = This attack makes use of nature's power. Its effects vary dependin
 Name = Noble Roar
 Type = NORMAL
 Category = Status
-Accuracy = 0
+Accuracy = 100
 TotalPP = 30
 Target = NearOther
 FunctionCode = LowerTargetAtkSpAtk1
@@ -9615,7 +9615,7 @@ Accuracy = 100
 TotalPP = 15
 Target = NearOther
 FunctionCode = IncreasePowerInSun
-Flags = CanProtect,CanMirrorMove
+Flags = CanProtect,CanMirrorMove,ThawsUser
 Description = The user blasts the target with boiling-hot water. This move's power is not lowered in harsh sunlight but rather boosted by 50%.
 #-------------------------------
 [SCALD]
