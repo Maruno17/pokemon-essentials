@@ -2288,7 +2288,7 @@ Category = Physical
 Power = 120
 Accuracy = 100
 TotalPP = 5
-Target = NearOther
+Target = Other
 FunctionCode = LowerUserDefSpDef1
 Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user attacks the target by dropping out of the sky at high speed. This also lowers the user's Defense and Sp. Def stats.
@@ -5964,7 +5964,7 @@ Accuracy = 100
 TotalPP = 20
 Target = AllNearFoes
 FunctionCode = LowerPoisonedTargetAtkSpAtkSpd1
-Flags = CanProtect
+Flags = CanProtect,CanMirrorMove
 Description = Opposing Pokémon are drenched in an odd poisonous liquid. This lowers the Attack, Sp. Atk and Speed stats of all poisoned targets.
 #-------------------------------
 [PSYCHOBOOST]

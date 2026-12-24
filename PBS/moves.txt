@@ -2659,7 +2659,6 @@ Accuracy = 0
 TotalPP = 10
 Target = AllAllies
 FunctionCode = RaiseAlliesAtkDef1
-Flags = CanMirrorMove
 Description = The user properly coaches its ally Pokémon, raising their Attack and Defense stats.
 #-------------------------------
 [DETECT]
@@ -3288,7 +3287,7 @@ Category = Physical
 Power = 120
 Accuracy = 100
 TotalPP = 5
-Target = NearOther
+Target = Other
 FunctionCode = LowerUserDefSpDef1
 Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user attacks the target by dropping out of the sky at high speed. This also lowers the user's Defense and Sp. Def stats.
@@ -7848,7 +7847,7 @@ Accuracy = 0
 TotalPP = 20
 Target = NearOther
 FunctionCode = CureTargetStatusHealUserHalfOfTotalHP
-Flags = CanProtect,CanMirrorMove
+Flags = CanProtect
 Description = The user cures the target's status condition. If the move succeeds, it also restores the user's own HP.
 #-------------------------------
 [TOXIC]
@@ -7891,7 +7890,7 @@ Accuracy = 100
 TotalPP = 20
 Target = AllNearFoes
 FunctionCode = LowerPoisonedTargetAtkSpAtkSpd1
-Flags = CanProtect
+Flags = CanProtect,CanMirrorMove
 Description = Opposing Pokémon are drenched in an odd poisonous liquid. This lowers the Attack, Sp. Atk and Speed stats of all poisoned targets.
 #-------------------------------
 [PRISMATICLASER]
@@ -9226,7 +9225,7 @@ TotalPP = 5
 Target = NearOther
 FunctionCode = HitTwoTimesFlinchTarget
 Kind = Punching
-Flags = Contact,CanProtect,CannotMetronome
+Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 EffectChance = 30
 Description = The user uses the hex nut in its chest as an axis to spin, striking the target twice in a row. This may also make the target flinch.
 #-------------------------------
