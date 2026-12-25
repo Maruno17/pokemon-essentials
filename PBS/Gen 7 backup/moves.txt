@@ -265,6 +265,7 @@ Category = Status
 Accuracy = 100
 TotalPP = 20
 Target = NearOther
+Priority = 1
 FunctionCode = TargetNextFireMoveDamagesTarget
 Kind = Powder
 Flags = CanProtect,CanMirrorMove
@@ -301,7 +302,7 @@ Accuracy = 0
 TotalPP = 10
 Target = NearOther
 FunctionCode = TrapTargetInBattle
-Flags = CanMirrorMove
+Flags = CanProtect,CanMirrorMove
 Description = The user ensnares the target with thin, gooey silk so it can't flee from battle or switch out.
 #-------------------------------
 [STICKYWEB]
@@ -2524,7 +2525,7 @@ Category = Physical
 Power = 120
 Accuracy = 100
 TotalPP = 5
-Target = NearOther
+Target = Other
 FunctionCode = LowerUserDefSpDef1
 Flags = Contact,CanProtect,CanMirrorMove,CannotMetronome
 Description = The user attacks the target by dropping out of the sky at high speed. This also lowers the user's Defense and Sp. Def stats.
@@ -5700,7 +5701,7 @@ Description = This attack makes use of nature's power. Its effects vary dependin
 Name = Noble Roar
 Type = NORMAL
 Category = Status
-Accuracy = 0
+Accuracy = 100
 TotalPP = 30
 Target = NearOther
 FunctionCode = LowerTargetAtkSpAtk1
@@ -6417,7 +6418,7 @@ Accuracy = 0
 TotalPP = 20
 Target = NearOther
 FunctionCode = CureTargetStatusHealUserHalfOfTotalHP
-Flags = CanProtect,CanMirrorMove
+Flags = CanProtect
 Description = The user cures the target's status condition. If the move succeeds, it also restores the user's own HP.
 #-------------------------------
 [TOXIC]
@@ -6460,7 +6461,7 @@ Accuracy = 100
 TotalPP = 20
 Target = AllNearFoes
 FunctionCode = LowerPoisonedTargetAtkSpAtkSpd1
-Flags = CanProtect
+Flags = CanProtect,CanMirrorMove
 Description = Opposing Pokémon are drenched in an odd poisonous liquid. This lowers the Attack, Sp. Atk and Speed stats of all poisoned targets.
 #-------------------------------
 [PRISMATICLASER]
@@ -7482,7 +7483,7 @@ TotalPP = 5
 Target = NearOther
 FunctionCode = HitTwoTimesFlinchTarget
 Kind = Punching
-Flags = Contact,CanProtect,TramplesMinimize,CannotMetronome
+Flags = Contact,CanProtect,CanMirrorMove,TramplesMinimize,CannotMetronome
 EffectChance = 30
 Description = The user uses the hex nut in its chest as an axis to spin, striking the target twice in a row. This may also make the target flinch.
 #-------------------------------
