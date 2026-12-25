@@ -328,7 +328,7 @@ module Compiler
       # has a non-screen focus
       if particle[:tiled_graphic] && ((particle[:emitter_type] || :none) != :none ||
          !GameData::Animation::FOCUS_TYPES_OF_SCREEN.include?(particle[:focus]))
-        raise _INTL("Particle \"{1}\" can't can't set \"TiledGraphic\" if it is an emitter or has a non-screen focus.",
+        raise _INTL("Particle \"{1}\" can't set \"TiledGraphic\" if it is an emitter or has a non-screen focus.",
                     particle[:name]) + "\n" + FileLineData.linereport
       end
       # Ensure that a particle with a user's/target's graphic doesn't have any

@@ -188,7 +188,7 @@ class Spriteset_Map
       @shadows.push([ev] + params) if params
     end
     if warn == true
-      p "Warning : At least one event on this map uses the obsolete way to add shadows"
+      p "Warning: At least one event on this map uses the obsolete way to add shadows"
     end
     shadow_initialize(map)
     @character_sprites.each do |sprite|

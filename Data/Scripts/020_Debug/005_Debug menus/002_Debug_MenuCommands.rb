@@ -85,7 +85,7 @@ MenuHandlers.add(:debug_menu, :safari_zone_and_bug_contest, {
             params = ChooseNumberParams.new
             params.setRange(0, 99_999)
             params.setDefaultValue(safari.steps)
-            safari.steps = pbMessageChooseNumber(_INTL("Set the steps remaining in this Safari game."), params)
+            safari.steps = pbMessageChooseNumber(_INTL("Set the steps remaining in this Safari Game."), params)
           end
         when 1   # Safari Balls
           params = ChooseNumberParams.new
@@ -1103,7 +1103,7 @@ MenuHandlers.add(:debug_menu, :edit_phone_contacts, {
       sec = time % 60
       cmds.push(_INTL("Time until next call: {1}m {2}s", min, sec))
       cmds.push(((Phone.rematches_enabled) ? "[Y]" : "[  ]") + " " + _INTL("Rematches possible"))
-      cmds.push(_INTL("Maximum rematch version : {1}", Phone.rematch_variant))
+      cmds.push(_INTL("Maximum rematch version: {1}", Phone.rematch_variant))
       if $PokemonGlobal.phone.contacts.length > 0
         cmds.push(_INTL("Make all contacts ready for a rematch"))
         cmds.push(_INTL("Edit individual contacts: {1}", $PokemonGlobal.phone.contacts.length))
@@ -1367,7 +1367,7 @@ MenuHandlers.add(:debug_menu, :position_sprites, {
 })
 
 MenuHandlers.add(:debug_menu, :auto_position_sprites, {
-  "name"        => _INTL("Auto-set pokemon_metrics.txts"),
+  "name"        => _INTL("Auto-set pokemon_metrics.txt"),
   "parent"      => :pbs_editors_menu,
   "description" => _INTL("Automatically reposition all Pokémon sprites in battle. Don't use lightly."),
   "effect"      => proc {
@@ -1507,7 +1507,7 @@ MenuHandlers.add(:debug_menu, :compile_data, {
 MenuHandlers.add(:debug_menu, :create_pbs_files, {
   "name"        => _INTL("Create PBS file(s)"),
   "parent"      => :files_menu,
-  "description" => _INTL("Choose one or all PBS files and create it."),
+  "description" => _INTL("Choose one or all PBS files and create them."),
   "effect"      => proc {
     cmd = 0
     cmds = [

@@ -31,7 +31,7 @@ class ButtonEventScene < EventScene
     addImageForScreen(3, 48, 96, "Graphics/UI/Controls help/help_quick")
     addImageForScreen(3, 42, 252, "Graphics/UI/Controls help/help_f8")
     addLabelForScreen(3, 128, 68, 352, _INTL("Used to open the Ready Menu. Also used to move up and down quickly in some menus, or between tabs in some cases. (Default: PgUp/PgDn)"))
-    addLabelForScreen(3, 128, 228, 352, _INTL("Use to take a screenshot. It goes into the \"Screenshots\" folder in the game's folder."))
+    addLabelForScreen(3, 128, 228, 352, _INTL("Used to take a screenshot. It goes into the \"Screenshots\" folder in the game's folder."))
 
     set_up_screen(@current_screen, true)
     # NOTE: I don't know why the fade duration needs to be halved for this.
