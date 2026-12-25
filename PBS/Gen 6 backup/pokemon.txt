@@ -3148,7 +3148,7 @@ Color = Red
 Shape = Finned
 Habitat = WatersEdge
 Category = Goldfish
-Pokedex = It punches holes in boulders on stream- beds. This is a clever innovation that prevents its eggs from being attacked or washed away by the current.
+Pokedex = It punches holes in boulders on streambeds. This is a clever innovation that prevents its eggs from being attacked or washed away by the current.
 Generation = 1
 WildItemUncommon = MYSTICWATER
 #-------------------------------
@@ -5912,7 +5912,7 @@ Color = Red
 Shape = Multiped
 Habitat = Sea
 Category = Jet
-Pokedex = It ensnares its foe with its suction- cupped tentacles before delivering the finishing blow. If the foe turns out to be too strong, it spews ink to escape.
+Pokedex = It ensnares its foe with its suction-cupped tentacles before delivering the finishing blow. If the foe turns out to be too strong, it spews ink to escape.
 Generation = 2
 #-------------------------------
 [DELIBIRD]
@@ -6969,7 +6969,7 @@ Color = White
 Shape = Quadruped
 Habitat = Grassland
 Category = Rushing
-Pokedex = It is exceedingly fast if it only has to run in a straight line. When it spots pond- dwelling prey underwater, it quickly leaps in and catches it with its sharp claws.
+Pokedex = It is exceedingly fast if it only has to run in a straight line. When it spots pond-dwelling prey underwater, it quickly leaps in and catches it with its sharp claws.
 Generation = 3
 WildItemCommon = POTION
 WildItemUncommon = MAXREVIVE
@@ -8140,7 +8140,7 @@ Color = Red
 Shape = Bipedal
 Habitat = Mountain
 Category = Meditate
-Pokedex = Through crushingly harsh yoga training, it gained the power to foretell its foe's actions. It battles with elegant, dance- like movement.
+Pokedex = Through crushingly harsh yoga training, it gained the power to foretell its foe's actions. It battles with elegant, dance-like movement.
 Generation = 3
 #-------------------------------
 [ELECTRIKE]
@@ -13507,7 +13507,7 @@ Weight = 23.3
 Color = Pink
 Shape = Quadruped
 Category = Dream Eater
-Pokedex = It eats the dreams of people and Pokémon. When it eats a pleasant dreams, it expels pink-colored mist.
+Pokedex = It eats the dreams of people and Pokémon. When it eats a pleasant dream, it expels pink-colored mist.
 Generation = 5
 Evolution = MUSHARNA,Item,MOONSTONE
 #-------------------------------
@@ -13863,7 +13863,7 @@ Weight = 31.0
 Color = Pink
 Shape = BipedalTail
 Category = Hearing
-Pokedex = Its auditory sense is astounding. It has a radar-like ability to understand its surrounding through slight sounds.
+Pokedex = Its auditory sense is astounding. It has a radar-like ability to understand its surroundings through slight sounds.
 Generation = 5
 WildItemCommon = ORANBERRY
 WildItemUncommon = SITRUSBERRY
@@ -14168,7 +14168,7 @@ Weight = 5.3
 Color = Red
 Shape = Insectoid
 Category = Centipede
-Pokedex = It discovers what is going on around it by using the feelers on its head and tail. It is brutally aggresive.
+Pokedex = It discovers what is going on around it by using the feelers on its head and tail. It is brutally aggressive.
 Generation = 5
 WildItemUncommon = POISONBARB
 Evolution = WHIRLIPEDE,Level,22
@@ -14803,7 +14803,7 @@ Weight = 31.0
 Color = Green
 Shape = Bipedal
 Category = Trash Bag
-Pokedex = The combination of garbage bags and industrial waste caused the chemical reaction that crated this Pokémon.
+Pokedex = The combination of garbage bags and industrial waste caused the chemical reaction that created this Pokémon.
 Generation = 5
 WildItemUncommon = BLACKSLUDGE
 Evolution = GARBODOR,Level,36
@@ -16131,7 +16131,7 @@ Weight = 139.0
 Color = Red
 Shape = BipedalTail
 Category = Cave
-Pokedex = It races through narrow caves, using its sharp claws to catch prey. Then skin on its face is harder than a rock.
+Pokedex = It races through narrow caves, using its sharp claws to catch prey. The skin on its face is harder than a rock.
 Generation = 5
 WildItemUncommon = DRAGONFANG
 #-------------------------------
@@ -16258,7 +16258,7 @@ Weight = 94.5
 Color = Brown
 Shape = Quadruped
 Category = Bash Buffalo
-Pokedex = They charge wildly and headbutt everything. They headbutts have enough destructive force to derail a train.
+Pokedex = They charge wildly and headbutt everything. Their headbutts have enough destructive force to derail a train.
 Generation = 5
 #-------------------------------
 [RUFFLET]

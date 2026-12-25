@@ -520,7 +520,7 @@ Description = The Pokémon's Attack and Sp. Atk stats are halved if its HP is at
 #-------------------------------
 [CURSEDBODY]
 Name = Cursed Body
-Description = WHen the Pokémon is hit by a damaging move, it may disable that move.
+Description = When the Pokémon is hit by a damaging move, it may disable that move.
 #-------------------------------
 [HEALER]
 Name = Healer
@@ -1189,7 +1189,7 @@ Description = The Pokémon prevents foes from using priority moves against it or
 #-------------------------------
 [EARTHEATER]
 Name = Earth Eater
-Description = Being hit by a Ground-type move will restores the Pokémon's HP instead.
+Description = Being hit by a Ground-type move will restore the Pokémon's HP instead.
 #-------------------------------
 [MYCELIUMMIGHT]
 Name = Mycelium Might

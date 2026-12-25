@@ -962,7 +962,7 @@ Price = 500
 FieldUse = OnPokemon
 BattleUse = OnPokemon
 FlingPower = 30
-Description = A bottle of highly nutritious milk. It can be used to restores 100 HP to a Pokémon.
+Description = A bottle of highly nutritious milk. It can be used to restore 100 HP to a Pokémon.
 #-------------------------------
 [ENERGYPOWDER]
 Name = Energy Powder
@@ -2327,7 +2327,7 @@ Pocket = HeldItems
 Price = 200
 BPPrice = 24
 FlingPower = 30
-Description = If the holder is a Poison type, this sludge will gradually restores its HP. It damages any other type.
+Description = If the holder is a Poison type, this sludge will gradually restore its HP. It damages any other type.
 #-------------------------------
 [LEFTOVERS]
 Name = Leftovers
@@ -2667,7 +2667,7 @@ PortionNamePlural = jars of Luck Incense
 Pocket = HeldItems
 Price = 9600
 FlingPower = 10
-Description = It doubles any prize prize money received as long as the holder joins the battle at least once.
+Description = It doubles any prize money received as long as the holder joins the battle at least once.
 #-------------------------------
 [PUREINCENSE]
 Name = Pure Incense
@@ -3190,7 +3190,7 @@ NamePlural = Sticks
 Pocket = HeldItems
 Price = 200
 FlingPower = 60
-Description = An item to be held by Farfetch'd. This  very long and stiff stalk of leek boosts the critical-hit ratio of its moves.
+Description = An item to be held by Farfetch'd. This very long and stiff stalk of leek boosts the critical-hit ratio of its moves.
 #-------------------------------
 [SOULDEW]
 Name = Soul Dew
@@ -4176,7 +4176,7 @@ Price = 3000
 BPPrice = 6
 FieldUse = TM
 Move = LOWSWEEP
-Description = The user makes a swift attacks on the target's legs. This also lowers the target's Speed stat.
+Description = The user makes a swift attack on the target's legs. This also lowers the target's Speed stat.
 #-------------------------------
 [TM48]
 Name = TM48
