@@ -459,7 +459,7 @@ module UI
         Input.update
         update_visuals
         if @sprites[:speech_box].busy?
-          if Input.trigger?(Input::USE)
+          if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
             pbPlayDecisionSE if @sprites[:speech_box].pausing?
             @sprites[:speech_box].resume
           end
@@ -491,7 +491,12 @@ module UI
           update_visuals
           cmd_window.visible = true if !@sprites[:speech_box].busy?
           cmd_window.update
-          if !@sprites[:speech_box].busy?
+          if @sprites[:speech_box].busy?
+            if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
+              pbPlayDecisionSE if @sprites[:speech_box].pausing?
+              @sprites[:speech_box].resume
+            end
+          else
             if Input.trigger?(Input::BACK)
               pbPlayCancelSE
               ret = false
@@ -525,7 +530,12 @@ module UI
           update_visuals
           cmd_window.visible = true if !@sprites[:speech_box].busy?
           cmd_window.update
-          if !@sprites[:speech_box].busy?
+          if @sprites[:speech_box].busy?
+            if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
+              pbPlayDecisionSE if @sprites[:speech_box].pausing?
+              @sprites[:speech_box].resume
+            end
+          else
             if Input.trigger?(Input::BACK)
               pbPlayCancelSE
               ret = false
@@ -578,7 +588,12 @@ module UI
           update_visuals
           cmd_window.visible = true if !@sprites[:speech_box].busy?
           cmd_window.update
-          if !@sprites[:speech_box].busy?
+          if @sprites[:speech_box].busy?
+            if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
+              pbPlayDecisionSE if @sprites[:speech_box].pausing?
+              @sprites[:speech_box].resume
+            end
+          else
             if Input.trigger?(Input::BACK)
               pbPlayCancelSE
               ret = -1
@@ -651,7 +666,7 @@ module UI
         Input.update
         update_visuals
         if @sprites[:speech_box].busy?
-          if Input.trigger?(Input::USE)
+          if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
             pbPlayDecisionSE if @sprites[:speech_box].pausing?
             @sprites[:speech_box].resume
           end

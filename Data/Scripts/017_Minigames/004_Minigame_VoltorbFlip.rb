@@ -468,7 +468,7 @@ class VoltorbFlip
               end
               # Update level text
               @sprites["level"].bitmap.clear
-              pbDrawShadowText(@sprites["level"].bitmap, 8, 154, 118, 28, "Level " + @level.to_s,
+              pbDrawShadowText(@sprites["level"].bitmap, 8, 154, 118, 28, _INTL("Level {1}", @level.to_s),
                                Color.new(60, 60, 60), Color.new(150, 190, 170), 1)
               @points = 0
               pbUpdateCoins
@@ -554,7 +554,7 @@ class VoltorbFlip
     elsif Input.trigger?(Input::BACK)
       @sprites["curtain"].opacity = 100
       if @points == 0
-        if pbConfirmMessage("You haven't found any Coins! Are you sure you want to quit?")
+        if pbConfirmMessage(_INTL("You haven't found any Coins! Are you sure you want to quit?"))
           @sprites["curtain"].opacity = 0
           pbShowAndDispose
           @quit = true
