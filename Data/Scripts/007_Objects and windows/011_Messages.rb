@@ -104,7 +104,8 @@ class ChooseNumberParams
   end
 
   def initialNumber
-    return @initialNumber.clamp(self.minNumber, self.maxNumber)
+    ret = (@initialNumber.is_a?(Numeric)) ? @initialNumber.to_i : 0   # Game Variables can contain other things
+    return ret.clamp(self.minNumber, self.maxNumber)
   end
 
   def cancelNumber
@@ -407,7 +408,7 @@ def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc 
   text += "\\wt[0]" if command_proc && text[/\\[1!]/] && text[-1] != "\1"
   # Text replacement
   pbMessageDisplay_ReplaceMessageText(msg_window, text)
-  # Get default windowskin/text color/number of lines (also replaces some text)
+  # Get default text color/number of lines (also replaces some text)
   pbMessageDisplay_SetDefaultProperties(msg_window, text, control_params)
   text = control_params[:color_tag] + text   # Prepend the default text color to text
   # Extract controls from text
@@ -494,9 +495,38 @@ def pbMessageDisplay_ReplaceMessageText(msg_window, text)
   pbMessageDisplay_ReplaceMessageTextShorthands(msg_window, text)
   text.gsub!(/\\1/, "\1")
   text.gsub!(/\\n/i, "\n")
+  # Commas in \pn and \pm don't separate choices in \ch
+  if $player
+    text.gsub!(/\\ch\[(\\\w*\[[^\]]*\]|[^\]])*\]/i) do |choices|
+      choices.gsub!(/\\pn/i) { $player.name.gsub(",", "\6") }
+      choices.gsub!(/\\pm/i) { pbGetGoldString.gsub(",", "\6") }
+      next choices
+    end
+  end
   pbMessageDisplay_ReplaceMessageTextPlaceholders(msg_window, text)
+  # Get windowskin to use for the message
+  if msg_window.is_a?(Window_AdvancedTextPokemon)
+    text.gsub!(/\\w\[([^\]]*)\]/i) do
+      w = $1.to_s
+      if w == ""
+        msg_window.windowskin = nil
+      else
+        msg_window.setSkin("Graphics/Windowskins/#{w}", false)
+      end
+      next ""
+    end
+    isDarkSkin = isDarkWindowskin(msg_window.windowskin)
+    # Text is always light if the message box is hidden
+    isDarkSkin = true if pbGetMessageOptions(msg_window)[1] == 1
+  end
   # Male/female text colors
   pbMessageDisplay_ReplaceMessageTextGenderColorPlaceholders(msg_window, text)
+  # Leave colors in \ch for the choice box, which has its own windowskin
+  text.gsub!(/\\ch\[(\\c?\[[0-9a-f]+\]|[^\]])*\]/i) do |choices|
+    choices.gsub!(/\\c\[([0-9]+)\]/i) { "\7c(" + $1 + ")" }
+    choices.gsub!(/\\([br])/i) { "\7" + $1 }
+    next choices
+  end
   if isDarkSkin
     male_text_tag = shadowc3tag(MessageConfig::LIGHT_MALE_TEXT_MAIN_COLOR, MessageConfig::LIGHT_MALE_TEXT_SHADOW_COLOR)
     female_text_tag = shadowc3tag(MessageConfig::LIGHT_FEMALE_TEXT_MAIN_COLOR, MessageConfig::LIGHT_FEMALE_TEXT_SHADOW_COLOR)
@@ -514,7 +544,8 @@ def pbMessageDisplay_ReplaceMessageText(msg_window, text)
   end
   # Dark version of icon
   if isDarkSkin
-    text.gsub!(/<icon=([^>\n\r]+)>/i) do
+    text.gsub!(/\\ch\[[^\]]*\]|<icon=([^>\n\r]+)>/i) do
+      next $~[0] if !$1   # Leave icons in \ch for the choice box
       filename = $1
       next "<icon=" + filename + "_dark>" if pbResolveBitmap("Graphics/Icons/" + filename + "_dark")
       next "<icon=" + filename + ">"
@@ -552,16 +583,6 @@ end
 # NOTE: Controls mentioned in here shouldn't be in the constants below as they
 #       are removed here before the constants are used.
 def pbMessageDisplay_SetDefaultProperties(msg_window, text, control_params)
-  # Get windowskin to use for the message
-  text.gsub!(/\\w\[([^\]]*)\]/i) do
-    w = $1.to_s
-    if w == ""
-      msg_window.windowskin = nil
-    else
-      msg_window.setSkin("Graphics/Windowskins/#{w}", false)
-    end
-    next ""
-  end
   # Get default text color based on the windowskin
   if pbGetMessageOptions(msg_window)[1] == 1   # Message box is hidden
     main_color, shadow_color = get_text_colors_for_windowskin(msg_window.windowskin, 0, true)
@@ -689,12 +710,18 @@ def pbMessageDisplay_SetUpControls(text, controls, control_params, extra_sprites
         controls[i] = nil
       end
     when "ch"
-      cmds = param.clone
+      text.sub!(/\001\z/, "")   # fix: '$' can match end of line as well
+      # Commas in text formatting tags don't separate choices
+      cmds = param.gsub(text_format_regexp) { |tag| tag.gsub(",", "\6") }
       control_params[:choice_variable] = pbCsvPosInt!(cmds)
       control_params[:choice_if_cancel] = pbCsvField!(cmds).to_i
       control_params[:choices] = []
       while cmds.length > 0
-        control_params[:choices].push(pbCsvField!(cmds))
+        choice = pbCsvField!(cmds).gsub("\6", ",")
+        # Restore colors
+        choice.gsub!(/\007c\(([0-9]+)\)/i) { "\\c[" + $1 + "]" }
+        choice.gsub!(/\007/, "\\")
+        control_params[:choices].push(choice)
       end
     when "wtnp", "^"
       text.sub!(/\001\z/, "")   # fix: '$' can match end of line as well

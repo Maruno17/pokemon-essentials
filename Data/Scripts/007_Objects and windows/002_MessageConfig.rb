@@ -386,7 +386,7 @@ def get_text_colors_for_windowskin(windowskin, color, isDarkSkin)
     return MessageConfig::DARK_TEXT_MAIN_COLOR, MessageConfig::DARK_TEXT_SHADOW_COLOR
   end
   # Special colour as listed above
-  if isDarkSkin && color != 12   # Dark background, light text
+  if isDarkSkin && ![8, 12].include?(color)   # Dark background, light text
     if textcolors[2 * (color - 1)].is_a?(Color)
       return textcolors[(2 * (color - 1)) + 1], textcolors[2 * (color - 1)]
     end

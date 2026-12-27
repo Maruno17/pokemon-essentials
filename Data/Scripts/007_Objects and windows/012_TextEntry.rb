@@ -186,7 +186,7 @@ class Window_TextEntry < SpriteWindow_Base
     end
     x += 4
     width = self.width - self.borderX
-    cursorcolor = Color.new(16, 24, 32)
+    cursorcolor = (isDarkWindowskin(self.windowskin)) ? @baseColor : Color.new(16, 24, 32)
     textscan = self.text.scan(/./m)
     scanlength = textscan.length
     @helper.cursor = scanlength if @helper.cursor > scanlength
@@ -196,7 +196,7 @@ class Window_TextEntry < SpriteWindow_Base
     while startpos > 0
       c = (@helper.passwordChar == "") ? textscan[startpos - 1] : @helper.passwordChar
       fromcursor += bitmap.text_size(c).width
-      break if fromcursor > width - 4
+      break if fromcursor > width - 6   # Leave room for the cursor
       startpos -= 1
     end
     (startpos...scanlength).each do |i|
@@ -222,6 +222,8 @@ end
 #
 #===============================================================================
 class Window_TextEntry_Keyboard < Window_TextEntry
+  attr_writer :ignored_characters
+
   def update
     cursor_to_show = ((System.uptime - @cursor_timer_start) / 0.35).to_i.even?
     if cursor_to_show != @cursor_shown
@@ -252,7 +254,7 @@ class Window_TextEntry_Keyboard < Window_TextEntry
     elsif Input.triggerex?(:RETURN) || Input.triggerex?(:ESCAPE)
       return
     end
-    Input.gets.each_char { |c| insert(c) }
+    Input.gets.each_char { |c| insert(c) if !@ignored_characters&.include?(c) }
   end
 end
 
