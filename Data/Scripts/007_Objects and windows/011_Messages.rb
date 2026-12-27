@@ -391,6 +391,7 @@ end
 def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc = nil)
   return if !msg_window
   old_letter_by_letter = msg_window.letterbyletter
+  old_text_speed = msg_window.textspeed
   msg_window.letterbyletter = letter_by_letter
   controls = []   # Contains [control name, parameter || "", text length to trigger at]
   control_params = {
@@ -400,7 +401,9 @@ def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc 
     :auto_resume        => false
   }
   extra_sprites = {}   # For other windows and sprites
-  text = message.clone
+  text = message.dup
+  # Wait for input at a pause at the end of the text before running command_proc
+  text += "\\wt[0]" if command_proc && text[/\\[1!]/] && text[-1] != "\1"
   # Text replacement
   pbMessageDisplay_ReplaceMessageText(msg_window, text)
   # Get default windowskin/text color/number of lines (also replaces some text)
@@ -468,6 +471,7 @@ def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc 
   ### Message has finished displaying
   Input.update   # Must call Input.update again to avoid extra triggers
   msg_window.letterbyletter = old_letter_by_letter
+  msg_window.textspeed = old_text_speed
   # If message included choices using \ch, choose one now
   pbMessageDisplay_AfterMessageAppeared(msg_window, control_params, extra_sprites)
   # If message came with code to run afterwards, run it now (it can return a
@@ -483,9 +487,9 @@ end
 
 def pbMessageDisplay_ReplaceMessageText(msg_window, text)
   isDarkSkin = msg_window && isDarkWindowskin(msg_window&.windowskin)
-  pbMessageDisplay_ReplaceMessageTextShorthands(msg_window, text)
   # Escaped characters
-  text.gsub!(/\\\\/, "\5")
+  text.gsub!(/\\\\/, "\5")   # Turned back into "\" by def fmtReplaceEscapes
+  pbMessageDisplay_ReplaceMessageTextShorthands(msg_window, text)
   text.gsub!(/\\1/, "\1")
   text.gsub!(/\\n/i, "\n")
   pbMessageDisplay_ReplaceMessageTextPlaceholders(msg_window, text)
@@ -614,9 +618,8 @@ def pbMessageDisplay_ExtractControls(text, controls)
     text = $~.post_match
   end
   textchunks.push(text)
-  textchunks.each { |chunk| chunk.gsub!(/\005/, "\\") }
-  # For certain controls (ones that pause and auto-resume), append display-
-  # halting text to the text chunk just before them
+  # For certain controls, append display-halting text to the text chunk just
+  # before them
   pbMessageDisplay_AddHaltingText(textchunks, controls)
   # For all controls, determine when they trigger in terms of characters
   # displayed and store that number in controls[i][2]
@@ -631,14 +634,44 @@ def pbMessageDisplay_ExtractControls(text, controls)
 end
 
 def pbMessageDisplay_AddHaltingText(textchunks, controls)
+  last_pause = -1
   controls.length.times do |i|
-    control = controls[i][0]
-    case control
+    text_before = toUnformattedText(textchunks[0..i].join)
+    text_after = toUnformattedText(textchunks[(i + 1)..-1].join)
+    case controls[i][0]
     when "wt", "wtnp", ".", "|"
+      textchunks[i] += "\2" if text_before.strip == ""   # Can't pause at the very first character
       textchunks[i] += "\2"   # Pause and auto-resume
     when "!"
+      textchunks[i] += "\2" if text_before.strip == ""   # Can't pause at the very first character
       textchunks[i] += "\1"   # Pause and wait for input
+      last_pause = i
+    when "^"
+      textchunks[i] += "\2" if text_before[-1] == " "   # Spaces at the end of the text aren't shown
+    when "op", "cl"
+      # These have no effect when they are reached
+    else
+      # Trigger this after any pause or line break before it, and before showing
+      # any text after it (don't do this if it would add an empty line)
+      new_line = textchunks[0..i].join[/<(br|\/?a[clr])>(<[^>]*>)*\z/i]
+      textchunks[i] += "\2" if text_before.strip != "" && !(new_line && text_after[0] == "\n")
     end
+  end
+  return if last_pause < 0
+  # Check whether the last pause is at the end of the text
+  text_after = textchunks[(last_pause + 1)..-1].join
+  return if text_after[/<(icon|img)\s*=/i] || toUnformattedText(text_after)[/[^\s\1\2]/]
+  # Check which controls come after the last pause
+  last_controls = controls[(last_pause + 1)..-1].map { |control| control[0] }
+  if last_controls.all? { |control| control == "ts" }
+    # Nothing happens after the pause, so don't pause twice
+    textchunks.length.times { |i| textchunks[i] = "" if i > last_pause }
+    textchunks[-1] = "\2" if controls.any? { |control| control[0] == "ch" }   # Pause before showing the choices
+  elsif last_controls != ["cl"] && last_controls.all? { |control| ["me", "se", "cl", "ts"].include?(control) }
+    # Play the ME/SE after the pause and then close the message
+    textchunks[-1] = ""
+    textchunks.push("")
+    controls.push(["^", "", -1])
   end
 end
 
@@ -654,7 +687,7 @@ def pbMessageDisplay_SetUpControls(text, controls, control_params, extra_sprites
       extra_sprites[:face_window]&.dispose
       extra_sprites[:face_window] = FaceWindowVX.new(param)
     when "se"
-      if controls[i][2] == 0   # At start of message
+      if controls[i][2] == 0 && !control_params[:start_se]   # At start of message
         control_params[:start_se] = param
         controls[i] = nil
       end
@@ -777,6 +810,7 @@ end
 
 def pbMessageDisplay_MessageWindowSlideOff(msg_window, control_params)
   if control_params[:slide_off_at_close]
+    msg_window.stopPause
     pbSEPlay(pbStringToAudioFile(control_params[:end_se]))
     msg_window_at_top = (msg_window.y == 0)
     y_start = (msg_window_at_top) ? 0 : Graphics.height - msg_window.height

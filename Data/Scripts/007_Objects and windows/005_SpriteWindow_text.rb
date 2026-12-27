@@ -289,6 +289,7 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
     @curchar = 0
     @drawncurchar = -1
     @lastDrawnChar = -1
+    @lastchar = -1
     @text = value
     @textlength = unformattedTextLength(value)
     @scrollstate = 0
@@ -320,7 +321,7 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
           height = chy if height < chy
           if !ch[5] && ch[0] == "\n"
             numlines += 1
-            if numlines >= visiblelines
+            if numlines >= visiblelines && @textchars.reject { |c| c == "\2" }.last != "\1"   # Not already pausing here
               fclone = ch.clone
               fclone[0] = "\1"
               @fmtchars.push(fclone)
@@ -558,7 +559,6 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
     else
       @displaying = false
       @scrollstate = 0
-      @scrollY = 0
       @scroll_timer_start = nil
       @linesdrawn = 0
     end
@@ -574,6 +574,9 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
           self.startPause
         end
         refresh
+        # Finish displaying as soon as the last character appears (unless the text
+        # still has to scroll or pause)
+        @curchar = @numtextchars + 1 if @curchar == @numtextchars - 1 && !["\n", "\2"].include?(@textchars[@curchar])
       end
     end
   end

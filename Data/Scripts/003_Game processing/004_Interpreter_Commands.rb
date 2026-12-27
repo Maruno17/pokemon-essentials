@@ -186,7 +186,7 @@ class Interpreter
         @index = next_index
         next
       when 101   # Show Text
-        message_end = "\1"
+        message_end = "\1" if !message.gsub("\\\\", "")[/\\[1!]\s*\z/]   # Doesn't already end with a pause
       when 102   # Show Choices
         @index = next_index
         choices = setup_choices(@list[@index].parameters)

@@ -89,6 +89,7 @@ def fmtReplaceEscapes(text)
   text.gsub!(/&amp;/, "&")
   text.gsub!(/&m;/, "♂")
   text.gsub!(/&f;/, "♀")
+  text.gsub!(/\005/, "\\")   # Escaped backslash, see def pbMessageDisplay_ReplaceMessageText
 end
 
 def toUnformattedText(text)
