@@ -19,10 +19,11 @@ class Game_Temp
   attr_accessor :in_menu                  # menu is open
   attr_accessor :in_storage               # in-Pokémon storage flag
   attr_accessor :in_battle                # in-battle flag
-  attr_accessor :message_window_showing   # message window showing
+  attr_reader   :message_window_showing   # message window showing
   attr_accessor :ending_surf              # jumping off surf base flag
   attr_accessor :surf_base_coords         # [x, y] while jumping on/off, or nil
   attr_accessor :in_mini_update           # performing mini update flag
+  attr_accessor :script_runners           # interpreters/move routes running a command
   # Battle
   attr_accessor :battleback_name          # battleback file name
   attr_accessor :force_single_battle      # force next battle to be 1v1 flag
@@ -64,6 +65,7 @@ class Game_Temp
     @message_window_showing = false
     @ending_surf            = false
     @in_mini_update         = false
+    @script_runners         = []
     # Battle
     @battleback_name        = ""
     @force_single_battle    = false
@@ -87,5 +89,34 @@ class Game_Temp
 
   def clear_mart_prices
     @mart_prices = {}
+  end
+
+  def message_window_showing=(value)
+    @message_window_showing = value
+    @message_window_runner = @script_runners.last   # What opened the message window
+  end
+
+  # Runs some code for an interpreter or a move route, which won't continue until
+  # the code has finished, even if the code updates the map (e.g. because it shows
+  # a message or waits).
+  def run_script_for(runner)
+    old_in_mini_update = @in_mini_update
+    old_message_window_showing = @message_window_showing
+    old_message_window_runner = @message_window_runner
+    @script_runners.push(runner)
+    begin
+      return yield
+    ensure
+      @script_runners.pop
+      # The code may have reset these while another event's message is showing
+      if old_in_mini_update
+        @in_mini_update = true
+        if old_message_window_showing &&
+           (!old_message_window_runner || @script_runners.include?(old_message_window_runner))
+          @message_window_showing = true
+          @message_window_runner = old_message_window_runner
+        end
+      end
+    end
   end
 end

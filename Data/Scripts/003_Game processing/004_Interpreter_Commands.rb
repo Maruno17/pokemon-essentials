@@ -160,21 +160,28 @@ class Interpreter
   # * Show Text
   #-----------------------------------------------------------------------------
   def command_101
-    return false if $game_temp.message_window_showing
+    return false if $game_temp.message_window_showing && $game_temp.in_mini_update   # Another event's message is shown
     message     = @list[@index].parameters[0]
     message_end = ""
+    shown_message           = message
     choices                 = nil
     number_input_variable   = nil
     number_input_max_digits = nil
+    ends_with_line_break    = false
     # Check the next command(s) for things to add on to this text
     loop do
       next_index = pbNextIndex(@index)
       case @list[next_index].code
       when 401   # Continuation of 101 Show Text
         text = @list[next_index].parameters[0]
-        if Translation.whitespace_separates_words?
-          message += " " if text != "" && message[message.length - 1, 1] != " "
+        if shown_message[/(\\n|<br>|<\/a[clr]>)(\\c\[\d+\]|<\/\w+>)* ?\z/i]
+          ends_with_line_break = true
+          shown_message = shown_message.sub(/ \z/, "")
+        elsif text != "" && shown_message[-1] != " " && Translation.whitespace_separates_words?
+          shown_message += " "
         end
+        shown_message += text
+        message += " " if text != "" && message[message.length - 1, 1] != " "
         message += text
         @index = next_index
         next
@@ -191,10 +198,22 @@ class Interpreter
       break
     end
     # Translate the text
-    message = _MAPINTL($game_map.map_id, message)
+    # NOTE: The text to translate always has a space between two lines, even if
+    #       the language doesn't use spaces or the first line ends with a line break.
+    translated_message = _MAPINTL(@map_id, message)
+    if translated_message == message
+      message = shown_message
+    elsif ends_with_line_break
+      # Remove the space added between two lines if the first one ends with a line break
+      message = translated_message.gsub(/((\\n|<br>|<\/a[clr]>)(\\c\[\d+\]|<\/\w+>)*) (?=\S)/i) { $1 }
+    else
+      message = translated_message
+    end
     # Display the text, with choices/number choosing if appropriate
-    @message_waiting = true   # Lets parallel process events work while a message is displayed
-    if choices
+    if choices && choices[0].empty?   # All choices are hidden
+      pbMessage(message + message_end)
+      @branch[@list[@index].indent] = choices[2][0]   # Use the cancel option, if any
+    elsif choices
       command = pbMessage(message + message_end, choices[0], choices[1])
       @branch[@list[@index].indent] = choices[2][command] || command
     elsif number_input_variable
@@ -206,7 +225,6 @@ class Interpreter
     else
       pbMessage(message + message_end)
     end
-    @message_waiting = false
     return true
   end
 
@@ -214,10 +232,15 @@ class Interpreter
   # * Show Choices
   #-----------------------------------------------------------------------------
   def command_102
+    return false if $game_temp.message_window_showing && $game_temp.in_mini_update   # Another event's message is shown
     choices = setup_choices(@list[@index].parameters)
-    @message_waiting = true
+    if choices[0].empty?   # All choices are hidden
+      @branch[@list[@index].indent] = choices[2][0]   # Use the cancel option, if any
+      return true
+    end
+    $game_temp.message_window_showing = true
     command = pbShowCommands(nil, choices[0], choices[1])
-    @message_waiting = false
+    $game_temp.message_window_showing = false
     @branch[@list[@index].indent] = choices[2][command] || command
     Input.update   # Must call Input.update again to avoid extra triggers
     return true
@@ -230,7 +253,7 @@ class Interpreter
     # Clone @list so the original isn't modified
     @list = Marshal.load(Marshal.dump(@list))
     # Get more choices
-    @choice_branch_index = 4
+    @choice_branch_index = (cancel_index > choices.length) ? cancel_index - 1 : -1
     ret = add_more_choices(choices, cancel_index, @index + 1, @list[@index].indent)
     # Rename choices
     ret[0].each_with_index { |choice, i| ret[0][i] = @renamed_choices[i] if @renamed_choices[i] }
@@ -244,9 +267,14 @@ class Interpreter
     end
     ret[0].compact!
     ret[2].compact!
+    # Make the cancel option refer to the right choice if some are hidden
+    if ret[1] > 0
+      ret[2].push(ret[1] - 1)
+      ret[1] = ret[2].length
+    end
     @hidden_choices.clear
     # Translate choices
-    ret[0].map! { |ch| _MAPINTL($game_map.map_id, ch) }
+    ret[0].map! { |ch| _MAPINTL(@map_id, ch) }
     return ret
   end
 
@@ -263,7 +291,8 @@ class Interpreter
     old_length = choices.length
     choices += next_cmd.parameters[0]
     # Update cancel option
-    if next_cmd.parameters[1] == 5   # Branch
+    if next_cmd.parameters[1] == 5 ||   # Branch
+       (next_cmd.parameters[1] == 0 && cancel_index > old_length)   # An earlier Show Choices has Branch
       cancel_index = choices.length + 1
       @choice_branch_index = cancel_index - 1
     elsif next_cmd.parameters[1] > 0   # A choice
@@ -271,7 +300,7 @@ class Interpreter
       @choice_branch_index = -1
     end
     # Update first Show Choices command to include all options and result of cancelling
-    @list[@index].parameters[0] = choices
+    @list[@index].parameters[0] = choices.clone
     @list[@index].parameters[1] = cancel_index
     # Find the "When" lines for this Show Choices command and update their index parameter
     temp_index = choice_index + 1
@@ -325,14 +354,15 @@ class Interpreter
   # * Input Number
   #-----------------------------------------------------------------------------
   def command_103
-    @message_waiting = true
+    return false if $game_temp.message_window_showing && $game_temp.in_mini_update   # Another event's message is shown
+    $game_temp.message_window_showing = true
     variable_number = @list[@index].parameters[0]
     params = ChooseNumberParams.new
     params.setMaxDigits(@list[@index].parameters[1])
     params.setDefaultValue($game_variables[variable_number])
     $game_variables[variable_number] = pbChooseNumber(nil, params)
     $game_map.need_refresh = true if $game_map
-    @message_waiting = false
+    $game_temp.message_window_showing = false
     return true
   end
 
@@ -340,7 +370,7 @@ class Interpreter
   # * Change Text Options
   #-----------------------------------------------------------------------------
   def command_104
-    return false if $game_temp.message_window_showing
+    return false if $game_temp.message_window_showing && $game_temp.in_mini_update   # Another event's message is shown
     $game_system.message_position = @parameters[0]
     $game_system.message_frame    = @parameters[1]
     return true
@@ -371,11 +401,7 @@ class Interpreter
   end
 
   def command_105
-    return false if @buttonInput
-    @buttonInput = true
     pbButtonInputProcessing(@list[@index].parameters[0])
-    @buttonInput = false
-    @index += 1
     return true
   end
 
@@ -491,17 +517,9 @@ class Interpreter
   # * Break Loop
   #-----------------------------------------------------------------------------
   def command_113
-    indent = @list[@index].indent
-    temp_index = @index
-    loop do
-      temp_index += 1
-      return true if temp_index >= @list.size - 1   # Reached end of commands
-      # Skip ahead to after the [Repeat Above] end of the current loop
-      if @list[temp_index].code == 413 && @list[temp_index].indent < indent
-        @index = temp_index
-        return true
-      end
-    end
+    # Skip ahead to after the [Repeat Above] end of the current loop
+    @index = pbBreakLoop(@index) - 1
+    return true
   end
 
   #-----------------------------------------------------------------------------
@@ -608,8 +626,8 @@ class Interpreter
       when 1 then value = $player.pokemon_count     # party members
       when 2 then value = $player.money             # gold
       when 3 then value = $stats.distance_moved     # steps
-      when 4 then value = $stats.play_time          # play time
-      when 5 then value = $game_system.timer        # timer
+      when 4 then value = $stats.play_time.to_i     # play time
+      when 5 then value = [$game_system.timer, 0].max.to_i   # timer
       when 6 then value = $game_system.save_count   # save count
       end
     end
@@ -738,7 +756,7 @@ class Interpreter
   def command_201
     return true if $game_temp.in_battle
     return false if $game_temp.player_transferring ||
-                    $game_temp.message_window_showing ||
+                    ($game_temp.message_window_showing && $game_temp.in_mini_update) ||
                     $game_temp.transition_processing
     # Set up the transfer and the player's new coordinates
     $game_temp.player_transferring = true
@@ -893,7 +911,7 @@ class Interpreter
   # * Prepare for Transition
   #-----------------------------------------------------------------------------
   def command_221
-    return false if $game_temp.message_window_showing
+    return false if $game_temp.message_window_showing && $game_temp.in_mini_update
     Graphics.freeze
     return true
   end

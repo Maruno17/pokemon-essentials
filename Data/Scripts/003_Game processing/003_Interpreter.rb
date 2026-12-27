@@ -27,13 +27,11 @@ class Interpreter
   def clear
     @map_id             = 0       # map ID when starting up
     @event_id           = 0
-    @message_waiting    = false   # waiting for message to end
     @move_route_waiting = false   # waiting for move completion
     @wait_count         = 0
     @wait_start         = nil
     @child_interpreter  = nil
     @branch             = {}
-    @buttonInput        = false
     @hidden_choices     = []
     @renamed_choices    = []
     end_follower_overrides
@@ -85,6 +83,8 @@ class Interpreter
   end
 
   def update
+    # Do nothing if this interpreter is in the middle of running a command
+    return if $game_temp.script_runners.include?(self)
     @loop_count = 0
     loop do
       @loop_count += 1
@@ -103,8 +103,6 @@ class Interpreter
         @child_interpreter = nil if !@child_interpreter.running?
         return if @child_interpreter
       end
-      # Do nothing if a message is being shown
-      return if @message_waiting
       # Do nothing if any event or the player is in the middle of a move route
       if @move_route_waiting
         return if $game_player.move_route_forcing
@@ -134,10 +132,16 @@ class Interpreter
         return if @list.nil?   # Couldn't find anything that wants to run
       end
       # Execute the next command
-      return if execute_command == false
+      return if $game_temp.run_script_for(self) { execute_command } == false
       # Move to the next @index
       @index += 1
     end
+  end
+
+  # Same as the global def _I, but uses the map this event is on (the player may
+  # have been transferred to a different one).
+  def _I(str, *arg)
+    return _MAPINTL(@map_id, str, *arg)
   end
 
   def execute_script(script)
@@ -235,7 +239,8 @@ class Interpreter
         i = pbBreakLoop(i)
       when 119             # Jump to Label
         newI = pbJumpToLabel(i, @list[i].parameters[0])
-        i = (newI > i) ? newI : i + 1
+        return i if newI <= i   # Jumps back up, so what is below it isn't next
+        i = newI
       else
         return i
       end
@@ -251,13 +256,18 @@ class Interpreter
   end
 
   def pbBreakLoop(index)
-    indent = @list[index].indent
     temp_index = index
+    nested_loops = 0
     loop do
       temp_index += 1
       return index + 1 if temp_index >= @list.size - 1
-      return temp_index + 1 if @list[temp_index].code == 413 &&
-                               @list[temp_index].indent < indent
+      case @list[temp_index].code
+      when 112   # Loop
+        nested_loops += 1
+      when 413   # Repeat Above
+        return temp_index + 1 if nested_loops == 0
+        nested_loops -= 1
+      end
     end
   end
 
