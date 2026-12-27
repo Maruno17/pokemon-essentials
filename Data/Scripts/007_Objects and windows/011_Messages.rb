@@ -395,9 +395,11 @@ def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc 
   old_letter_by_letter = msg_window.letterbyletter
   old_text_speed = msg_window.textspeed
   msg_window.letterbyletter = letter_by_letter
+  # Whether this message is shown in the message box at the bottom of a battle
+  is_battle_message = $game_temp&.in_battle && !$game_temp.message_window_showing
   controls = []   # Contains [control name, parameter || "", text length to trigger at]
   control_params = {
-    :line_count         => (Graphics.height > 400) ? 3 : 2,
+    :line_count         => (Graphics.height > 400 && !is_battle_message) ? 3 : 2,
     :appear_duration    => 0.5,   # In seconds
     :disappear_duration => 0.5,   # In seconds
     :auto_resume        => false
@@ -418,11 +420,13 @@ def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc 
   control_params[:appear_timer_start] = nil if !letter_by_letter   # Shows the whole message at once
   # Position message window and other windows/sprites
   pbRepositionMessageWindow(msg_window, control_params[:line_count])
+  msg_window.y += 2 if is_battle_message   # As in def pbInitSprites
   pbMessageDisplay_PositionExtraSprites(msg_window, extra_sprites)
   # Play SE at start
   if control_params[:start_se]
     pbSEPlay(pbStringToAudioFile(control_params[:start_se]))
-  elsif !control_params[:appear_timer_start] && msg_window.letterbyletter   # Isn't sliding on, is showing letter by letter
+  elsif !control_params[:appear_timer_start] && !is_battle_message &&
+        msg_window.letterbyletter   # Isn't sliding on, is showing letter by letter
     pbPlayDecisionSE
   end
   ### Show text appearing
@@ -859,7 +863,7 @@ end
 
 def pbMessageDisplay_AfterMessageAppeared(msg_window, control_params, extra_sprites)
   if control_params[:choices]
-    $game_variables[control_params[:choice_variable]] = pbShowCommands(
+    $game_variables[control_params[:choice_variable]] = Kernel.pbShowCommands(
       msg_window, control_params[:choices], control_params[:choice_if_cancel]
     )
     $game_map.need_refresh = true if $game_map

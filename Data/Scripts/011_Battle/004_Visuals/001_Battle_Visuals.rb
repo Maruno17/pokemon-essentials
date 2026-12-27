@@ -195,17 +195,25 @@ class Battle::Visuals
     msg_window = @sprites["messageWindow"]
     # Display message
     PBDebug.log_message(msg)
-    pbMessageDisplay(msg_window, msg, true, proc { |msg_wndw| }) { pbUpdate }
-    # Check if the message is brief
-    @briefMessage = true if brief   # Don't wait at all if a brief message
-    return if @briefMessage
-    # After message has finished displaying, wait for 1 second or input
-    timer_start = System.uptime
-    loop do
-      pbUpdate(msg_window)
-      break if Input.trigger?(Input::BACK) || Input.trigger?(Input::USE)
-      break if System.uptime - timer_start >= MESSAGE_PAUSE_TIME   # Autoclose after 1 second
+    pbMessageDisplay(msg_window, msg, true, proc { |msg_wndw|
+      yield if block_given?   # For playing SE as soon as the message is all shown
+      next if brief   # Don't wait at all if a brief message
+      # After message has finished displaying, wait for 1 second or input
+      timer_start = System.uptime
+      loop do
+        pbUpdate(msg_window)
+        break if Input.trigger?(Input::BACK) || Input.trigger?(Input::USE)
+        break if System.uptime - timer_start >= MESSAGE_PAUSE_TIME   # Autoclose after 1 second
+      end
+    }) do
+      pbGraphicsUpdate
+      pbInputUpdate
+      pbFrameUpdate
+      msg_window.resume if @abortable && msg_window.pausing?   # Don't wait for input
     end
+    # Check if the message is brief
+    @briefMessage = true if brief
+    return if @briefMessage
     msg_window.text = ""
     msg_window.visible = false
   end
@@ -221,17 +229,19 @@ class Battle::Visuals
     msg_window = @sprites["messageWindow"]
     # Display message
     PBDebug.log_message(msg)
-    pbMessageDisplay(msg_window, msg + "\1", true, proc { |msg_wndw| }) { pbUpdate }
-    # After message has finished displaying, wait for 3 seconds or input
-    timer_start = System.uptime
-    loop do
-      pbUpdate(msg_window)
-      if Input.trigger?(Input::BACK) || Input.trigger?(Input::USE)
-        pbPlayDecisionSE
-        break
+    pbMessageDisplay(msg_window, msg + "\1", true, proc { |msg_wndw|
+      yield if block_given?   # For playing SE as soon as the message is all shown
+      # After message has finished displaying, wait for 3 seconds or input
+      timer_start = System.uptime
+      loop do
+        pbUpdate(msg_window)
+        if Input.trigger?(Input::BACK) || Input.trigger?(Input::USE)
+          pbPlayDecisionSE
+          break
+        end
+        break if !@battleEnd && System.uptime - timer_start >= MESSAGE_PAUSE_TIME * 3   # Autoclose after 3 seconds
       end
-      break if !@battleEnd && System.uptime - timer_start >= MESSAGE_PAUSE_TIME * 3   # Autoclose after 3 seconds
-    end
+    }) { pbGraphicsUpdate; pbInputUpdate; pbFrameUpdate }
     msg_window.text = ""
     msg_window.visible = false
   end
