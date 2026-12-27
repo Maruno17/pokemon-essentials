@@ -349,7 +349,7 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
         end
       end
       @bitmapwidth = width
-      @bitmapheight = height
+      @bitmapheight = [height, self.height - self.borderY].max
       @numtextchars = @textchars.length
     end
     stopPause
@@ -491,7 +491,7 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
       @lastDrawnChar = i
     end
     # all characters were drawn, reset old font
-    self.contents.font = @oldfont if !self.letterbyletter && @oldfont
+    self.contents.font = @oldfont if @oldfont
     if numchars > 0 && numchars != @numtextchars
       fch = @fmtchars[numchars - 1]
       if fch
