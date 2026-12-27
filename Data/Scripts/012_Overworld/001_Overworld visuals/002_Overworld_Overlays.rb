@@ -6,6 +6,7 @@ class LocationWindow
   LINGER_TIME = 1.6   # In seconds; time during which self is fully visible
 
   def initialize(name, graphic_name = nil, animate = true, viewport = nil)
+    @animate = animate
     initialize_viewport(viewport)
     initialize_graphic(graphic_name)
     initialize_text_window(name)
@@ -13,7 +14,6 @@ class LocationWindow
     @current_map = $game_map.map_id
     @timer_start = System.uptime
     @delayed = !$game_temp.fly_destination.nil?
-    @animate = animate
   end
 
   def initialize_viewport(viewport)

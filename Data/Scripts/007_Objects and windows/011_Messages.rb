@@ -212,6 +212,7 @@ class FaceWindowVX < SpriteWindow_Base
     super
     if @facebitmaptmp.totalFrames > 1
       @facebitmaptmp.update
+      @facebitmap.clear
       @facebitmap.blt(0, 0, @facebitmaptmp.bitmap,
                       Rect.new((@faceIndex % 4) * 96, (@faceIndex / 4) * 96, 96, 96))
     end
@@ -411,8 +412,9 @@ def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc 
   text = control_params[:color_tag] + text   # Prepend the default text color to text
   # Extract controls from text
   text = pbMessageDisplay_ExtractControls(text, controls)
-  # For various controls, create windows/sprites or set values
+  # For various controls, set values
   pbMessageDisplay_SetUpControls(text, controls, control_params, extra_sprites)
+  control_params[:appear_timer_start] = nil if !letter_by_letter   # Shows the whole message at once
   # Position message window and other windows/sprites
   pbRepositionMessageWindow(msg_window, control_params[:line_count])
   pbMessageDisplay_PositionExtraSprites(msg_window, extra_sprites)
@@ -434,6 +436,8 @@ def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc 
       next if !controls[i]
       next if controls[i][2] > msg_window.position   # Control triggers in the future
       next if msg_window.waitcount != 0   # Message display is paused
+      next if control_params[:appear_timer_start] && controls[i][2] > 0 &&
+              ["wd", "wm", "wu"].include?(controls[i][0])   # Finish sliding in before moving
       pbMessageDisplay_UpdateControl(controls[i], msg_window, control_params, extra_sprites)
       controls[i] = nil   # Delete the control after it triggers
     end
@@ -445,16 +449,14 @@ def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc 
     # Continue message display if it was paused and should auto-resume
     if control_params[:auto_resume] && msg_window.waitcount == 0
       msg_window.resume if msg_window.busy?
-      break if !msg_window.busy?
+      break if !msg_window.busy? && !control_params[:appear_timer_start]
     end
     # Player inputs to continue message display or close the message at the end
-    if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
-      if msg_window.busy?
-        pbPlayDecisionSE if msg_window.pausing?
-        msg_window.resume
-      elsif !control_params[:appear_timer_start]   # Not sliding in
-        break
-      end
+    if (Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)) &&
+       !control_params[:appear_timer_start]   # Not sliding in
+      break if !msg_window.busy?
+      pbPlayDecisionSE if msg_window.pausing?
+      msg_window.resume
     end
     # Updating
     pbUpdateSceneMap
@@ -464,7 +466,7 @@ def pbMessageDisplay(msg_window, message, letter_by_letter = true, command_proc 
     # by letter OR there is a choice to make OR if there's code to execute
     # afterwards (if none of these apply, await player's input to close the
     # message)
-    if !msg_window.busy?
+    if !msg_window.busy? && !control_params[:appear_timer_start]
       break if !msg_window.letterbyletter || control_params[:choices] || command_proc
     end
   end
@@ -561,7 +563,7 @@ def pbMessageDisplay_SetDefaultProperties(msg_window, text, control_params)
     next ""
   end
   # Get default text color based on the windowskin
-  if $game_system && $game_system.message_frame != 0
+  if pbGetMessageOptions(msg_window)[1] == 1   # Message box is hidden
     main_color, shadow_color = get_text_colors_for_windowskin(msg_window.windowskin, 0, true)
   else
     isDarkSkin = isDarkWindowskin(msg_window.windowskin)
@@ -628,6 +630,7 @@ def pbMessageDisplay_ExtractControls(text, controls)
     control = controls[i][0]
     textlen += toUnformattedText(textchunks[i]).scan(/./m).length
     controls[i][2] = textlen
+    controls[i][2] = 0 if toUnformattedText(textchunks[0..i].join).strip == ""   # Only spaces before it
   end
   # Glue text chunks back together and return it
   return textchunks.join
@@ -680,12 +683,6 @@ def pbMessageDisplay_SetUpControls(text, controls, control_params, extra_sprites
     control = controls[i][0]
     param = controls[i][1]
     case control
-    when "f"
-      extra_sprites[:face_window]&.dispose
-      extra_sprites[:face_window] = PictureWindow.new("Graphics/Pictures/#{param}")
-    when "ff"
-      extra_sprites[:face_window]&.dispose
-      extra_sprites[:face_window] = FaceWindowVX.new(param)
     when "se"
       if controls[i][2] == 0 && !control_params[:start_se]   # At start of message
         control_params[:start_se] = param
@@ -713,18 +710,25 @@ end
 
 def pbMessageDisplay_PositionExtraSprites(msg_window, extra_sprites)
   if extra_sprites[:face_window]
-    pbPositionNearMsgWindow(extra_sprites[:face_window], msg_window, :left)
-    extra_sprites[:face_window].viewport = msg_window.viewport
-    extra_sprites[:face_window].z        = msg_window.z
+    face_window = extra_sprites[:face_window]
+    # The picture may have been made shorter the last time this was called
+    face_window.height = face_window.contents.height + face_window.borderY
+    pbPositionNearMsgWindow(face_window, msg_window, :left)
+    face_window.viewport = msg_window.viewport
+    face_window.z        = msg_window.z
   end
 end
 
 def pbMessageDisplay_UpdateMessageWindowSlideOn(msg_window, control_params, extra_sprites)
+  # Remember where the message window should be (it hasn't moved yet)
+  control_params[:msg_window_y] = msg_window.y if !control_params[:msg_window_y]
   if control_params[:appear_timer_start]
     y_start = (control_params[:msg_window_at_top]) ? -msg_window.height : Graphics.height
-    y_end = (control_params[:msg_window_at_top]) ? 0 : Graphics.height - msg_window.height
+    y_end = control_params[:msg_window_y]
     msg_window.y = lerp(y_start, y_end, control_params[:appear_duration],
                         control_params[:appear_timer_start], System.uptime)
+    msg_window.moveCursor
+    pbMessageDisplay_PositionExtraSprites(msg_window, extra_sprites)
     control_params[:appear_timer_start] = nil if msg_window.y == y_end
   end
 end
@@ -735,15 +739,9 @@ def pbMessageDisplay_UpdateControl(control, msg_window, control_params, extra_sp
   when "f"
     extra_sprites[:face_window]&.dispose
     extra_sprites[:face_window] = PictureWindow.new("Graphics/Pictures/#{param}")
-    pbPositionNearMsgWindow(extra_sprites[:face_window], msg_window, :left)
-    extra_sprites[:face_window].viewport = msg_window.viewport
-    extra_sprites[:face_window].z        = msg_window.z
   when "ff"
     extra_sprites[:face_window]&.dispose
     extra_sprites[:face_window] = FaceWindowVX.new(param)
-    pbPositionNearMsgWindow(extra_sprites[:face_window], msg_window, :left)
-    extra_sprites[:face_window].viewport = msg_window.viewport
-    extra_sprites[:face_window].z        = msg_window.z
   when "ts"     # Change text speed
     msg_window.textspeed = (param == "") ? 0 : param.to_i / 80.0
   when "me"     # Play ME
@@ -769,33 +767,66 @@ def pbMessageDisplay_UpdateControl(control, msg_window, control_params, extra_sp
   when "wd"     # Put message window at the bottom of the screen
     control_params[:msg_window_at_top] = false
     msg_window.y = Graphics.height - msg_window.height
-    pbPositionNearMsgWindow(extra_sprites[:face_window], msg_window, :left)
-    if control_params[:appear_timer_start]   # If sliding in, recalculate position
-      y_start = Graphics.height
-      y_end = Graphics.height - msg_window.height
-      msg_window.y = lerp(y_start, y_end, control_params[:appear_duration],
-                          control_params[:appear_timer_start], System.uptime)
-    end
+    control_params[:msg_window_y] = msg_window.y
   when "wm"     # Put message window in the middle of the screen
     control_params[:msg_window_at_top] = false
     msg_window.y = (Graphics.height - msg_window.height) / 2
-    pbPositionNearMsgWindow(extra_sprites[:face_window], msg_window, :left)
+    control_params[:msg_window_y] = msg_window.y
   when "wu"     # Put message window at the top of the screen
     control_params[:msg_window_at_top] = true
     msg_window.y = 0
-    pbPositionNearMsgWindow(extra_sprites[:face_window], msg_window, :left)
-    if control_params[:appear_timer_start]
-      y_start = -msg_window.height
-      y_end = 0
-      msg_window.y = lerp(y_start, y_end, control_params[:appear_duration],
-                          control_params[:appear_timer_start], System.uptime)
-    end
+    control_params[:msg_window_y] = msg_window.y
   when "."      # Wait 0.25 seconds
     msg_window.waitcount += 0.25
   when "|"      # Wait 1 second
     msg_window.waitcount += 1.0
   when "^"      # Wait, no pause
     control_params[:auto_resume] = true
+  end
+  # Update positions of the message window (if it is sliding in) and of things
+  # that depend on where it is
+  pbMessageDisplay_UpdateMessageWindowSlideOn(msg_window, control_params, extra_sprites)
+  msg_window.moveCursor
+  pbMessageDisplay_PositionExtraSprites(msg_window, extra_sprites)
+  pbMessageDisplay_PositionMoneyWindows(msg_window, control_params, extra_sprites)
+end
+
+# Puts the money, coins and Battle Points windows where they don't cover each
+# other, the message box or the picture.
+def pbMessageDisplay_PositionMoneyWindows(msg_window, control_params, extra_sprites)
+  windows = [extra_sprites[:gold_window], extra_sprites[:coins_window],
+             extra_sprites[:battle_points_window]].compact
+  return if windows.length == 0
+  space_above = control_params[:msg_window_y]
+  space_below = Graphics.height - space_above - msg_window.height
+  max_height = [space_above, space_below].max
+  at_bottom = control_params[:msg_window_at_top]
+  x = 0
+  face_window = extra_sprites[:face_window]
+  if face_window
+    if face_window.height + windows[0].height <= max_height   # Room above/below the picture
+      max_height -= face_window.height
+    elsif [space_above, space_below].min >= windows[0].height   # Message box is in the middle
+      at_bottom = true
+    else
+      x = face_window.width
+    end
+  end
+  # Put them above each other if there is room, or in more than one column if not
+  y = 0
+  column_width = 0
+  windows.each do |window|
+    if y > 0 && y + window.height > max_height
+      x += column_width
+      y = 0
+      column_width = 0
+    end
+    x = 0 if x + window.width > Graphics.width   # No room next to the picture
+    control_params[:money_windows_moved] = true if x > 0
+    window.x = x if control_params[:money_windows_moved]   # Otherwise keep the X it was made with
+    window.y = (at_bottom) ? Graphics.height - y - window.height : y
+    y += window.height
+    column_width = [column_width, window.width].max
   end
 end
 
@@ -813,7 +844,7 @@ def pbMessageDisplay_MessageWindowSlideOff(msg_window, control_params)
     msg_window.stopPause
     pbSEPlay(pbStringToAudioFile(control_params[:end_se]))
     msg_window_at_top = (msg_window.y == 0)
-    y_start = (msg_window_at_top) ? 0 : Graphics.height - msg_window.height
+    y_start = msg_window.y
     y_end = (msg_window_at_top) ? -msg_window.height : Graphics.height
     disappear_timer_start = System.uptime
     loop do
