@@ -90,7 +90,7 @@ class Debug::PBSEditor::Move < Debug::EditorBase
     container.get_control(:move_function_code).max_rows = [@function_codes.length, 20].min
     container.add_labelled_fitted_number_text_box(:move_effect_chance, _INTL("Effect chance"), 0, 101, 0)
     add_section_line(:properties)
-    add_flag_controls(:properties, 4, !COMMON_FLAGS.empty?, COMMON_FLAGS.length.clamp(1, 8), true)
+    add_flag_controls(:properties, 4, !COMMON_FLAGS.empty?, COMMON_FLAGS.length.clamp(1, 10), true)
     add_section_line(:properties, adjustment: 2)
     add_pbs_file_suffix_control(:properties)
     # Recalculate container's scrollbar

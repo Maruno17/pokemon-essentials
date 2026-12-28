@@ -20,6 +20,38 @@ module Debug
 
   #=============================================================================
 
+  def self.weathers_to_hash(include_none = false)
+    ret = []
+    GameData::Weather.each { |itm| ret.push([itm.id, itm.name]) if itm.id != :None }
+    ret.sort! { |a, b| a[1] <=> b[1] }
+    ret.prepend([:None, "---"]) if include_none
+    return ret.to_h
+  end
+
+  def self.environments_to_hash(include_none = false)
+    ret = []
+    GameData::Environment.each { |itm| ret.push([itm.id, itm.name]) if itm.id != :None }
+    ret.sort! { |a, b| a[1] <=> b[1] }
+    ret.prepend([:None, "---"]) if include_none
+    return ret.to_h
+  end
+
+  def self.targets_to_hash(include_none = false)
+    ret = []
+    GameData::Target.each { |itm| ret.push([itm.id, itm.name]) }
+    ret.sort! { |a, b| a[1] <=> b[1] }
+    ret.prepend([:NONE, "---"]) if include_none
+    return ret.to_h
+  end
+
+  def self.regions_to_hash(include_none = false)
+    ret = []
+    GameData::TownMap.each { |itm| ret.push([itm.id, sprintf("[%d] %s", itm.id, itm.name)]) }
+    ret.sort! { |a, b| a[1] <=> b[1] }
+    ret.prepend([-1, "---"]) if include_none
+    return ret.to_h
+  end
+
   def self.types_to_hash(include_none = false)
     ret = []
     GameData::Type.each { |itm| ret.push([itm.id, itm.name]) }
@@ -28,17 +60,17 @@ module Debug
     return ret.to_h
   end
 
-  def self.moves_to_hash(include_none = false)
+  def self.abilities_to_hash(include_none = false)
     ret = []
-    GameData::Move.each { |itm| ret.push([itm.id, itm.name]) }
+    GameData::Ability.each { |itm| ret.push([itm.id, itm.name]) }
     ret.sort! { |a, b| a[1] <=> b[1] }
     ret.prepend([:NONE, "---"]) if include_none
     return ret.to_h
   end
 
-  def self.targets_to_hash(include_none = false)
+  def self.moves_to_hash(include_none = false)
     ret = []
-    GameData::Target.each { |itm| ret.push([itm.id, itm.name]) }
+    GameData::Move.each { |itm| ret.push([itm.id, itm.name]) }
     ret.sort! { |a, b| a[1] <=> b[1] }
     ret.prepend([:NONE, "---"]) if include_none
     return ret.to_h
@@ -59,12 +91,43 @@ module Debug
     return codes
   end
 
+  def self.items_to_hash(include_none = false)
+    ret = []
+    GameData::Item.each { |itm| ret.push([itm.id, itm.name]) }
+    ret.sort! { |a, b| a[1] <=> b[1] }
+    ret.prepend([:NONE, "---"]) if include_none
+    return ret.to_h
+  end
+
   def self.poke_balls_to_hash(include_none = false)
     ret = []
     GameData::Item.each { |itm| ret.push([itm.id, itm.name]) if itm.is_poke_ball? }
     ret.sort! { |a, b| a[1] <=> b[1] }
     ret.prepend([:NONE, "---"]) if include_none
     return ret.to_h
+  end
+
+  #=============================================================================
+
+  def self.map_name(map_id = 0)
+    return "---" if !map_id || map_id == 0
+    map_infos = pbLoadMapInfos
+    map_name = map_infos[map_id]&.name || "???"
+    return sprintf("%03d: %s", map_id, map_name)
+  end
+
+  def self.map_name_and_coordinates(map_id = 0, map_x = 0, map_y = 0)
+    return "---" if !map_id || map_id == 0
+    map_infos = pbLoadMapInfos
+    map_name = map_infos[map_id]&.name || "???"
+    return sprintf("%03d: %s (%d,%d)", map_id, map_name, map_x, map_y)
+  end
+
+  def self.town_map_position_and_size(region_id = -1, region_x = 0, region_y = 0, width = 1, pattern = "1")
+    return "---" if region_id < 0
+    region_data = GameData::TownMap.try_get(region_id)
+    region_name = (region_data) ? region_data.name : "???"
+    return sprintf("%d: %s (at %d,%d)", region_id, region_name, region_x, region_y)
   end
 end
 
@@ -162,6 +225,7 @@ class Debug::EditorBase
   GRAPHICS_FILE_TYPES = [".png", ".jpg", ".jpeg"]
   AUDIO_FILE_TYPES = [".wav", ".ogg", ".mp3", ".midi", ".mid", ".wma"]
   BGM_FOLDER = "Audio/BGM/"
+  ME_FOLDER = "Audio/ME/"
 
   include UIControls::StyleMixin
 
@@ -483,7 +547,7 @@ class Debug::EditorBase
       height_before = container.get_control(:delete_flag).y + container.get_control(:delete_flag).height
       height_after = container.get_control(:common_flags).y + container.get_control(:common_flags).height
       distance_up = container.get_control(:flags).y - container.get_control(:common_flags).y
-      shift_controls_and_labels([:flags, :flag, :flag_button, :add_flag, :delete_flag],
+      shift_controls_and_labels([:flags, :flag, :add_flag, :delete_flag],
                                 container.width / 2, -distance_up)
       container.increment_row_count(((height_after - height_before) / container.class::LINE_SPACING) + 1)
       container.pixel_offset -= (height_before - height_after) % container.class::LINE_SPACING
@@ -508,7 +572,7 @@ class Debug::EditorBase
 
   def shift_controls_and_labels(control_ids, x_offset, y_offset)
     control_ids.each do |ctrl|
-      ["", "_label"].each do |appendix|
+      ["", "_label", "_button"].each do |appendix|
         get_control(:"#{ctrl.to_s + appendix}")&.x += x_offset
         get_control(:"#{ctrl.to_s + appendix}")&.y += y_offset
       end

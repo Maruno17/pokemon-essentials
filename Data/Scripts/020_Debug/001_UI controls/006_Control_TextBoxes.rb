@@ -353,9 +353,19 @@ class UIControls::NumberTextBox < UIControls::TextBox
   TEXT_BOX_X     = 0
   TEXT_BOX_WIDTH = 65
   ARROW_WIDTH    = 12
-  ARROW_GRAPHIC  = [
-    '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', 'X', 'X', '.', '.', '.', '.', '.', '.', '.', '.', '.', 'X', 'X', 'X', 'X', '.', '.', '.', '.', '.', '.', '.', 'X', 'X', 'X', 'X', 'X', 'X', '.', '.', '.', '.', '.', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', '.', '.', '.', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', '.', '.', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', '.', '.', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', 'X', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.'
+  ARROW_GRAPHIC  = %w[
+    . . . . . . . . . . . .
+    . . . . . . . . . . . .
+    . . . . . X X . . . . .
+    . . . . X X X X . . . .
+    . . . X X X X X X . . .
+    . . X X X X X X X X . .
+    . X X X X X X X X X X .
+    . X X X X X X X X X X .
+    . X X X X X X X X X X .
+    . . . . . . . . . . . .
   ]
+  TOTAL_WIDTH = TEXT_BOX_WIDTH + ARROW_WIDTH
 
   def initialize(width, height, viewport, min_value, max_value, value)
     super(width, height, viewport, value)

@@ -235,7 +235,6 @@ class AnimationEditor::PlayControls < UIControls::BaseContainer
       . . . . . . . . . . . . . X X .
       . . . . . . . . . . . . . X X .
       . . . . . . . . . . . . . . . .
-
     ].each_with_index do |val, i|
       next if val == "."
       @bitmaps[:play_once].fill_rect(i % loop_btmp_size, i / loop_btmp_size, 1, 1, icon_color)

@@ -102,7 +102,7 @@ class Debug::PBSEditor::Menu < Debug::EditorBase
      :species, :species_metrics, :shadow_pokemon, :regional_dexes,
      :trainer,
      :metadata, :player_metadata,
-     :map_connections, :map_metadata, :encounter,
+     :map_connections, :encounter,
      :dungeon_parameters, :dungeon_tileset].each do |id|
       container.get_control(id).disable
     end
@@ -149,7 +149,7 @@ class Debug::PBSEditor::Menu < Debug::EditorBase
     when :player_metadata    then
     when :town_map           then Debug::PBSEditor::TownMap.new.run
     when :map_connections    then
-    when :map_metadata       then
+    when :map_metadata       then Debug::PBSEditor::MapMetadata.new.run
     when :encounter          then
     when :dungeon_parameters then
     when :dungeon_tileset    then

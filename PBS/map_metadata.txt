@@ -47,7 +47,7 @@ MapPosition = 0,13,12
 [009]   # Cedolan City Poké Center
 Name = Cedolan City
 MapPosition = 0,14,10
-HealingSpot = 8,17,11
+HealingSpot = 7,47,11
 #-------------------------------
 [010]   # Cedolan Gym
 Name = Cedolan City

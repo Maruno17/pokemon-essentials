@@ -386,12 +386,7 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
       return
     end
     spot = @selected_point[:fly_spot]
-    fly_spot_text = ""
-    if spot
-      map_infos = pbLoadMapInfos
-      map_name = map_infos[spot[0]].name
-      fly_spot_text = sprintf("%03d: %s (%d,%d)", spot[0], map_name, spot[1], spot[2])
-    end
+    fly_spot_text = (spot) ? Debug.map_name_and_coordinates(*spot) : ""
     @containers[:point_properties].get_control(:point_fly_destination).text = fly_spot_text
   end
 
