@@ -499,7 +499,7 @@ module TypesProperty
     index = 0
     loop do
       cmds = []
-      2.times { |i| cmds.push(_INTL("Type {1} : {2}", i, ret[i] || "-")) }
+      2.times { |i| cmds.push(_INTL("Type {1}: {2}", i, ret[i] || "-")) }
       index = pbMessage(_INTL("Set the type(s) for this species."), cmds, -1)
       break if index < 0
       new_type = pbChooseTypeList(ret[index])

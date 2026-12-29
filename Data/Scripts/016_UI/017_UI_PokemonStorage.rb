@@ -1868,9 +1868,9 @@ class UI::PokemonStorage < UI::BaseScreen
         next
       elsif pkmn.fused
         if pkmn.isSpecies?(:CALYREX)
-          screen.show_message(_INTL("You can’t release {1} when it's united with another Pokémon!", pkmn.name))
+          screen.show_message(_INTL("You can't release {1} when it's united with another Pokémon!", pkmn.name))
         else   # Kyurem, Necrozma
-          screen.show_message(_INTL("You can’t release {1} when it's fused with another Pokémon!", pkmn.name))
+          screen.show_message(_INTL("You can't release {1} when it's fused with another Pokémon!", pkmn.name))
         end
         next
       elsif pkmn.mail

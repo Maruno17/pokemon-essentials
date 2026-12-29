@@ -363,7 +363,7 @@ class PurifyChamberScreen
   def pbPlace(pkmn, position)
     return false if !pkmn
     if pkmn.egg?
-      @scene.pbDisplay(_INTL("Can't place an egg there."))
+      @scene.pbDisplay(_INTL("Can't place an Egg there."))
       return false
     end
     if position == 0

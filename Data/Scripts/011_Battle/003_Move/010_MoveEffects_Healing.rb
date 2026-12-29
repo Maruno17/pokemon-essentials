@@ -727,7 +727,7 @@ class Battle::Move::RevivePokemonToHalfHP < Battle::Move
       @battle.visuals.pbPartyScreen(user.index, false, 3) do |idxParty, party_screen|
         pkmn = @battle.pbParty(user.idxOwnSide)[idxParty]
         if pkmn.egg?
-          party_screen.show_message(_INTL("You can't revive an egg!"))
+          party_screen.show_message(_INTL("You can't revive an Egg!"))
           next false
         elsif !pkmn.fainted?
           party_screen.show_message(_INTL("This Pokémon cannot be revived."))

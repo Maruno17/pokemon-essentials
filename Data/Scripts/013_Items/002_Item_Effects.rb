@@ -357,7 +357,7 @@ ItemHandlers::UseText.add(:EXPALLOFF, proc { |item|
 })
 ItemHandlers::UseInField.add(:EXPALLOFF, proc { |item|
   $bag.replace_item(:EXPALLOFF, :EXPALL)
-  pbMessage(_INTL("The Exp Share was turned on."))
+  pbMessage(_INTL("The Exp. Share was turned on."))
   next true
 })
 ItemHandlers::PairedItems[:EXPALLOFF] = :EXPALL
@@ -368,7 +368,7 @@ ItemHandlers::UseText.add(:EXPALL, proc { |item|
 })
 ItemHandlers::UseInField.add(:EXPALL, proc { |item|
   $bag.replace_item(:EXPALL, :EXPALLOFF)
-  pbMessage(_INTL("The Exp Share was turned off."))
+  pbMessage(_INTL("The Exp. Share was turned off."))
   next true
 })
 ItemHandlers::PairedItems[:EXPALL] = :EXPALLOFF

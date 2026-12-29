@@ -368,7 +368,7 @@ class ItemClause
   end
 
   def errorMessage
-    return _INTL("No identical hold items.")
+    return _INTL("No identical held items.")
   end
 end
 

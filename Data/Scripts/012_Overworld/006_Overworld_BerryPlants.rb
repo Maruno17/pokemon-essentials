@@ -409,7 +409,7 @@ def pbBerryPlant
     end
   else
     # Old mechanics
-    return if !pbConfirmMessage(_INTL("It's soft, loamy soil. Want to plant a berry?"))
+    return if !pbConfirmMessage(_INTL("It's soft, loamy soil. Want to plant a Berry?"))
     ask_to_plant = false
   end
   if !ask_to_plant || pbConfirmMessage(_INTL("Want to plant a Berry?"))
@@ -431,10 +431,10 @@ def pbBerryPlant
         pbMessage(_INTL("The {1} was planted in the soft, earthy soil.",
                         GameData::Item.get(berry).name))
       elsif GameData::Item.get(berry).name.starts_with_vowel?
-        pbMessage(_INTL("{1} planted an {2} in the soft loamy soil.",
+        pbMessage(_INTL("{1} planted an {2} in the soft, loamy soil.",
                         $player.name, GameData::Item.get(berry).name))
       else
-        pbMessage(_INTL("{1} planted a {2} in the soft loamy soil.",
+        pbMessage(_INTL("{1} planted a {2} in the soft, loamy soil.",
                         $player.name, GameData::Item.get(berry).name))
       end
     end

@@ -146,7 +146,7 @@ class Battle::Move::FailsIfUserNotConsumedBerry < Battle::Move
   def pbCanChooseMove?(user, commandPhase, showMessages)
     if !user.belched?
       if showMessages
-        msg = _INTL("{1} hasn't eaten any held berry, so it can't possibly belch!", user.pbThis)
+        msg = _INTL("{1} hasn't eaten any held Berry, so it can't possibly belch!", user.pbThis)
         (commandPhase) ? @battle.pbDisplayPaused(msg) : @battle.pbDisplay(msg)
       end
       return false

@@ -255,10 +255,10 @@ MenuHandlers.add(:battle_debug_menu, :weather, {
       if weather_data.id != :None
         if battle.field.weatherDuration > 0
           msg += "\n"
-          msg += _INTL("Duration : {1} more round(s)", battle.field.weatherDuration)
+          msg += _INTL("Duration: {1} more round(s)", battle.field.weatherDuration)
         elsif battle.field.weatherDuration < 0
           msg += "\n"
-          msg += _INTL("Duration : Infinite")
+          msg += _INTL("Duration: Infinite")
         end
       end
       cmd = pbMessage("\\ts[]" + msg, [_INTL("Change type"),
@@ -317,10 +317,10 @@ MenuHandlers.add(:battle_debug_menu, :terrain, {
       if terrain_data.id != :None
         if battle.field.terrainDuration > 0
           msg += "\n"
-          msg += _INTL("Duration : {1} more round(s)", battle.field.terrainDuration)
+          msg += _INTL("Duration: {1} more round(s)", battle.field.terrainDuration)
         elsif battle.field.terrainDuration < 0
           msg += "\n"
-          msg += _INTL("Duration : Infinite")
+          msg += _INTL("Duration: Infinite")
         end
       end
       cmd = pbMessage("\\ts[]" + msg, [_INTL("Change type"),

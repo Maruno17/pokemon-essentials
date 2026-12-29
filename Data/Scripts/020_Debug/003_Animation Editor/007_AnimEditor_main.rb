@@ -290,7 +290,7 @@ class AnimationEditor
     help_window.add_underlined_label(:section_keyboard, _INTL("Keyboard controls"))
     help_window.add_labelled_label(:text_esc, _INTL("Esc"), _INTL("Close any pop-up window (such as this one)."))
     help_window.add_labelled_label(:text_space, _INTL("Space"), _INTL("Play the animation, or stop it if it's playing."))
-    help_window.add_labelled_label(:text_arrows, _INTL("Up/Down/Left/Right"), _INTL("Change which keyframe and row is selected. Hold Ctrl to move faster."))
+    help_window.add_labelled_label(:text_arrows, _INTL("Up/Down/Left/Right"), _INTL("Change which keyframe and row are selected. Hold Ctrl to move faster."))
     help_window.add_labelled_label(:text_tab, _INTL("Tab"), _INTL("Select the next particle. Hold Shift to select the previous particle instead."))
     help_window.add_labelled_label(:text_wasd, _INTL("W/A/S/D"), _INTL("Move the selected particle in the canvas. Hold Ctrl to move faster."))
     help_window.add_labelled_label(:text_delete, _INTL("Delete"), _INTL("Remove the command selected in the timeline."))

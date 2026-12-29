@@ -1224,7 +1224,7 @@ class UI::Party < UI::BaseScreen
         end
         if !(@valid_values&.include?(usability) || @valid_values2&.include?(usability))
           if pokemon.egg?
-            show_message(_INTL("This egg can't be chosen."))
+            show_message(_INTL("This Egg can't be chosen."))
           else
             show_message(_INTL("This Pokémon can't be chosen."))
           end

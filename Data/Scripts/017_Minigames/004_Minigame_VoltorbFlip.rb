@@ -559,7 +559,7 @@ class VoltorbFlip
           pbShowAndDispose
           @quit = true
         end
-      elsif pbConfirmMessage(_INTL("If you quit now, you will recieve {1} Coin(s). Will you quit?",
+      elsif pbConfirmMessage(_INTL("If you quit now, you will receive {1} Coin(s). Will you quit?",
                                    @points.to_s_formatted))
         pbMessage(_INTL("{1} received {2} Coin(s)!", $player.name, @points.to_s_formatted))
         old_coins = $player.coins
