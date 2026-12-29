@@ -1169,7 +1169,12 @@ class UI::PokemonStorageVisuals < UI::BaseVisuals
         update_visuals
         cmd_window.visible = true if !@sprites[:speech_box].busy?
         cmd_window.update
-        if !@sprites[:speech_box].busy?
+        if @sprites[:speech_box].busy?
+          if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
+            pbPlayDecisionSE if @sprites[:speech_box].pausing?
+            @sprites[:speech_box].resume
+          end
+        else
           if Input.trigger?(Input::BACK)
             pbPlayCancelSE
             ret = -1
@@ -1748,10 +1753,10 @@ class UI::PokemonStorage < UI::BaseScreen
       slot_pkmn = screen.slot_pokemon
       if screen.box >= 0
         if screen.index >= screen.storage.maxPokemon(screen.box)
-          screen.show_message("Can't place that there.")
+          screen.show_message(_INTL("Can't place that there."))
           next
         elsif held_pkmn.mail
-          screen.show_message("Please remove the mail.")
+          screen.show_message(_INTL("Please remove the mail."))
           next
         elsif held_pkmn.cannot_store
           screen.show_message(_INTL("{1} refuses to go into storage!", held_pkmn.name))
@@ -1780,10 +1785,10 @@ class UI::PokemonStorage < UI::BaseScreen
       pkmn = screen.pokemon   # The held Pokémon
       if screen.box >= 0
         if screen.index >= screen.storage.maxPokemon(screen.box)
-          screen.show_message("Can't place that there.")
+          screen.show_message(_INTL("Can't place that there."))
           next
         elsif pkmn.mail
-          screen.show_message("Please remove the mail.")
+          screen.show_message(_INTL("Please remove the mail."))
           next
         elsif pkmn.cannot_store
           screen.show_message(_INTL("{1} refuses to go into storage!", pkmn.name))
@@ -1830,7 +1835,7 @@ class UI::PokemonStorage < UI::BaseScreen
         screen.show_message(_INTL("That's your last Pokémon!"))
         next
       elsif pkmn.mail
-        screen.show_message("Please remove the mail.")
+        screen.show_message(_INTL("Please remove the mail."))
         next
       elsif pkmn.cannot_store
         screen.show_message(_INTL("{1} refuses to go into storage!", pkmn.name))
@@ -1942,7 +1947,7 @@ class UI::PokemonStorage < UI::BaseScreen
     :effect => proc { |screen|
       next if screen.holding_item? || !screen.slot_pokemon || !screen.slot_pokemon.hasItem?
       if screen.slot_pokemon.mail
-        screen.show_message("You can't move mail.")
+        screen.show_message(_INTL("You can't move mail."))
         next
       end
       screen.visuals.pick_up_item
@@ -1954,7 +1959,7 @@ class UI::PokemonStorage < UI::BaseScreen
       held_item = screen.item
       slot_pkmn = screen.slot_pokemon
       if slot_pkmn.mail
-        screen.show_message("You can't move mail.")
+        screen.show_message(_INTL("You can't move mail."))
         next
       end
       screen.visuals.swap_items

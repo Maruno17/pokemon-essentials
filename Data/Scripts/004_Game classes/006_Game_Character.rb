@@ -457,6 +457,7 @@ class Game_Character
 
   def move_type_custom
     return if jumping? || moving?
+    return if $game_temp.script_runners.include?(@move_route)   # In the middle of a script
     return if @move_route.list.size <= 1   # Empty move route
     start_index = @move_route_index
     (@move_route.list.size - 1).times do
@@ -572,7 +573,9 @@ class Game_Character
         when 43 then @blend_type = command.parameters[0]
         when 44 then pbSEPlay(command.parameters[0])
         when 45
-          eval(command.parameters[0])
+          move_route = @move_route
+          $game_temp.run_script_for(move_route) { eval(command.parameters[0]) }
+          return if @move_route != move_route   # Script changed the move route
           if command.parameters[0][/^move_random_range/] ||
              command.parameters[0][/^move_random_UD/] ||
              command.parameters[0][/^move_random_LR/]

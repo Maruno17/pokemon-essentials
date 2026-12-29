@@ -84,6 +84,7 @@ class PokemonEntryScene
       @sprites["entry"] = Window_TextEntry_Keyboard.new(
         initialText, 0, 0, 400 - 112, 96, helptext, true
       )
+      @sprites["entry"].ignored_characters = "\\>"   # Used in message commands and tags
       Input.text_input = true
     else
       @sprites["entry"] = Window_TextEntry.new(initialText, 0, 0, 400, 96, helptext, true)

@@ -251,7 +251,7 @@ class Battle::Move::UserFaintsExplosive
       count = @battle.pbAbleNonActiveCount(user.idxOwnSide)
       count += @battle.pbAbleNonActiveCount(user.idxOpposingSide)
       if count == 0
-        @battle.pbDisplay("But it failed!")
+        @battle.pbDisplay(_INTL("But it failed!"))
         return false
       end
     end

@@ -415,6 +415,8 @@ class Phone
 
     def play(dialogue, contact)
       start_message(contact)
+      contact_name             = _INTL(contact.name)
+      contact_name             = pbGetMessageFromHash(MessageTypes::TRAINER_NAMES, contact.name) if contact.trainer?
       contact_pokemon_species  = get_random_contact_pokemon_species(contact)
       random_encounter_species = get_random_encounter_species(contact)
       contact_map_name         = get_map_name(contact)
@@ -428,9 +430,10 @@ class Phone
           end
         end
       end
-      messages = dialogue.split("\\m")
+      messages = dialogue.split(/\\m(?!e\[)/)   # Don't split at \me[...]
+      messages.delete_if { |message| message.strip.empty? }   # In case there is no intro
       messages.each_with_index do |message, i|
-        message.gsub!(/\\TN/, _INTL(contact.name))
+        message.gsub!(/\\TN/, contact_name)
         message.gsub!(/\\TP/, contact_pokemon_species)
         message.gsub!(/\\TE/, random_encounter_species)
         message.gsub!(/\\TM/, contact_map_name)

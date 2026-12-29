@@ -219,13 +219,22 @@ end
 def pbPositionNearMsgWindow(cmdwindow, msgwindow, side)
   return if !cmdwindow
   if msgwindow
-    height = [cmdwindow.height, Graphics.height - msgwindow.height].min
+    # Get the larger of the spaces above and below the message window
+    space_above = msgwindow.y
+    space_below = Graphics.height - msgwindow.y - msgwindow.height
+    max_height = [space_above, space_below].max.to_i
+    if cmdwindow.is_a?(Window_DrawableCommand)
+      max_height += msgwindow.borderY / 2   # Can cover the message window's border
+      max_height -= (max_height - cmdwindow.borderY) % cmdwindow.rowHeight   # Only show whole rows
+      max_height = [max_height, cmdwindow.borderY + cmdwindow.rowHeight].max   # Show at least one row
+    end
+    height = [cmdwindow.height, max_height].min
     cmdwindow.height = height if cmdwindow.height != height
     cmdwindow.y = msgwindow.y - cmdwindow.height
     if cmdwindow.y < 0
       cmdwindow.y = msgwindow.y + msgwindow.height
       if cmdwindow.y + cmdwindow.height > Graphics.height
-        cmdwindow.y = msgwindow.y - cmdwindow.height
+        cmdwindow.y = (space_above >= space_below) ? 0 : Graphics.height - cmdwindow.height
       end
     end
     case side
@@ -242,10 +251,19 @@ def pbPositionNearMsgWindow(cmdwindow, msgwindow, side)
 end
 
 # internal function
+# Returns the message box's position and frame set by Change Text Options, which
+# aren't used by battles and other screens that have their own message box.
+def pbGetMessageOptions(msgwindow)
+  return 2, 0 if !$game_system || $game_temp&.in_battle || msgwindow.viewport
+  return $game_system.message_position, $game_system.message_frame
+end
+
+# internal function
 def pbRepositionMessageWindow(msgwindow, linecount = 2)
   msgwindow.height = (32 * linecount) + msgwindow.borderY
   msgwindow.y = Graphics.height - msgwindow.height
-  case $game_system&.message_position || 2
+  message_position, message_frame = pbGetMessageOptions(msgwindow)
+  case message_position
   when 0   # top
     msgwindow.y = 0
   when 1   # middle
@@ -253,7 +271,7 @@ def pbRepositionMessageWindow(msgwindow, linecount = 2)
   when 2   # bottom
     msgwindow.y = Graphics.height - msgwindow.height
   end
-  msgwindow.opacity = 0 if ($game_system&.message_frame || 0) != 0
+  msgwindow.opacity = 0 if message_frame == 1   # Hidden
 end
 
 # internal function
@@ -368,7 +386,7 @@ def get_text_colors_for_windowskin(windowskin, color, isDarkSkin)
     return MessageConfig::DARK_TEXT_MAIN_COLOR, MessageConfig::DARK_TEXT_SHADOW_COLOR
   end
   # Special colour as listed above
-  if isDarkSkin && color != 12   # Dark background, light text
+  if isDarkSkin && ![8, 12].include?(color)   # Dark background, light text
     if textcolors[2 * (color - 1)].is_a?(Color)
       return textcolors[(2 * (color - 1)) + 1], textcolors[2 * (color - 1)]
     end

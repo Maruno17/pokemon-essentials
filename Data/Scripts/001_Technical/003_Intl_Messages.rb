@@ -80,8 +80,13 @@ module Translator
               lastitem += " " if lastitem != ""
               lastitem += list.parameters[0].to_s
               neednewline = true
-            elsif list.code == 355 || list.code == 655   # Script or script continuation line
-              find_translatable_text_from_event_script(items, list.parameters[0])
+            elsif list.code == 355   # Script
+              script = list.parameters[0].to_s
+              ((j + 1)...event.list.size).each do |k|
+                break if ![355, 655].include?(event.list[k].code)   # Script or script continuation line
+                script += "\n" + event.list[k].parameters[0].to_s
+              end
+              find_translatable_text_from_event_script(items, script)
             elsif list.code == 111 && list.parameters[0] == 12   # Conditional Branch
               find_translatable_text_from_event_script(items, list.parameters[1])
             elsif list.code == 209   # Set Move Route
@@ -148,8 +153,13 @@ module Translator
                 lastitem += " " if lastitem != ""
                 lastitem += list.parameters[0].to_s
                 neednewline = true
-              elsif list.code == 355 || list.code == 655   # Script or script continuation line
-                find_translatable_text_from_event_script(items, list.parameters[0])
+              elsif list.code == 355   # Script
+                script = list.parameters[0].to_s
+                ((j + 1)...event.pages[i].list.size).each do |k|
+                  break if ![355, 655].include?(event.pages[i].list[k].code)   # Script or script continuation line
+                  script += "\n" + event.pages[i].list[k].parameters[0].to_s
+                end
+                find_translatable_text_from_event_script(items, script)
               elsif list.code == 111 && list.parameters[0] == 12   # Conditional Branch
                 find_translatable_text_from_event_script(items, list.parameters[1])
               elsif list.code == 209   # Set Move Route
@@ -164,6 +174,10 @@ module Translator
             if neednewline && lastitem != ""
               items.push(lastitem)
               lastitem = ""
+            end
+            event.pages[i].move_route.list.each do |command|   # Autonomous Movement
+              next if command.code != PBMoveRoute::SCRIPT
+              find_translatable_text_from_event_script(items, command.parameters[0])
             end
           end
         end
@@ -189,21 +203,26 @@ module Translator
     script.force_encoding(Encoding::UTF_8)
     script.scan(/(?:_INTL|_ISPRINTF)\s*\(\s*\"((?:[^\\\"]*\\\"?)*[^\"]*)\"/) do |s|
       string = s[0]
+      string.gsub!(/\\\\/, "\5")   # So that the "\r" in "\\r" isn't replaced
       string.gsub!(/\\r/, "\r")
       string.gsub!(/\\n/, "\n")
       string.gsub!(/\\1/, "\1")
       string.gsub!(/\\\"/, "\"")
-      string.gsub!(/\\\\/, "\\")
+      string.gsub!(/\005/, "\\")
       items.push(string)
     end
   end
 
   def find_translatable_text_from_event_script(items, script)
     script.force_encoding(Encoding::UTF_8)
-    script.scan(/(?:_I)\s*\(\s*\"((?:[^\\\"]*\\\"?)*[^\"]*)\"/) do |s|
+    script.scan(/(?:_I)\s*\(\s*\"((?:[^\\\"]|\\.)*)\"/m) do |s|
       string = s[0]
+      string.gsub!(/\\\\/, "\5")   # So that the "\r" in "\\r" isn't replaced
+      string.gsub!(/\\r/, "\r")
+      string.gsub!(/\\n/, "\n")
+      string.gsub!(/\\1/, "\1")
       string.gsub!(/\\\"/, "\"")
-      string.gsub!(/\\\\/, "\\")
+      string.gsub!(/\005/, "\\")
       items.push(string)
     end
   end
@@ -211,7 +230,7 @@ module Translator
   #-----------------------------------------------------------------------------
 
   def normalize_value(value)
-    if value[/[\r\n\t\x01]|^[\[\]]/]
+    if value[/[\r\n\t\x01]|^[\[\]#]/]
       ret = value.dup
       ret.gsub!(/\r/, "<<r>>")
       ret.gsub!(/\n/, "<<n>>")
@@ -219,13 +238,14 @@ module Translator
       ret.gsub!(/\x01/, "<<1>>")
       ret.gsub!(/^\[/, "<<[>>")
       ret.gsub!(/^\]/, "<<]>>")
+      ret.gsub!(/^#/, "<<#>>")
       return ret
     end
     return value
   end
 
   def denormalize_value(value)
-    if value[/<<[rnt1\[\]]>>/]
+    if value[/<<[rnt1\[\]#]>>/]
       ret = value.dup
       ret.gsub!(/<<r>>/, "\r")
       ret.gsub!(/<<n>>/, "\n")
@@ -233,6 +253,7 @@ module Translator
       ret.gsub!(/<<1>>/, "\1")
       ret.gsub!(/<<\[>>/, "[")
       ret.gsub!(/<<\]>>/, "]")
+      ret.gsub!(/<<#>>/, "#")
       return ret
     end
     return value
@@ -362,7 +383,7 @@ module Translator
       f.write("[#{section_name}]\r\n")
       keys = original_msgs.keys
       keys.each do |key|
-        next if nil_or_empty?(original_msgs[key])
+        next if nil_or_empty?(key) || nil_or_empty?(original_msgs[key])
         f.write(normalize_value(key) + "\r\n")
         text = (language_msgs && language_msgs[key]) ? language_msgs[key] : original_msgs[key]
         f.write(normalize_value(text) + "\r\n")

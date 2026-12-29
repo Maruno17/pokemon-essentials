@@ -241,7 +241,7 @@ class TriadScene
       Graphics.update
       Input.update
       pbUpdate
-      if Input.trigger?(Input::USE)
+      if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
         if @sprites["helpwindow"].busy?
           pbPlayDecisionSE if @sprites["helpwindow"].pausing?
           @sprites["helpwindow"].resume

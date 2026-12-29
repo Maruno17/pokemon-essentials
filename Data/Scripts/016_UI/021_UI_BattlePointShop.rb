@@ -44,7 +44,7 @@ class UI::BPShopVisuals < UI::MartVisuals
       Input.update
       update_visuals
       if @sprites[:speech_box].busy?
-        if Input.trigger?(Input::USE)
+        if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
           pbPlayDecisionSE if @sprites[:speech_box].pausing?
           @sprites[:speech_box].resume
         end

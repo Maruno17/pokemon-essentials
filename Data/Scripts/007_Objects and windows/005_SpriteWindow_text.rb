@@ -289,6 +289,7 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
     @curchar = 0
     @drawncurchar = -1
     @lastDrawnChar = -1
+    @lastchar = -1
     @text = value
     @textlength = unformattedTextLength(value)
     @scrollstate = 0
@@ -320,7 +321,7 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
           height = chy if height < chy
           if !ch[5] && ch[0] == "\n"
             numlines += 1
-            if numlines >= visiblelines
+            if numlines >= visiblelines && @textchars.reject { |c| c == "\2" }.last != "\1"   # Not already pausing here
               fclone = ch.clone
               fclone[0] = "\1"
               @fmtchars.push(fclone)
@@ -349,7 +350,7 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
         end
       end
       @bitmapwidth = width
-      @bitmapheight = height
+      @bitmapheight = [height, self.height - self.borderY].max
       @numtextchars = @textchars.length
     end
     stopPause
@@ -491,7 +492,7 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
       @lastDrawnChar = i
     end
     # all characters were drawn, reset old font
-    self.contents.font = @oldfont if !self.letterbyletter && @oldfont
+    self.contents.font = @oldfont if @oldfont
     if numchars > 0 && numchars != @numtextchars
       fch = @fmtchars[numchars - 1]
       if fch
@@ -558,7 +559,6 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
     else
       @displaying = false
       @scrollstate = 0
-      @scrollY = 0
       @scroll_timer_start = nil
       @linesdrawn = 0
     end
@@ -574,6 +574,9 @@ class Window_AdvancedTextPokemon < SpriteWindow_Base
           self.startPause
         end
         refresh
+        # Finish displaying as soon as the last character appears (unless the text
+        # still has to scroll or pause)
+        @curchar = @numtextchars + 1 if @curchar == @numtextchars - 1 && !["\n", "\2"].include?(@textchars[@curchar])
       end
     end
   end
@@ -636,6 +639,12 @@ class Window_InputNumberPokemon < SpriteWindow_Base
     @baseColor, @shadowColor = getDefaultTextColors(self.windowskin)
     @index = digits_max - 1
     self.active = true
+    refresh
+  end
+
+  def setSkin(skin)
+    super(skin)
+    @baseColor, @shadowColor = getDefaultTextColors(self.windowskin)
     refresh
   end
 
@@ -1106,6 +1115,7 @@ class Window_DrawableCommand < SpriteWindow_SelectableEx
     dims[0] = [self.borderX + 1,
                (width * self.columns) + self.borderX + ((self.columns - 1) * self.columnSpacing)].max
     dims[1] = [self.borderY + 1, windowheight].max
+    dims[0] = [dims[0], Graphics.width].min
     dims[1] = [dims[1], Graphics.height].min
   end
 
@@ -1318,10 +1328,10 @@ class Window_AdvancedCommandPokemon < Window_DrawableCommand
     dims = [nil, 0]
     chars = getFormattedText(bitmap, 0, 0,
                              Graphics.width - self.borderX - SpriteWindow_Base::TEXT_PADDING - 16,
-                             -1, text, self.rowHeight, true, true)
+                             -1, "<c3=,>#{text}", self.rowHeight, true, true, true)
     chars.each do |ch|
       dims[0] = (dims[0]) ? [dims[0], ch[1]].min : ch[1]
-      dims[1] = [dims[1], ch[1] + ch[3]].max
+      dims[1] = [dims[1], ch[1] + ch[3] - 2].max   # Without the gap after the character
     end
     dims[0] = 0 if !dims[0]
     return dims[1] - dims[0]
@@ -1336,21 +1346,7 @@ class Window_AdvancedCommandPokemon < Window_DrawableCommand
       tmp_bitmap = Bitmap.new(1, 1)
       pbSetSystemFont(tmp_bitmap)
       commands.each do |cmd|
-        txt = toUnformattedText(cmd).gsub(/\n/, "")
-        txt_width = tmp_bitmap.text_size(txt).width
-        check_text = cmd
-        while check_text[text_format_regexp]
-          if $~[2].downcase == "icon" && $~[3]
-            check_text = $~.post_match
-            filename = $~[4].sub(/\s+$/, "")
-            temp_graphic = Bitmap.new("Graphics/Icons/#{filename}")
-            txt_width += temp_graphic.width
-            temp_graphic.dispose
-          else
-            check_text = $~.post_match
-          end
-        end
-        width = [width, txt_width].max
+        width = [width, textWidth(tmp_bitmap, cmd)].max
       end
       # one 16 to allow cursor
       width += 16 + 16 + SpriteWindow_Base::TEXT_PADDING
@@ -1360,6 +1356,7 @@ class Window_AdvancedCommandPokemon < Window_DrawableCommand
     dims[0] = [self.borderX + 1,
                (width * self.columns) + self.borderX + ((self.columns - 1) * self.columnSpacing)].max
     dims[1] = [self.borderY + 1, windowheight].max
+    dims[0] = [dims[0], Graphics.width].min
     dims[1] = [dims[1], Graphics.height].min
   end
 
@@ -1383,7 +1380,9 @@ class Window_AdvancedCommandPokemon < Window_DrawableCommand
                        rect.width, rect.height, @commands[index], self.baseColor, self.shadowColor)
     else
       chars = getFormattedText(self.contents, rect.x, rect.y + (self.contents.text_offset_y || 0) + 2,   # TEXT OFFSET
-                               rect.width, rect.height, @commands[index], rect.height, true, true, false, self)
+                               rect.width, rect.height,
+                               "<c3=,>#{@commands[index]}",   # Uses this window's text colors
+                               rect.height, true, true, false, self)
       drawFormattedChars(self.contents, chars)
     end
   end

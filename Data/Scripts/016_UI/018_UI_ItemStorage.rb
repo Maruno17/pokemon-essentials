@@ -275,14 +275,22 @@ module UIHelper
     cw = helpwindow
     oldvisible = cw.visible
     cw.letterbyletter = true
-    cw.text           = msg + "\1"
+    cw.text           = (msg[-1, 1] == "\1") ? msg : msg + "\1"
     cw.visible        = true
     pbBottomLeftLines(cw, 2)
     loop do
       Graphics.update
       Input.update
       (block_given?) ? yield : cw.update
-      break if !cw.busy? && (brief || (Input.trigger?(Input::USE) && cw.resume))
+      if cw.busy?
+        if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
+          pbPlayDecisionSE if cw.pausing?
+          cw.resume
+        end
+      elsif brief || Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
+        cw.resume
+        break
+      end
     end
     cw.visible = oldvisible
   end
@@ -327,7 +335,12 @@ module UIHelper
       Input.update
       cw.update
       (block_given?) ? yield : dw.update
-      if !dw.busy? && dw.resume
+      if dw.busy?
+        if Input.trigger?(Input::USE) || Input.trigger?(Input::BACK)
+          pbPlayDecisionSE if dw.pausing?
+          dw.resume
+        end
+      elsif dw.resume
         if Input.trigger?(Input::BACK)
           pbPlayCancelSE
           break
@@ -345,6 +358,7 @@ module UIHelper
 
   def pbChooseNumber(helpwindow, helptext, maximum, initnum = 1)
     oldvisible = helpwindow.visible
+    old_letter_by_letter = helpwindow.letterbyletter
     helpwindow.visible        = true
     helpwindow.text           = helptext
     helpwindow.letterbyletter = false
@@ -393,6 +407,7 @@ module UIHelper
     end
     numwindow.dispose
     helpwindow.visible = oldvisible
+    helpwindow.letterbyletter = old_letter_by_letter
     return ret
   end
 

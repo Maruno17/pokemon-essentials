@@ -89,10 +89,11 @@ def fmtReplaceEscapes(text)
   text.gsub!(/&amp;/, "&")
   text.gsub!(/&m;/, "♂")
   text.gsub!(/&f;/, "♀")
+  text.gsub!(/\005/, "\\")   # Escaped backslash, see def pbMessageDisplay_ReplaceMessageText
 end
 
 def toUnformattedText(text)
-  text2 = text.clone
+  text2 = text.dup   # A clone of frozen text would also be frozen
   pbMessageDisplay_ReplaceMessageText(nil, text2)
   text2 = text2.gsub(text_format_regexp, "")
   fmtReplaceEscapes(text2)
@@ -169,16 +170,17 @@ def getFormattedTextFast(bitmap, xDst, yDst, widthDst, heightDst, text, lineheig
     end
     isspace = (textchars[position][/\s/] || isWaitChar(textchars[position])) ? true : false
     isCJKChar = is_CJK?(textchars[position])
-    if hadspace && !isspace && !isCJKChar
+    if hadspace && (!isspace || textchars[position] == "\2") && !isCJKChar
       # set last word to here
       lastword[0] = characters.length
       lastword[1] = x
       hadspace = false
       hadnonspace = true
-    elsif isspace
+    elsif isspace && textchars[position] != "\2"   # Don't split words at an auto-resuming pause
       hadspace = true
-    elsif isCJKChar
-      # CJK characters can always break, treat each as a potential word boundary
+    elsif isCJKChar || (lastword[1] == 0 && x + width + 2 > widthDst)
+      # CJK characters can always break, treat each as a potential word boundary.
+      # A word that is longer than a whole line can also break at any character.
       lastword[0] = characters.length
       lastword[1] = x
       hadspace = false
@@ -195,7 +197,7 @@ def getFormattedTextFast(bitmap, xDst, yDst, widthDst, heightDst, text, lineheig
     end
     x += width
     if !explicitBreaksOnly && x + 2 > widthDst && lastword[1] != 0 &&
-       (!hadnonspace || !hadspace)
+       (!hadnonspace || !hadspace) && textchars[position] != "\2"
       havenl = true
       characters.insert(lastword[0], ["\n", x, (y * lineheight) + yDst, 0, lineheight,
                                       false, false, false, colorclone, nil, false, false, "", 8, position])
@@ -371,6 +373,8 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
     text = $~.post_match
   end
   if controls.length == 0
+    text = text.dup
+    fmtReplaceEscapes(text)
     ret = getFormattedTextFast(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight,
                                newlineBreaks, explicitBreaksOnly)
     dummybitmap&.dispose
@@ -432,7 +436,7 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
     nextline = 0
     graphic = nil
     graphicX = 0
-    graphicY = 4
+    graphicY = 0
     graphicWidth = nil
     graphicHeight = nil
     graphicRect = nil
@@ -556,9 +560,16 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
       end
       controls[i] = nil
     end
+    break if position == textchars.length && !graphic
+    # Don't start a new line if there is no more text or graphic to put on it
+    if nextline > 0 && !graphic && textchars[position..-1].all? { |ch| isWaitChar(ch) } &&
+       controls.none? { |ctrl| ctrl && ["icon", "img"].include?(ctrl[0]) }
+      nextline = 0
+    end
     bitmap.font.bold = (boldcount > 0)
     bitmap.font.italic = (italiccount > 0)
     if graphic
+      whole_graphic = !graphicWidth
       if !graphicWidth
         tempgraphic = Bitmap.new(graphic)
         graphicWidth = tempgraphic.width
@@ -568,7 +579,7 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
       width = graphicWidth   # +8  # No padding
       xStart = 0   # 4
       yStart = [(lineheight / 2) - (graphicHeight / 2), 0].max
-      yStart += 4   # TEXT OFFSET
+      yStart += 4 if !whole_graphic || graphicHeight > lineheight   # TEXT OFFSET
       graphicRect = Rect.new(graphicX, graphicY, graphicWidth, graphicHeight)
     else
       xStart = 0
@@ -587,7 +598,7 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
     nextline.times do
       havenl = true
       characters.push(["\n", x, (y * lineheight) + yDst, 0, lineheight, false, false, false,
-                       defaultcolors[0], defaultcolors[1], false, false, "", 8, position, nil, 0])
+                       defaultcolors[0], defaultcolors[1], false, false, "", 8, position - 1, nil, 0])
       charactersInternal.push([alignment, y, 0])
       y += 1
       x = 0
@@ -596,7 +607,7 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
       hadspace = false
       hadnonspace = false
     end
-    if textchars[position] == "\n"
+    if !graphic && textchars[position] == "\n"
       if newlineBreaks
         if nextline == 0
           havenl = true
@@ -613,28 +624,29 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
         next
       else
         textchars[position] = " "
-        if !graphic
-          width = bitmap.text_size(textchars[position]).width
-          width += 2 if width > 0 && outline2count > 0
-        end
+        width = bitmap.text_size(textchars[position]).width
+        width += 2 if width > 0 && outline2count > 0
       end
     end
     isspace = false
     isCJKChar = false
-    if textchars[position]
+    if !graphic && textchars[position]
       isspace = (textchars[position][/\s/] || isWaitChar(textchars[position])) ? true : false
       isCJKChar = is_CJK?(textchars[position])
     end
-    if hadspace && !isspace && !isCJKChar
+    if hadspace && (!isspace || textchars[position] == "\2") && !isCJKChar
       # set last word to here
       lastword[0] = characters.length
       lastword[1] = x
       hadspace = false
       hadnonspace = true
-    elsif isspace
+    elsif isspace && textchars[position] != "\2"   # Don't split words at an auto-resuming pause
       hadspace = true
-    elsif isCJKChar
-      # CJK characters can always break, treat each as a potential word boundary
+    elsif isCJKChar || (graphic && characters.last && characters.last[5]) ||
+          (lastword[1] == 0 && x + width + 2 > widthDst)
+      # CJK characters and graphics next to each other can always break, treat each
+      # as a potential word boundary. A word that is longer than a whole line can
+      # also break at any character.
       lastword[0] = characters.length
       lastword[1] = x
       hadspace = false
@@ -659,12 +671,13 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
     end
     x += width
     if !explicitBreaksOnly && x + 2 > widthDst && lastword[1] != 0 &&
-       (!hadnonspace || !hadspace)
+       (!hadnonspace || !hadspace) && (graphic || textchars[position] != "\2")
       havenl = true
+      last_position = (lastword[0] > 0) ? characters[lastword[0] - 1][14] : position
       characters.insert(lastword[0], ["\n", x, (y * lineheight) + yDst, 0, lineheight,
                                       false, false, false,
                                       defaultcolors[0], defaultcolors[1],
-                                      false, false, "", 8, position, nil])
+                                      false, false, "", 8, last_position, nil])
       charactersInternal.insert(lastword[0], [alignment, y, 0])
       lastword[0] += 1
       y += 1
@@ -771,7 +784,7 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
     lastalign = charactersInternal[i][0]
     lasty = charactersInternal[i][1]
     extraspace = (charactersInternal[i][4]) ? charactersInternal[i][4] : 0
-    totalwidth += c[3] - extraspace
+    totalwidth = c[1] + c[3] - extraspace if c[5] || !c[0][/[\s\1\2]/]
   end
   widthblocks.push([runstart, characters.length, lastalign, totalwidth, lasty])
   if collapseAlignments
@@ -783,6 +796,8 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
       if totalLineWidths[y] != 0
         # padding in case more than one line has different alignments
         totalLineWidths[y] += 16
+      elsif block[2] == 1
+        totalLineWidths[y] += 6   # Right-aligned text has a gap after it
       end
       totalLineWidths[y] += block[3]
     end
@@ -794,7 +809,7 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
     next if block[0] >= block[1]
     (block[0]...block[1]).each do |i|
       case block[2]
-      when 1 then characters[i][1] = xDst + (widthDst - block[3] - 4) + characters[i][1]
+      when 1 then characters[i][1] = xDst + [widthDst - block[3] - 4, 0].max + characters[i][1]
       when 2 then characters[i][1] = xDst + ((widthDst / 2) - (block[3] / 2)) + characters[i][1]
       else        characters[i][1] = xDst + characters[i][1]
       end
@@ -802,6 +817,21 @@ def getFormattedText(bitmap, xDst, yDst, widthDst, heightDst, text, lineheight =
   end
   # Remove all characters with Y greater or equal to _yDst_+_heightDst_
   characters.delete_if { |ch| ch[2] >= yDst + heightDst } if heightDst >= 0
+  # Line up the bottom of smaller text with other text on the same line
+  line_font_sizes = {}   # Largest font size at each Y
+  characters.each do |ch|
+    next if ch[5] || ch[0][/\s/] || isWaitChar(ch[0])   # Is a graphic or can't be seen
+    line_font_sizes[ch[2]] = [line_font_sizes[ch[2]] || 0, ch[13]].max
+  end
+  characters.each do |ch|
+    next if ch[5] || ch[0] == "\n"
+    font_size = [line_font_sizes[ch[2]] || 0, defaultfontsize].min
+    next if ch[13] >= font_size
+    # The bottom of a letter is about 80% of the font size from its top
+    offset = [((font_size - ch[13]) * 0.8).round, ch[4] - 1].min
+    ch[2] += offset
+    ch[4] -= offset
+  end
   bitmap.font = oldfont
   dummybitmap&.dispose
   return characters
@@ -823,7 +853,7 @@ def getLineBrokenText(bitmap, value, width, dims)
   position = 0
   column = 0
   return ret if !bitmap || bitmap.disposed? || width <= 0
-  textmsg = value.clone
+  textmsg = value.dup   # A clone of a frozen value would also be frozen
   ret.push(["", 0, 0, 0, bitmap.text_size("X").height, 0, 0, 0, 0])
   while (c = textmsg.slice!(/\n|[\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF]|(\S*([ \r\t\f]?))/)) != nil
     break if c == ""
@@ -878,9 +908,9 @@ def getLineBrokenChunks(bitmap, value, width, dims, plain = false)
   re = /<c=([^>]+)>/
   reNoMatch = /<c=[^>]+>/
   return ret if !bitmap || bitmap.disposed? || width <= 0
-  textmsg = value.clone
+  textmsg = value.dup   # A clone of a frozen value would also be frozen
   color = Font.default_color
-  while (c = textmsg.slice!(/\n|(([^\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF]*[\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF]))|[^ \r\t\f\n\-]*\-+|(\S*([ \r\t\f]?))/)) != nil
+  while (c = textmsg.slice!(/\n|(([^\s\-\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF]*[\u4E00-\u9FFF\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF]))|[^ \r\t\f\n\-]*\-+|(\S*([ \r\t\f]?))/)) != nil
     break if c == ""
     ccheck = c
     if ccheck == "\n"
