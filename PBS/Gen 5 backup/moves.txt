@@ -1257,7 +1257,7 @@ Target = NearOther
 FunctionCode = LowerTargetSpeed1
 Flags = Contact,CanProtect,CanMirrorMove
 EffectChance = 100
-Description = The user makes a swift attacks on the target's legs. This also lowers the target's Speed stat.
+Description = The user makes a swift attack on the target's legs. This also lowers the target's Speed stat.
 #-------------------------------
 [REVENGE]
 Name = Revenge
@@ -2554,7 +2554,7 @@ Target = NearOther
 FunctionCode = HitTwoToFiveTimes
 Kind = Bomb
 Flags = CanProtect,CanMirrorMove
-Description = The user attacks by forcefully shooting seeds at the target. This move hits two to five times a row.
+Description = The user attacks by forcefully shooting seeds at the target. This move hits two to five times in a row.
 #-------------------------------
 [ABSORB]
 Name = Absorb
@@ -2700,7 +2700,7 @@ TotalPP = 10
 Target = NearOther
 FunctionCode = SetTargetAbilityToInsomnia
 Flags = CanProtect,CanMirrorMove
-Description = A seed that causes worry is planted on the  target. It prevents sleep by making the target's Ability Insomnia.
+Description = A seed that causes worry is planted on the target. It prevents sleep by making the target's Ability Insomnia.
 #-------------------------------
 [EARTHQUAKE]
 Name = Earthquake
@@ -2851,7 +2851,7 @@ Target = NearOther
 FunctionCode = LowerTargetAccuracy1
 Flags = CanProtect,CanMirrorMove
 EffectChance = 100
-Description = The user hurls mud in the target's face to inflict damage. This also lower the target's accuracy.
+Description = The user hurls mud in the target's face to inflict damage. This also lowers the target's accuracy.
 #-------------------------------
 [FISSURE]
 Name = Fissure
@@ -2875,7 +2875,7 @@ TotalPP = 30
 Target = AllNearOthers
 FunctionCode = RandomPowerDoublePowerIfTargetUnderground
 Flags = CanProtect,CanMirrorMove
-Description = The user attacks everyhting around it with a ground-shaking quake. This move's power varies.
+Description = The user attacks everything around it with a ground-shaking quake. This move's power varies.
 #-------------------------------
 [MUDSPORT]
 Name = Mud Sport
@@ -6096,7 +6096,7 @@ TotalPP = 10
 Target = UserSide
 Priority = 3
 FunctionCode = ProtectUserSideFromMultiTargetDamagingMoves
-Description = The user and its allies are protected from wide-ranging attacks for one turn. If used in succession, its chances of failing rises.
+Description = The user and its allies are protected from wide-ranging attacks for one turn. If used in succession, its chance of failing rises.
 #-------------------------------
 [DOOMDESIRE]
 Name = Doom Desire
@@ -6621,7 +6621,7 @@ Accuracy = 0
 TotalPP = 15
 Target = BothSides
 FunctionCode = StartWeakenFireMoves
-Description = The user soaks itself with water. The weakens Fire-type moves while the user is in the battle.
+Description = The user soaks itself with water. This weakens Fire-type moves while the user is in the battle.
 #-------------------------------
 [WITHDRAW]
 Name = Withdraw
