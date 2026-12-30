@@ -140,7 +140,7 @@ class Debug::EditorBase
 
   CONTAINER_BORDER    = 3
   WINDOW_WIDTH        = 1200
-  WINDOW_HEIGHT       = 800
+  WINDOW_HEIGHT       = [900, Graphics.display_height - 100].min   # 100 is ~ height of window title bar and taskbar
   LIST_BORDER_PADDING = UIControls::List::LIST_FRAME_THICKNESS * 2
   # NOTE: The innermost ring of pixels drawn around an area are the same color
   #       as it, making it look 1 pixel wider in each direction than it actually
@@ -190,7 +190,7 @@ class Debug::EditorBase
   PROPERTIES_CONTAINER_Y      = ITEM_LIST_CONTAINER_Y
   PROPERTIES_CONTAINER_WIDTH  = -1   # All remaining width
   PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
-  ITEM_LIST_ROWS              = 25
+  ITEM_LIST_ROWS              = [30, (WINDOW_HEIGHT - MENU_BAR_HEIGHT - HEADER_HEIGHT - 90) / UIControls::List::ROW_HEIGHT].min
 
   # Pop-up window
   MESSAGE_BOX_WIDTH   = WINDOW_WIDTH * 3 / 4
