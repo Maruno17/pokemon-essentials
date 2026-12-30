@@ -3,17 +3,14 @@
 #===============================================================================
 class Debug::PBSEditor::TownMap < Debug::EditorBase
   GAME_DATA               = :TownMap
-  REGIONS_LIST_ROWS       = 8
+  ITEM_LIST_ROWS          = 8
   GAME_SWITCHES_LIST_ROWS = 8
   COMMON_FLAGS            = []
 
-  ITEM_LIST_CONTAINER_X              = 0
-  ITEM_LIST_CONTAINER_Y              = MENU_BAR_Y + MENU_BAR_HEIGHT
-  ITEM_LIST_CONTAINER_WIDTH          = 210
-  ITEM_LIST_CONTAINER_HEIGHT         = UIControls::ListedContainer::HEADER_HEIGHT +               # Header
-                                       (REGIONS_LIST_ROWS * ROW_HEIGHT) + LIST_HEIGHT_PADDING +   # List box
-                                       ELEMENT_SPACING + MEDIUM_BUTTON_HEIGHT + EDGE_BUFFER +     # Buttons
-                                       (CONTAINER_BORDER * 2)                                     # Border
+  ITEM_LIST_CONTAINER_HEIGHT         = UIControls::ListedContainer::HEADER_HEIGHT +             # Header
+                                       (ITEM_LIST_ROWS * ROW_HEIGHT) + LIST_HEIGHT_PADDING +    # List box
+                                       ELEMENT_SPACING + MEDIUM_BUTTON_HEIGHT + EDGE_BUFFER +   # Buttons
+                                       (CONTAINER_BORDER * 2)                                   # Border
   DISPLAY_OPTIONS_CONTAINER_X        = ITEM_LIST_CONTAINER_X
   DISPLAY_OPTIONS_CONTAINER_Y        = ITEM_LIST_CONTAINER_Y + ITEM_LIST_CONTAINER_HEIGHT
   DISPLAY_OPTIONS_CONTAINER_WIDTH    = ITEM_LIST_CONTAINER_WIDTH
@@ -124,18 +121,16 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
     @sprites[:selected_point].visible = false
   end
 
-  def initialize_controls
-    super   # Menu bar
-    initialize_regions_list_controls
+  def initialize_item_list_controls
+    # List, Add button, Delete button
+    add_item_list_controls(:item_list, ITEM_LIST_ROWS, :basic, false)
+  end
+
+  def initialize_property_controls
     initialize_display_options
     initialize_map_controls
     initialize_region_property_controls
     initialize_point_controls
-  end
-
-  def initialize_regions_list_controls
-    # List, Add button, Delete button
-    add_item_list_controls(:item_list, REGIONS_LIST_ROWS, :basic, false)
   end
 
   def initialize_display_options
@@ -334,20 +329,20 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
   #       now.
   def set_region_component_values
     container = @containers[:region_properties]
-    container.get_control(:item_id).value          = @item_id
-    container.get_control(:item_name).value        = @item.real_name
-    container.get_control(:filename).text          = @item.filename || ""
-    container.get_control(:margins_x).value        = @item.margins[0]
-    container.get_control(:margins_y).value        = @item.margins[1]
-    container.get_control(:point_size_x).value     = @item.point_size[0]
-    container.get_control(:point_size_y).value     = @item.point_size[1]
-    container.get_control(:size_x).value           = @item.size[0]
-    container.get_control(:size_y).value           = @item.size[1]
-    container.get_control(:pbs_file_suffix).value  = @item.pbs_file_suffix
+    container.get_control(:item_id)&.value         = @item_id
+    container.get_control(:item_name)&.value       = @item.real_name
+    container.get_control(:filename)&.text         = @item.filename || ""
+    container.get_control(:margins_x)&.value       = @item.margins[0]
+    container.get_control(:margins_y)&.value       = @item.margins[1]
+    container.get_control(:point_size_x)&.value    = @item.point_size[0]
+    container.get_control(:point_size_y)&.value    = @item.point_size[1]
+    container.get_control(:size_x)&.value          = @item.size[0]
+    container.get_control(:size_y)&.value          = @item.size[1]
+    container.get_control(:pbs_file_suffix)&.value = @item.pbs_file_suffix
     container.get_control(:common_flags)&.selected = @common_flags
-    container.get_control(:flags).options          = @flags
-    container.get_control(:flags).selected         = -1
-    container.get_control(:flag).value             = ""
+    container.get_control(:flags)&.options         = @flags
+    container.get_control(:flags)&.selected        = -1
+    container.get_control(:flag)&.value            = ""
   end
 
   def set_point_component_values
@@ -356,38 +351,38 @@ class Debug::PBSEditor::TownMap < Debug::EditorBase
       (@coordinate) ? ctrl.enable : ctrl.disable
     end
     if @selected_point.nil?
-      container.get_control(:position_x).value              = (@coordinate) ? @coordinate[0] : 0
-      container.get_control(:position_y).value              = (@coordinate) ? @coordinate[1] : 0
-      container.get_control(:point_name).value              = ""
-      container.get_control(:point_description).value       = ""
-      container.get_control(:point_filename).value          = ""
-      container.get_control(:point_switch).value            = 0
-      container.get_control(:point_fly_destination).value   = ""
-      container.get_control(:point_hide_fly_icon).value     = false
-      container.get_control(:point_fly_icon_offset_x).value = 0
-      container.get_control(:point_fly_icon_offset_y).value = 0
+      container.get_control(:position_x)&.value              = (@coordinate) ? @coordinate[0] : 0
+      container.get_control(:position_y)&.value              = (@coordinate) ? @coordinate[1] : 0
+      container.get_control(:point_name)&.value              = ""
+      container.get_control(:point_description)&.value       = ""
+      container.get_control(:point_filename)&.value          = ""
+      container.get_control(:point_switch)&.value            = 0
+      container.get_control(:point_fly_destination)&.value   = ""
+      container.get_control(:point_hide_fly_icon)&.value     = false
+      container.get_control(:point_fly_icon_offset_x)&.value = 0
+      container.get_control(:point_fly_icon_offset_y)&.value = 0
       return
     end
-    container.get_control(:position_x).value              = @coordinate[0]
-    container.get_control(:position_y).value              = @coordinate[1]
-    container.get_control(:point_name).value              = @selected_point[:real_name]
-    container.get_control(:point_description).value       = @selected_point[:real_description]
-    container.get_control(:point_filename).text           = @selected_point[:image]
-    container.get_control(:point_switch).value            = @selected_point[:switch]
+    container.get_control(:position_x)&.value              = @coordinate[0]
+    container.get_control(:position_y)&.value              = @coordinate[1]
+    container.get_control(:point_name)&.value              = @selected_point[:real_name]
+    container.get_control(:point_description)&.value       = @selected_point[:real_description]
+    container.get_control(:point_filename)&.text           = @selected_point[:image]
+    container.get_control(:point_switch)&.value            = @selected_point[:switch]
     set_point_fly_spot_text
-    container.get_control(:point_hide_fly_icon).value     = @selected_point[:hide_fly_icon]
-    container.get_control(:point_fly_icon_offset_x).value = (@selected_point[:fly_icon_offset]) ? @selected_point[:fly_icon_offset][0] : 0
-    container.get_control(:point_fly_icon_offset_y).value = (@selected_point[:fly_icon_offset]) ? @selected_point[:fly_icon_offset][1] : 0
+    container.get_control(:point_hide_fly_icon)&.value     = @selected_point[:hide_fly_icon]
+    container.get_control(:point_fly_icon_offset_x)&.value = (@selected_point[:fly_icon_offset]) ? @selected_point[:fly_icon_offset][0] : 0
+    container.get_control(:point_fly_icon_offset_y)&.value = (@selected_point[:fly_icon_offset]) ? @selected_point[:fly_icon_offset][1] : 0
   end
 
   def set_point_fly_spot_text
     if @selected_point.nil?
-      @containers[:point_properties].get_control(:point_fly_destination).text = ""
+      @containers[:point_properties].get_control(:point_fly_destination)&.text = ""
       return
     end
     spot = @selected_point[:fly_spot]
     fly_spot_text = (spot) ? Debug.map_name_and_coordinates(*spot) : ""
-    @containers[:point_properties].get_control(:point_fly_destination).text = fly_spot_text
+    @containers[:point_properties].get_control(:point_fly_destination)&.text = fly_spot_text
   end
 
   #-----------------------------------------------------------------------------

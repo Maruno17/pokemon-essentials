@@ -139,8 +139,8 @@ class Debug::EditorBase
   COMMON_FLAGS = []
 
   CONTAINER_BORDER    = 3
-  WINDOW_WIDTH        = 1024
-  WINDOW_HEIGHT       = 768
+  WINDOW_WIDTH        = 1200
+  WINDOW_HEIGHT       = 800
   LIST_BORDER_PADDING = UIControls::List::LIST_FRAME_THICKNESS * 2
   # NOTE: The innermost ring of pixels drawn around an area are the same color
   #       as it, making it look 1 pixel wider in each direction than it actually
@@ -182,6 +182,16 @@ class Debug::EditorBase
   COLOR_SCHEME_CONTROL_Y      = (MENU_BAR_HEIGHT - (CONTAINER_BORDER * 2) - COLOR_SCHEME_CONTROL_HEIGHT) / 2
   COLOR_SCHEME_LABEL_X        = COLOR_SCHEME_CONTROL_X - 105
 
+  ITEM_LIST_CONTAINER_X       = 0
+  ITEM_LIST_CONTAINER_Y       = MENU_BAR_Y + MENU_BAR_HEIGHT
+  ITEM_LIST_CONTAINER_WIDTH   = 240
+  ITEM_LIST_CONTAINER_HEIGHT  = -1   # All remaining height
+  PROPERTIES_CONTAINER_X      = ITEM_LIST_CONTAINER_X + ITEM_LIST_CONTAINER_WIDTH
+  PROPERTIES_CONTAINER_Y      = ITEM_LIST_CONTAINER_Y
+  PROPERTIES_CONTAINER_WIDTH  = -1   # All remaining width
+  PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
+  ITEM_LIST_ROWS              = 25
+
   # Pop-up window
   MESSAGE_BOX_WIDTH   = WINDOW_WIDTH * 3 / 4
   MESSAGE_BOX_HEIGHT  = 160
@@ -218,9 +228,15 @@ class Debug::EditorBase
   BASE_CONTAINER_AREAS = {
     :menu_bar => [0, 0, WINDOW_WIDTH, MENU_BAR_BUTTON_HEIGHT + ((CONTAINER_BORDER + EDGE_SPACING) * 2)]
   }
-  CONTAINER_AREAS = {}   # To be replaced by child classes
-  SCROLLABLE_CONTAINER_AREAS = {}   # To be replaced by child classes
-  CONTAINER_LABEL_WIDTHS = {}
+  CONTAINER_AREAS = {   # Can be replaced by child classes
+    :item_list => [ITEM_LIST_CONTAINER_X, ITEM_LIST_CONTAINER_Y, ITEM_LIST_CONTAINER_WIDTH, ITEM_LIST_CONTAINER_HEIGHT]
+  }
+  SCROLLABLE_CONTAINER_AREAS = {   # Can be replaced by child classes
+    :properties => [PROPERTIES_CONTAINER_X, PROPERTIES_CONTAINER_Y, PROPERTIES_CONTAINER_WIDTH, PROPERTIES_CONTAINER_HEIGHT]
+  }
+  CONTAINER_LABEL_WIDTHS = {
+    :properties => 135,
+  }
 
   GRAPHICS_FILE_TYPES = [".png", ".jpg", ".jpeg"]
   AUDIO_FILE_TYPES = [".wav", ".ogg", ".mp3", ".midi", ".mid", ".wma"]
@@ -325,6 +341,8 @@ class Debug::EditorBase
 
   def initialize_controls
     initialize_menu_bar_controls
+    initialize_item_list_controls
+    initialize_property_controls
   end
 
   def initialize_menu_bar_controls
@@ -350,6 +368,12 @@ class Debug::EditorBase
     label.header = true
     container.add_control_at(:editor_label, 0, COLOR_SCHEME_CONTROL_Y, label)
   end
+
+  def initialize_item_list_controls
+    add_item_list_controls(:item_list, ITEM_LIST_ROWS)
+  end
+
+  def initialize_property_controls; end
 
   def initialize_values
     set_all_component_values

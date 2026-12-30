@@ -2,18 +2,14 @@
 #
 #===============================================================================
 class Debug::PBSEditor::MapMetadata < Debug::EditorBase
-  GAME_DATA              = :MapMetadata
-  MAP_METADATA_LIST_ROWS = 25
-  COMMON_FLAGS           = ["IceRock",
-                            "MossRock",
-                            "Magnetic",
-                            "DistortionWorld",
-                            "NoPhoneSignal",
-                            "DisableBoxLink",
-                            "HideEncountersInPokedex",
-                            "CertainCaptures",
-                            "ScaleWildEncounterLevels"]
-  BASIC_PROPERTY_SETS    = {   # Basic way of setting a changed property
+  GAME_DATA           = :MapMetadata
+  COMMON_FLAGS        = ["IceRock", "MossRock", "Magnetic",
+                         "DistortionWorld",
+                         "NoPhoneSignal", "DisableBoxLink",
+                         "HideEncountersInPokedex",
+                         "CertainCaptures",
+                         "ScaleWildEncounterLevels"]
+  BASIC_PROPERTY_SETS = {   # Basic way of setting a changed property
     :mm_announce_location => :@announce_location,
     :mm_outdoor_map       => :@outdoor_map,
     :mm_dark_map          => :@dark_map,
@@ -26,15 +22,6 @@ class Debug::PBSEditor::MapMetadata < Debug::EditorBase
     :mm_snap_edges        => :@snap_edges
   }
 
-  ITEM_LIST_CONTAINER_X       = 0
-  ITEM_LIST_CONTAINER_Y       = MENU_BAR_Y + MENU_BAR_HEIGHT
-  ITEM_LIST_CONTAINER_WIDTH   = 210
-  ITEM_LIST_CONTAINER_HEIGHT  = -1   # All remaining height
-  PROPERTIES_CONTAINER_X      = ITEM_LIST_CONTAINER_X + ITEM_LIST_CONTAINER_WIDTH
-  PROPERTIES_CONTAINER_Y      = ITEM_LIST_CONTAINER_Y
-  PROPERTIES_CONTAINER_WIDTH  = -1   # All remaining width
-  PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
-
   REGION_MAP_SIZE             = UI::TownMapVisuals::MAP_SIZE
   REGION_MAP_BORDER           = 2
   REGION_MAP_FILE_LIST_X      = EDGE_SPACING
@@ -44,13 +31,6 @@ class Debug::PBSEditor::MapMetadata < Debug::EditorBase
   REGION_MAP_WINDOW_WIDTH     = REGION_MAP_FILE_LIST_X + REGION_MAP_FILE_LIST_WIDTH + (ELEMENT_SPACING + (REGION_MAP_BORDER * 3)) + REGION_MAP_SIZE[0] + 1 + SCROLLBAR_THICKNESS + EDGE_SPACING
   REGION_MAP_WINDOW_HEIGHT    = REGION_MAP_FILE_LIST_Y + REGION_MAP_SIZE[1] + (REGION_MAP_BORDER * 3) + 1 + SCROLLBAR_THICKNESS + EDGE_SPACING
 
-  # NOTE: These coordinates/sizes include the thickness of CONTAINER_BORDER.
-  CONTAINER_AREAS = {
-    :item_list => [ITEM_LIST_CONTAINER_X, ITEM_LIST_CONTAINER_Y, ITEM_LIST_CONTAINER_WIDTH, ITEM_LIST_CONTAINER_HEIGHT]
-  }
-  SCROLLABLE_CONTAINER_AREAS = {
-    :properties => [PROPERTIES_CONTAINER_X, PROPERTIES_CONTAINER_Y, PROPERTIES_CONTAINER_WIDTH, PROPERTIES_CONTAINER_HEIGHT]
-  }
   CONTAINER_LABEL_WIDTHS = {
     :properties => 160,
   }
@@ -70,12 +50,6 @@ class Debug::PBSEditor::MapMetadata < Debug::EditorBase
     @town_map_viewport = Viewport.new(town_map_x, town_map_y, *REGION_MAP_SIZE)
     @town_map_viewport.z = @pop_up_viewport.z + 50
     @viewports.push(@town_map_viewport)
-  end
-
-  def initialize_controls
-    super   # Menu bar
-    initialize_map_metadata_list_controls
-    initialize_property_controls
   end
 
   def initialize_bitmaps
@@ -113,11 +87,6 @@ class Debug::PBSEditor::MapMetadata < Debug::EditorBase
         btmp.fill_rect(btmp.width - 1 - pixel_x, btmp.height - 1 - pixel_y, 1, 1, clr)
       end
     end
-  end
-
-  def initialize_map_metadata_list_controls
-    # List, Add button, Delete button
-    add_item_list_controls(:item_list, MAP_METADATA_LIST_ROWS)
   end
 
   def initialize_property_controls
@@ -218,36 +187,36 @@ class Debug::PBSEditor::MapMetadata < Debug::EditorBase
 
   def set_all_component_values
     container = @containers[:properties]
-    container.get_control(:item_id).value                 = @item_id
-    container.get_control(:item_name).value               = @item.real_name || pbGetBasicMapNameFromId(@item_id)
-    container.get_control(:mm_position_size).value        = Debug.town_map_position_and_size(*@item.town_map_position, *@item.town_map_size)
-    container.get_control(:mm_weather).value              = (@item.weather) ? @item.weather[0] : :None
-    container.get_control(:mm_weather_probability).value  = (@item.weather) ? @item.weather[1] : 0
-    container.get_control(:mm_location_sign).value        = @item.location_sign || "---"
-    container.get_control(:mm_announce_location).value    = @item.announce_location
-    container.get_control(:mm_outdoor_map).value          = @item.outdoor_map
-    container.get_control(:mm_dark_map).value             = @item.dark_map
-    container.get_control(:mm_safari_map).value           = @item.safari_map
-    container.get_control(:mm_random_dungeon).value       = @item.random_dungeon
-    container.get_control(:mm_can_bicycle).value          = @item.can_bicycle
-    container.get_control(:mm_always_bicycle).value       = @item.always_bicycle
-    container.get_control(:mm_no_reflections).value       = @item.no_reflections
-    container.get_control(:mm_still_reflections).value    = @item.still_reflections
-    container.get_control(:mm_snap_edges).value           = @item.snap_edges
-    container.get_control(:mm_dive_map).value             = Debug.map_name(@item.dive_map_id)
-    container.get_control(:mm_teleport_destination).value = Debug.map_name_and_coordinates(*@item.teleport_destination)
-    container.get_control(:mm_battle_environment).value   = @item.battle_environment || :None
-    container.get_control(:mm_battle_background).value    = @item.battle_background || "---"
-    container.get_control(:mm_wild_battle_bgm).value      = @item.wild_battle_BGM || "---"
-    container.get_control(:mm_trainer_battle_bgm).value   = @item.trainer_battle_BGM || "---"
-    container.get_control(:mm_wild_victory_bgm).value     = @item.wild_victory_BGM || "---"
-    container.get_control(:mm_trainer_victory_bgm).value  = @item.trainer_victory_BGM || "---"
-    container.get_control(:mm_wild_capture_me).value      = @item.wild_capture_ME || "---"
-    container.get_control(:pbs_file_suffix).value         = @item.pbs_file_suffix
-    container.get_control(:common_flags)&.selected        = @common_flags
-    container.get_control(:flags).options                 = @flags
-    container.get_control(:flags).selected                = -1
-    container.get_control(:flag).value                    = ""
+    container.get_control(:item_id)&.value                 = @item_id
+    container.get_control(:item_name)&.value               = @item.real_name || pbGetBasicMapNameFromId(@item_id)
+    container.get_control(:mm_position_size)&.value        = Debug.town_map_position_and_size(*@item.town_map_position, *@item.town_map_size)
+    container.get_control(:mm_weather)&.value              = (@item.weather) ? @item.weather[0] : :None
+    container.get_control(:mm_weather_probability)&.value  = (@item.weather) ? @item.weather[1] : 0
+    container.get_control(:mm_location_sign)&.value        = @item.location_sign || "---"
+    container.get_control(:mm_announce_location)&.value    = @item.announce_location
+    container.get_control(:mm_outdoor_map)&.value          = @item.outdoor_map
+    container.get_control(:mm_dark_map)&.value             = @item.dark_map
+    container.get_control(:mm_safari_map)&.value           = @item.safari_map
+    container.get_control(:mm_can_bicycle)&.value          = @item.can_bicycle
+    container.get_control(:mm_always_bicycle)&.value       = @item.always_bicycle
+    container.get_control(:mm_random_dungeon)&.value       = @item.random_dungeon
+    container.get_control(:mm_no_reflections)&.value       = @item.no_reflections
+    container.get_control(:mm_still_reflections)&.value    = @item.still_reflections
+    container.get_control(:mm_snap_edges)&.value           = @item.snap_edges
+    container.get_control(:mm_dive_map)&.value             = Debug.map_name(@item.dive_map_id)
+    container.get_control(:mm_teleport_destination)&.value = Debug.map_name_and_coordinates(*@item.teleport_destination)
+    container.get_control(:mm_battle_environment)&.value   = @item.battle_environment || :None
+    container.get_control(:mm_battle_background)&.value    = @item.battle_background || "---"
+    container.get_control(:mm_wild_capture_me)&.value      = @item.wild_capture_ME || "---"
+    container.get_control(:mm_wild_battle_bgm)&.value      = @item.wild_battle_BGM || "---"
+    container.get_control(:mm_wild_victory_bgm)&.value     = @item.wild_victory_BGM || "---"
+    container.get_control(:mm_trainer_battle_bgm)&.value   = @item.trainer_battle_BGM || "---"
+    container.get_control(:mm_trainer_victory_bgm)&.value  = @item.trainer_victory_BGM || "---"
+    container.get_control(:common_flags)&.selected         = @common_flags
+    container.get_control(:flags)&.options                 = @flags
+    container.get_control(:flags)&.selected                = -1
+    container.get_control(:flag)&.value                    = ""
+    container.get_control(:pbs_file_suffix)&.value         = @item.pbs_file_suffix
   end
 
   #-----------------------------------------------------------------------------

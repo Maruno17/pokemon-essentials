@@ -2,11 +2,10 @@
 #
 #===============================================================================
 class Debug::PBSEditor::Move < Debug::EditorBase
-  GAME_DATA           = :Move
-  MOVE_LIST_ROWS      = 25
-  COMMON_FLAGS        = ["Contact", "ThawsUser", "HighCriticalHitRate",
-                         "TramplesMinimize", "CanProtect", "CanMirrorMove",
-                         "CannotMetronome"]
+  GAME_DATA    = :Move
+  COMMON_FLAGS = ["Contact", "ThawsUser", "HighCriticalHitRate",
+                  "TramplesMinimize", "CanProtect", "CanMirrorMove",
+                  "CannotMetronome"]
   BASIC_PROPERTY_SETS = {   # Basic way of setting a changed property
     :move_type          => :@type,
     :move_accuracy      => :@accuracy,
@@ -16,37 +15,6 @@ class Debug::PBSEditor::Move < Debug::EditorBase
     :move_function_code => :@function_code,
     :move_effect_chance => :@effect_chance
   }
-
-  MOVE_LIST_CONTAINER_X       = 0
-  MOVE_LIST_CONTAINER_Y       = MENU_BAR_Y + MENU_BAR_HEIGHT
-  MOVE_LIST_CONTAINER_WIDTH   = 210
-  MOVE_LIST_CONTAINER_HEIGHT  = -1   # All remaining height
-  PROPERTIES_CONTAINER_X      = MOVE_LIST_CONTAINER_X + MOVE_LIST_CONTAINER_WIDTH
-  PROPERTIES_CONTAINER_Y      = MOVE_LIST_CONTAINER_Y
-  PROPERTIES_CONTAINER_WIDTH  = -1   # All remaining width
-  PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
-
-  # NOTE: These coordinates/sizes include the thickness of CONTAINER_BORDER.
-  CONTAINER_AREAS = {
-    :item_list => [MOVE_LIST_CONTAINER_X, MOVE_LIST_CONTAINER_Y, MOVE_LIST_CONTAINER_WIDTH, MOVE_LIST_CONTAINER_HEIGHT]
-  }
-  SCROLLABLE_CONTAINER_AREAS = {
-    :properties => [PROPERTIES_CONTAINER_X, PROPERTIES_CONTAINER_Y, PROPERTIES_CONTAINER_WIDTH, PROPERTIES_CONTAINER_HEIGHT]
-  }
-  CONTAINER_LABEL_WIDTHS = {
-    :properties => 135,
-  }
-
-  def initialize_controls
-    super   # Menu bar
-    initialize_move_list_controls
-    initialize_property_controls
-  end
-
-  def initialize_move_list_controls
-    # List, Add button, Delete button
-    add_item_list_controls(:item_list, MOVE_LIST_ROWS)
-  end
 
   def initialize_property_controls
     container = @containers[:properties]
@@ -119,31 +87,31 @@ class Debug::PBSEditor::Move < Debug::EditorBase
 
   def set_all_component_values
     container = @containers[:properties]
-    container.get_control(:item_id).value            = @item_id
-    container.get_control(:item_name).value          = @item.real_name
-    container.get_control(:item_description).value   = @item.real_description || ""
-    container.get_control(:move_type).value          = @item.type
-    container.get_control(:move_category).value      = @item.category
-    container.get_control(:move_power).value         = @item.power
-    container.get_control(:move_accuracy).value      = @item.accuracy
-    container.get_control(:move_pp).value            = @item.total_pp
-    container.get_control(:move_priority).value      = @item.priority
-    container.get_control(:move_target).value        = @item.target
-    container.get_control(:move_kind1).value         = (@item.kind) ? @item.kind[0] || :None : :None
-    container.get_control(:move_kind2).value         = (@item.kind) ? @item.kind[1] || :None : :None
-    container.get_control(:move_function_code).value = @item.function_code
-    container.get_control(:move_effect_chance).value = @item.effect_chance
-    container.get_control(:pbs_file_suffix).value    = @item.pbs_file_suffix
-    container.get_control(:common_flags)&.selected   = @common_flags
-    container.get_control(:flags).options            = @flags
-    container.get_control(:flags).selected           = -1
-    container.get_control(:flag).value               = ""
+    container.get_control(:item_id)&.value            = @item_id
+    container.get_control(:item_name)&.value          = @item.real_name
+    container.get_control(:item_description)&.value   = @item.real_description || ""
+    container.get_control(:move_type)&.value          = @item.type
+    container.get_control(:move_category)&.value      = @item.category
+    container.get_control(:move_power)&.value         = @item.power
+    container.get_control(:move_accuracy)&.value      = @item.accuracy
+    container.get_control(:move_pp)&.value            = @item.total_pp
+    container.get_control(:move_priority)&.value      = @item.priority
+    container.get_control(:move_target)&.value        = @item.target
+    container.get_control(:move_kind1)&.value         = (@item.kind) ? @item.kind[0] || :None : :None
+    container.get_control(:move_kind2)&.value         = (@item.kind) ? @item.kind[1] || :None : :None
+    container.get_control(:move_function_code)&.value = @item.function_code
+    container.get_control(:move_effect_chance)&.value = @item.effect_chance
+    container.get_control(:common_flags)&.selected    = @common_flags
+    container.get_control(:flags)&.options            = @flags
+    container.get_control(:flags)&.selected           = -1
+    container.get_control(:flag)&.value               = ""
+    container.get_control(:pbs_file_suffix)&.value    = @item.pbs_file_suffix
     enable_and_disable_components_check
   end
 
   def enable_and_disable_components_check
     container = @containers[:properties]
-    container.get_control(:move_power).enabled = (@item.damaging?)
+    container.get_control(:move_power)&.enabled = (@item.damaging?)
   end
 
   #-----------------------------------------------------------------------------

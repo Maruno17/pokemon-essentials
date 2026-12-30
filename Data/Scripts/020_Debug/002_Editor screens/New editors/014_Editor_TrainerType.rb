@@ -2,44 +2,12 @@
 #
 #===============================================================================
 class Debug::PBSEditor::TrainerType < Debug::EditorBase
-  GAME_DATA              = :TrainerType
-  TRAINER_TYPE_LIST_ROWS = 25
-  COMMON_FLAGS           = ["NoName"]
-  BASIC_PROPERTY_SETS    = {   # Basic way of setting a changed property
+  GAME_DATA           = :TrainerType
+  COMMON_FLAGS        = ["NoName"]
+  BASIC_PROPERTY_SETS = {   # Basic way of setting a changed property
     :tt_gender      => :@gender,
     :tt_skill_level => :@skill_level
   }
-
-  ITEM_LIST_CONTAINER_X       = 0
-  ITEM_LIST_CONTAINER_Y       = MENU_BAR_Y + MENU_BAR_HEIGHT
-  ITEM_LIST_CONTAINER_WIDTH   = 210
-  ITEM_LIST_CONTAINER_HEIGHT  = -1   # All remaining height
-  PROPERTIES_CONTAINER_X      = ITEM_LIST_CONTAINER_X + ITEM_LIST_CONTAINER_WIDTH
-  PROPERTIES_CONTAINER_Y      = ITEM_LIST_CONTAINER_Y
-  PROPERTIES_CONTAINER_WIDTH  = -1   # All remaining width
-  PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
-
-  # NOTE: These coordinates/sizes include the thickness of CONTAINER_BORDER.
-  CONTAINER_AREAS = {
-    :item_list => [ITEM_LIST_CONTAINER_X, ITEM_LIST_CONTAINER_Y, ITEM_LIST_CONTAINER_WIDTH, ITEM_LIST_CONTAINER_HEIGHT]
-  }
-  SCROLLABLE_CONTAINER_AREAS = {
-    :properties => [PROPERTIES_CONTAINER_X, PROPERTIES_CONTAINER_Y, PROPERTIES_CONTAINER_WIDTH, PROPERTIES_CONTAINER_HEIGHT]
-  }
-  CONTAINER_LABEL_WIDTHS = {
-    :properties => 135,
-  }
-
-  def initialize_controls
-    super   # Menu bar
-    initialize_trainer_type_list_controls
-    initialize_property_controls
-  end
-
-  def initialize_trainer_type_list_controls
-    # List, Add button, Delete button
-    add_item_list_controls(:item_list, TRAINER_TYPE_LIST_ROWS)
-  end
 
   def initialize_property_controls
     container = @containers[:properties]
@@ -88,20 +56,20 @@ class Debug::PBSEditor::TrainerType < Debug::EditorBase
 
   def set_all_component_values
     container = @containers[:properties]
-    container.get_control(:item_id).value          = @item_id
-    container.get_control(:item_name).value        = @item.real_name
-    container.get_control(:tt_gender).value        = @item.gender
-    container.get_control(:tt_base_money).value    = @item.base_money
-    container.get_control(:tt_skill_level).value   = @item.skill_level
-    container.get_control(:tt_poke_ball).value     = @item.poke_ball || :NONE
-    container.get_control(:tt_intro_bgm).value     = @item.intro_BGM || "---"
-    container.get_control(:tt_battle_bgm).value    = @item.battle_BGM || "---"
-    container.get_control(:tt_victory_bgm).value   = @item.victory_BGM || "---"
-    container.get_control(:pbs_file_suffix).value  = @item.pbs_file_suffix
+    container.get_control(:item_id)&.value         = @item_id
+    container.get_control(:item_name)&.value       = @item.real_name
+    container.get_control(:tt_gender)&.value       = @item.gender
+    container.get_control(:tt_base_money)&.value   = @item.base_money
+    container.get_control(:tt_skill_level)&.value  = @item.skill_level
+    container.get_control(:tt_poke_ball)&.value    = @item.poke_ball || :NONE
+    container.get_control(:tt_intro_bgm)&.value    = @item.intro_BGM || "---"
+    container.get_control(:tt_battle_bgm)&.value   = @item.battle_BGM || "---"
+    container.get_control(:tt_victory_bgm)&.value  = @item.victory_BGM || "---"
     container.get_control(:common_flags)&.selected = @common_flags
-    container.get_control(:flags).options          = @flags
-    container.get_control(:flags).selected         = -1
-    container.get_control(:flag).value             = ""
+    container.get_control(:flags)&.options         = @flags
+    container.get_control(:flags)&.selected        = -1
+    container.get_control(:flag)&.value            = ""
+    container.get_control(:pbs_file_suffix)&.value = @item.pbs_file_suffix
   end
 
   #-----------------------------------------------------------------------------

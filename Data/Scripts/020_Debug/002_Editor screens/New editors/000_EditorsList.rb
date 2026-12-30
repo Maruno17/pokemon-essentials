@@ -3,7 +3,6 @@
 #===============================================================================
 ##### Easy:
 # Metadata (global)
-# MapMetadata
 
 # BerryPlant
 # ShadowPokemon
@@ -36,13 +35,10 @@ class Debug::PBSEditor::Menu < Debug::EditorBase
   CONTAINER_AREAS = {
     :main => [0, MENU_BAR_Y + MENU_BAR_HEIGHT, -1, -1]
   }
+  SCROLLABLE_CONTAINER_AREAS = {}
 
-  def initialize_parameters; end
-
-  def initialize_controls
-    super   # Menu bar
-    initialize_property_controls
-  end
+  def initialize_parameters; end   # No data to load
+  def initialize_item_list_controls; end   # No list of items
 
   def initialize_property_controls
     container = @containers[:main]

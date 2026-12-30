@@ -3,7 +3,6 @@
 #===============================================================================
 class Debug::PBSEditor::Item < Debug::EditorBase
   GAME_DATA           = :Item
-  ITEM_LIST_ROWS      = 25
   COMMON_FLAGS        = ["CannotDeposit"]
   BASIC_PROPERTY_SETS = {   # Basic way of setting a changed property
     :item_name_plural   => :@real_name_plural,
@@ -13,37 +12,6 @@ class Debug::PBSEditor::Item < Debug::EditorBase
     :item_fling_power   => :@fling_power,
     :item_show_quantity => :@show_quantity
   }
-
-  ITEM_LIST_CONTAINER_X       = 0
-  ITEM_LIST_CONTAINER_Y       = MENU_BAR_Y + MENU_BAR_HEIGHT
-  ITEM_LIST_CONTAINER_WIDTH   = 210
-  ITEM_LIST_CONTAINER_HEIGHT  = -1   # All remaining height
-  PROPERTIES_CONTAINER_X      = ITEM_LIST_CONTAINER_X + ITEM_LIST_CONTAINER_WIDTH
-  PROPERTIES_CONTAINER_Y      = ITEM_LIST_CONTAINER_Y
-  PROPERTIES_CONTAINER_WIDTH  = -1   # All remaining width
-  PROPERTIES_CONTAINER_HEIGHT = -1   # All remaining height
-
-  # NOTE: These coordinates/sizes include the thickness of CONTAINER_BORDER.
-  CONTAINER_AREAS = {
-    :item_list => [ITEM_LIST_CONTAINER_X, ITEM_LIST_CONTAINER_Y, ITEM_LIST_CONTAINER_WIDTH, ITEM_LIST_CONTAINER_HEIGHT]
-  }
-  SCROLLABLE_CONTAINER_AREAS = {
-    :properties => [PROPERTIES_CONTAINER_X, PROPERTIES_CONTAINER_Y, PROPERTIES_CONTAINER_WIDTH, PROPERTIES_CONTAINER_HEIGHT]
-  }
-  CONTAINER_LABEL_WIDTHS = {
-    :properties => 135,
-  }
-
-  def initialize_controls
-    super   # Menu bar
-    initialize_item_list_controls
-    initialize_property_controls
-  end
-
-  def initialize_item_list_controls
-    # List, Add button, Delete button
-    add_item_list_controls(:item_list, ITEM_LIST_ROWS)
-  end
 
   def initialize_property_controls
     container = @containers[:properties]
@@ -138,74 +106,74 @@ class Debug::PBSEditor::Item < Debug::EditorBase
 
   def set_all_component_values
     container = @containers[:properties]
-    container.get_control(:item_id).value                  = @item_id
-    container.get_control(:item_name).value                = @item.real_name
-    container.get_control(:item_name_plural).value         = @item.real_name_plural
-    container.get_control(:item_portion_name).value        = @item.real_portion_name
-    container.get_control(:item_portion_name_plural).value = @item.real_portion_name_plural
-    container.get_control(:item_pocket).value              = @item.pocket
-    container.get_control(:item_kind).value                = @item.kind || :None
-    container.get_control(:item_price).value               = @item.price
-    container.get_control(:item_sell_price).value          = @item.sell_price
-    container.get_control(:item_bp_price).value            = @item.bp_price
-    container.get_control(:item_field_use).value           = @item.field_use
-    container.get_control(:item_battle_use).value          = @item.battle_use
-    container.get_control(:item_fling_power).value         = @item.fling_power
-    container.get_control(:item_ng_type).value             = (@item.natural_gift) ? @item.natural_gift[0] : @types.keys.first
-    container.get_control(:item_ng_power).value            = (@item.natural_gift) ? @item.natural_gift[1] : 0
-    container.get_control(:item_consumable).value          = (@item.consumable.nil?) ? !@item.is_important? : @item.consumable
-    container.get_control(:item_show_quantity).value       = @item.show_quantity
-    container.get_control(:item_move).value                = @moves[@item.move || :NONE]
-    container.get_control(:item_description).value         = @item.real_description || ""
-    container.get_control(:pbs_file_suffix).value          = @item.pbs_file_suffix
-    container.get_control(:common_flags)&.selected         = @common_flags
-    container.get_control(:flags).options                  = @flags
-    container.get_control(:flags).selected                 = -1
-    container.get_control(:flag).value                     = ""
+    container.get_control(:item_id)&.value                  = @item_id
+    container.get_control(:item_name)&.value                = @item.real_name
+    container.get_control(:item_name_plural)&.value         = @item.real_name_plural
+    container.get_control(:item_portion_name)&.value        = @item.real_portion_name
+    container.get_control(:item_portion_name_plural)&.value = @item.real_portion_name_plural
+    container.get_control(:item_description)&.value         = @item.real_description || ""
+    container.get_control(:item_pocket)&.value              = @item.pocket
+    container.get_control(:item_show_quantity)&.value       = @item.show_quantity
+    container.get_control(:item_price)&.value               = @item.price
+    container.get_control(:item_sell_price)&.value          = @item.sell_price
+    container.get_control(:item_bp_price)&.value            = @item.bp_price
+    container.get_control(:item_kind)&.value                = @item.kind || :None
+    container.get_control(:item_move)&.value                = @moves[@item.move || :NONE]
+    container.get_control(:item_field_use)&.value           = @item.field_use
+    container.get_control(:item_battle_use)&.value          = @item.battle_use
+    container.get_control(:item_consumable)&.value          = (@item.consumable.nil?) ? !@item.is_important? : @item.consumable
+    container.get_control(:item_fling_power)&.value         = @item.fling_power
+    container.get_control(:item_ng_type)&.value             = (@item.natural_gift) ? @item.natural_gift[0] : @types.keys.first
+    container.get_control(:item_ng_power)&.value            = (@item.natural_gift) ? @item.natural_gift[1] : 0
+    container.get_control(:common_flags)&.selected          = @common_flags
+    container.get_control(:flags)&.options                  = @flags
+    container.get_control(:flags)&.selected                 = -1
+    container.get_control(:flag)&.value                     = ""
+    container.get_control(:pbs_file_suffix)&.value          = @item.pbs_file_suffix
     enable_and_disable_components_check
   end
 
   def enable_and_disable_components_check
     container = @containers[:properties]
     # Natural Gift
-    container.get_control(:item_ng_type).enabled = (@item.is_berry?)
-    container.get_control(:item_ng_power).enabled = (@item.is_berry?)
+    container.get_control(:item_ng_type)&.enabled = (@item.is_berry?)
+    container.get_control(:item_ng_power)&.enabled = (@item.is_berry?)
     # Move-teaching items
     if @item.is_machine?
-      container.get_control(:item_move).enable
+      container.get_control(:item_move)&.enable
     else
-      container.get_control(:item_move).value = @moves[:NONE]
+      container.get_control(:item_move)&.value = @moves[:NONE]
       apply_changed_property(:item_move)
-      container.get_control(:item_move).disable
+      container.get_control(:item_move)&.disable
     end
     # Important items
     if @item.is_important?
-      container.get_control(:item_fling_power).value = 0
+      container.get_control(:item_fling_power)&.value = 0
       apply_changed_property(:item_fling_power)
-      container.get_control(:item_fling_power).disable
-      container.get_control(:item_ng_type).disable
-      container.get_control(:item_ng_power).disable
-      if !container.get_control(:item_consumable).disabled?
-        container.get_control(:item_consumable).value = (@item.consumable.nil?) ? !@item.is_important? : @item.consumable
+      container.get_control(:item_fling_power)&.disable
+      container.get_control(:item_ng_type)&.disable
+      container.get_control(:item_ng_power)&.disable
+      if !container.get_control(:item_consumable)&.disabled?
+        container.get_control(:item_consumable)&.value = (@item.consumable.nil?) ? !@item.is_important? : @item.consumable
         apply_changed_property(:item_consumable)
-        container.get_control(:item_consumable).disable
+        container.get_control(:item_consumable)&.disable
       end
-      if container.get_control(:item_show_quantity).disabled?
-        container.get_control(:item_show_quantity).value = @item.show_quantity
+      if container.get_control(:item_show_quantity)&.disabled?
+        container.get_control(:item_show_quantity)&.value = @item.show_quantity
         apply_changed_property(:item_show_quantity)
-        container.get_control(:item_show_quantity).enable
+        container.get_control(:item_show_quantity)&.enable
       end
     else
-      container.get_control(:item_fling_power).enable
-      if container.get_control(:item_consumable).disabled?
-        container.get_control(:item_consumable).value = (@item.consumable.nil?) ? !@item.is_important? : @item.consumable
+      container.get_control(:item_fling_power)&.enable
+      if container.get_control(:item_consumable)&.disabled?
+        container.get_control(:item_consumable)&.value = (@item.consumable.nil?) ? !@item.is_important? : @item.consumable
         apply_changed_property(:item_consumable)
-        container.get_control(:item_consumable).enable
+        container.get_control(:item_consumable)&.enable
       end
-      if !container.get_control(:item_show_quantity).disabled?
-        container.get_control(:item_show_quantity).value = @item.show_quantity
+      if !container.get_control(:item_show_quantity)&.disabled?
+        container.get_control(:item_show_quantity)&.value = @item.show_quantity
         apply_changed_property(:item_show_quantity)
-        container.get_control(:item_show_quantity).disable
+        container.get_control(:item_show_quantity)&.disable
       end
     end
   end
