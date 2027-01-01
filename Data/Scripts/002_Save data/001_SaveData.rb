@@ -29,6 +29,7 @@ module SaveData
 
   # Fetches the save data from the given file.
   # Returns an Array in the case of a pre-v19 save file.
+  # Returns an empty Hash if the file is corrupt.
   # @param file_path [String] path of the file to load from
   # @return [Hash, Array] loaded save data
   # @raise [IOError, SystemCallError] if file opening fails
@@ -45,6 +46,8 @@ module SaveData
       save_data << Marshal.load(file) until file.eof?
     end
     return save_data
+  rescue ArgumentError, TypeError, EOFError, RGSSError
+    return {}
   end
 
   # Fetches save data from the given file. If it needed converting, resaves it.

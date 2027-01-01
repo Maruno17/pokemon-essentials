@@ -1,9 +1,20 @@
 module UI::LoadSaveDataMixin
+  # NOTE: Save files are loaded before the visuals are created, so messages about
+  #       corrupt files can't use them.
+  def show_message(text)
+    (@visuals) ? super : pbMessage(text)
+  end
+
+  def show_confirm_serious_message(text)
+    (@visuals) ? super : pbConfirmMessageSerious(text)
+  end
+
   def load_all_save_data
     @save_data = []
     files = SaveData.all_save_files
     files.each do |file|
       this_save_data = load_save_file(SaveData::DIRECTORY, file)
+      next if !this_save_data
       @save_data.push([file, this_save_data])
     end
   end
@@ -14,10 +25,10 @@ module UI::LoadSaveDataMixin
       if File.file?(directory + filename + ".bak")
         show_message(_INTL("The save file is corrupt. A backup will be loaded."))
         ret = load_save_file(directory, filename + ".bak")
-      end
-      if prompt_corrupted_save_deletion(filename)
-        delete_save_data(filename)
+      elsif prompt_corrupted_save_deletion(filename)
+        delete_save_data(filename.delete_suffix(".bak"))
         $PokemonSystem = PokemonSystem.new if self.is_a?(UI::Load)
+        ret = nil
       else
         exit
       end
